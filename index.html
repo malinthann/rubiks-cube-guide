@@ -1071,14 +1071,42 @@ const STEPS = [
   },
   {
     id: 6, pill: "6. Sune", title: "Match Yellow Cross",
-    goal: "Turn top to match 2 edges. Hold solved edges on <strong>Back &amp; Right</strong> (or Front &amp; Back if opposite).",
+    goal: "Turn <strong>ONLY the top</strong> until 2 edges match (check the <strong>Back</strong> too!). Then tap your case below:",
     hold: "Matched: Back & Right", ytStart: 860, ytEnd: 972,
-    tip: "<strong>Can't find 2 matched edges?</strong> Keep turning ONLY the top layer — you can always match at least 2 (or all 4 → skip to Step 7!).",
+    tip: "<strong>Only see 1 matching side?</strong> Always check the <strong>BACK</strong> of the cube! If still only 1 matches, keep turning the top layer — at least 2 (or all 4!) will always match.",
     cases: [
       { label: "Back & Right", mask: "align_cross", moves: ["R","U","R'","U","R","U2","R'","U"] },
-      { label: "Front & Back", mask: "align_cross", extraUndo: ["U","R","U","R'","U","R","U2","R'","U"], moves: ["R","U","R'","U","R","U2","R'","U"],
+      {
+        label: "Opposite (Full Fix)", mask: "align_cross",
         overrideHold: "Matched: Front & Back",
-        customSub: { 7: "Now turn top to find 2 matched next to each other, then run Back & Right!" }
+        moves: [
+          "R","U","R'","U","R","U2","R'","U",
+          "U'", "y'",
+          "R","U","R'","U","R","U2","R'","U"
+        ],
+        customTitle: {
+          0:  "Round 1 Sune (1/8): Right up",
+          7:  "Round 1 Sune (8/8): Top left",
+          8:  "Turn top to find 2 next to each other!",
+          9:  "Turn cube so solved 2 sit on Back & Right",
+          10: "Round 2 Sune (1/8): Right up",
+          17: "Final Top left → All 4 match!"
+        },
+        customSub: {
+          0:  "Hold your 2 opposite matched edges on Front & Back and run Sune once",
+          8:  "After Sune #1, spin the top layer until 2 edges match next to each other (Front & Right)",
+          9:  "Rotate the whole cube right so those 2 matched edges move into BACK & RIGHT",
+          10: "Now run Sune one more time to line up all 4 edges!",
+          17: "Every yellow cross edge now matches its 2nd-layer center!"
+        }
+      },
+      {
+        label: "Only 1 Matches?", mask: "align_cross",
+        overrideHold: "Turn ONLY Top Layer",
+        extraUndo: ["R","U","R'","U","R","U2","R'","U"],
+        moves: ["U"],
+        customTitle: { 0: "Turn top layer to reveal 2 matches!" },
+        customSub:   { 0: "Keep turning ONLY the top (1–3 clicks) & check ALL 4 sides including the BACK — 2 edges will ALWAYS match!" }
       }
     ]
   },
@@ -1176,10 +1204,10 @@ const STUCK_GUIDES = {
     { q: "I only have 1 yellow edge or 3 yellow edges facing up!", a: "That is mathematically impossible on a normal cube (only 0, 2, or 4 edges can face up). One edge piece previously popped out and was put back in flipped — gently pop that edge out, flip it, and snap it back in." }
   ],
   6: [
-    { q: "Only 1 cross edge matches — I can't find 2!", a: "Keep turning <strong>ONLY the top layer</strong> (1, 2, or 3 clicks). It is mathematically guaranteed that <strong>at least 2 edges</strong> (or all 4!) will match their side centers." },
+    { q: "Only 1 edge matches my 2nd-layer center — whatever I do!", a: "<strong>First, peek at the BACK of the cube!</strong> Most people miss that the Back edge also matches (that's Opposite: Front &amp; Back). If still only 1 matches, turn <strong>ONLY the top layer</strong> 1, 2, or 3 clicks and check all 4 sides — it is mathematically guaranteed that at least 2 (or all 4!) will match.", demo: 2 },
+    { q: "I ran Sune on Opposite (Front & Back) and now NOTHING matches!", a: "Totally normal! After Sune #1, you MUST <strong>turn the top layer</strong> (1–3 clicks) to line up your new 2 matched edges next to each other, put them on <strong>Back &amp; Right</strong>, and run Sune a 2nd time. Tap below to watch the full 2-round fix!", demo: 1 },
     { q: "All 4 yellow cross edges already match!", a: "Skip straight to <strong>Step 7</strong>!" },
-    { q: "I did Sune with Opposite edges, and they still don't all match!", a: "Opposite always takes <strong>2 rounds</strong>: after your 1st Sune, turn the top layer to find <strong>2 matched edges next to each other</strong>, hold them on <strong>Back &amp; Right</strong>, and run Sune one more time!", demo: 0 },
-    { q: "The edges swapped the wrong way or didn't solve!", a: "Double-check you held the 2 <strong>SOLVED</strong> edges in the <strong>BACK and RIGHT</strong> (not front/left), and make sure you didn't skip the <strong>8th move (Top left)</strong> at the end!", demo: 0 }
+    { q: "My edges keep swapping the wrong way or never line up!", a: "Double-check you held the 2 <strong>SOLVED</strong> edges in the <strong>BACK and RIGHT</strong> (not front &amp; right, not front &amp; left), and always finish the <strong>8th move (Top left)</strong> at the end!", demo: 0 }
   ],
   7: [
     { q: "I have 0 Good Corners!", a: "Hold the cube <strong>any way</strong> (Yellow on top) and run <strong>Niklas</strong> once. Check all 4 corners again — you will now have <strong>1 Good Corner</strong> to place on your Front-Left!", demo: 1 },
