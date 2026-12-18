@@ -1112,9 +1112,9 @@ const STEPS = [
   },
   {
     id: 7, pill: "7. Niklas", title: "Make All Good Corners",
-    goal: "Put all 4 corners into their right <strong>3-wall spots</strong> (twisted sideways is <strong>DONE!</strong>). Lock your 1 Good Corner on <strong>Front-Left</strong>.",
+    goal: "Easy rhythm: <strong>Right ↑ · Left ↑ · Right ↓ · Left ↓</strong> (top alternates <strong>→ ← → ←</strong>). Lock 1 Good Corner on <strong>Front-Left</strong>.",
     hold: "Good corner: Front-Left", ytStart: 972, ytEnd: 1078,
-    tip: "<strong>Niklas does NOT make the top all yellow!</strong> Once all 4 corners match their 3 walls (even twisted sideways), go straight to <strong>Step 8</strong>. Hold Good Corner on <strong>Front-Left</strong> (not Front-Right!).",
+    tip: "<strong>Memory trick:</strong> Right UP (push away →), Left UP (push away ←), Right DOWN (bring white bar back →), Left DOWN (align cross ←). <strong>Twisted sideways = DONE → go to Step 8!</strong>",
     cases: [
       {
         label: "What is Good?", mask: "full",
@@ -1125,11 +1125,8 @@ const STEPS = [
           { pos: [ 1, 1, 1], text: "✕ BAD",  color: "#dc2626" }
         ],
         setup(st) {
-          // Run inverse of Niklas so Front-Left (ULF) stays GOOD (and twist it sideways to prove twisted = GOOD!)
-          // while Front-Right (UFR) gets wrong colors (BAD)!
           const invNik = ["U'","L'","U","R","U'","L","U","R'"];
           for (const t of invNik) applyMoveInstant(st, t);
-          // Twist ULF corner visually so user clearly sees: twisted sideways STILL = GOOD!
           const ulf = st.find(c => c.pos[0] === -1 && c.pos[1] === 1 && c.pos[2] === 1);
           if (ulf && ulf.faces.length === 3) {
             const tmp = ulf.faces[0].c;
@@ -1147,7 +1144,27 @@ const STEPS = [
       {
         label: "1 Good (1×)", mask: "full",
         cornerBadges: [{ pos: [-1, 1, 1], text: "✓ GOOD", color: "#16a34a" }],
-        moves: ["R","U'","L'","U","R'","U'","L","U"]
+        moves: ["R","U'","L'","U","R'","U'","L","U"],
+        customTitle: {
+          0: "1. Right UP (white bar comes up)",
+          1: "2. Top RIGHT (left finger pushes away)",
+          2: "3. Left UP (left white bar comes up)",
+          3: "4. Top LEFT (right finger lines up right bar)",
+          4: "5. Right DOWN (right white bar goes home)",
+          5: "6. Top RIGHT (left finger lines up left bar)",
+          6: "7. Left DOWN (left white bar goes home)",
+          7: "8. Top LEFT (click cross back in place!)"
+        },
+        customSub: {
+          0: "Keep your ✓ GOOD corner locked on Front-Left!",
+          1: "Top ALWAYS alternates: Right → Left → Right → Left",
+          2: "Now bring the left side up",
+          3: "Watch the right white bar snap back onto the right side!",
+          4: "Pull the right white bar straight back down",
+          5: "Watch the left white bar snap back onto the left side!",
+          6: "Pull the left white bar straight back down",
+          7: "All 4 corners are now in their right spots (twisted = ready for Step 8!)"
+        }
       },
       {
         label: "1 Good (2×)", mask: "full",
@@ -1157,16 +1174,28 @@ const STEPS = [
           "R","U'","L'","U","R'","U'","L","U"
         ],
         customTitle: {
-          0:  "Round 1 Niklas (1/8): Right up",
-          7:  "Round 1 done — still 3 bad, go again!",
-          8:  "Round 2 Niklas (1/8): Right up",
-          15: "Final Top left → All 4 Good Corners!"
+          0:  "Round 1: Right UP (white bar up)",
+          1:  "Top RIGHT (left finger →)",
+          2:  "Left UP (left bar up)",
+          3:  "Top LEFT (right finger ←)",
+          4:  "Right DOWN (right bar home)",
+          5:  "Top RIGHT (left finger →)",
+          6:  "Left DOWN (left bar home)",
+          7:  "Top LEFT — still 3 bad, run Round 2!",
+          8:  "Round 2: Right UP (same hold!)",
+          9:  "Top RIGHT (left finger →)",
+          10: "Left UP (left bar up)",
+          11: "Top LEFT (right finger ←)",
+          12: "Right DOWN (right bar home)",
+          13: "Top RIGHT (left finger →)",
+          14: "Left DOWN (left bar home)",
+          15: "Top LEFT → All 4 Good Corners!"
         },
         customSub: {
-          0:  "Keep your 1 Good Corner on Front-Left and run Niklas once",
-          7:  "Still only 1 good corner? Totally normal — keep holding the same spot!",
-          8:  "Run Niklas a 2nd time from the exact same hold",
-          15: "All 4 corners now sit between their 3 matching centers!"
+          0:  "Lock your ✓ GOOD corner on Front-Left and do Right ↑, Left ↑, Right ↓, Left ↓",
+          7:  "Don't rotate the cube! Keep the same Good Corner on Front-Left for Round 2",
+          8:  "Same exact rhythm: Right ↑ · Left ↑ · Right ↓ · Left ↓ (top alternates → ← → ←)",
+          15: "All 4 corners now match their 3 walls — ready for Step 8!"
         }
       },
       {
@@ -1178,18 +1207,30 @@ const STEPS = [
           "R","U'","L'","U","R'","U'","L","U"
         ],
         customTitle: {
-          0:  "Round 1 Niklas (1/8): Hold ANY way",
-          7:  "Round 1 done → 1 Good Corner created!",
+          0:  "Round 1: Hold ANY way → Right UP",
+          1:  "Top RIGHT (left finger →)",
+          2:  "Left UP",
+          3:  "Top LEFT (right finger ←)",
+          4:  "Right DOWN (right bar home)",
+          5:  "Top RIGHT (left finger →)",
+          6:  "Left DOWN (left bar home)",
+          7:  "Top LEFT → 1 Good Corner created!",
           8:  "Turn cube so your 1 Good Corner sits Front-Left!",
-          9:  "Round 2 Niklas (1/8): Right up",
-          16: "Final Top left → All 4 Good Corners!"
+          9:  "Round 2: Right UP (Good Corner on Front-Left)",
+          10: "Top RIGHT (left finger →)",
+          11: "Left UP",
+          12: "Top LEFT (right finger ←)",
+          13: "Right DOWN (right bar home)",
+          14: "Top RIGHT (left finger →)",
+          15: "Left DOWN (left bar home)",
+          16: "Top LEFT → All 4 Good Corners!"
         },
         customSub: {
           0:  "With 0 good corners, hold any side in front (Yellow on top) and run Niklas once",
           7:  "Look at the front-right corner — it is now a Good Corner!",
-          8:  "Rotate the whole cube left so that 1 Good Corner moves into the FRONT-LEFT spot",
-          9:  "Now run Niklas again with your Good Corner locked on Front-Left",
-          16: "All 4 corners are now in their right spots — ready for Step 8!"
+          8:  "Rotate the whole cube left so that 1 Good Corner moves into FRONT-LEFT",
+          9:  "Now run Niklas again: Right ↑ · Left ↑ · Right ↓ · Left ↓",
+          16: "All 4 corners now match their 3 walls — ready for Step 8!"
         }
       }
     ]
@@ -1458,7 +1499,7 @@ function resetCamera() {
     return;
   }
   camYaw = -0.58;
-  camPitch = id === 5 ? 0.72 : (id === 8 ? 0.36 : 0.44);
+  camPitch = id === 5 ? 0.72 : (id === 7 ? 0.56 : (id === 8 ? 0.36 : 0.44));
 }
 
 function toggleSlow() {
