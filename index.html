@@ -463,10 +463,10 @@
   }
   .c-play svg { width: 17px; height: 17px; }
 
-  /* Subtle Tip Row */
+  /* Quiet Coaching Tip + Stuck? Trigger */
   .tip-row {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
     padding: 12px 14px;
     border-radius: var(--radius-md);
@@ -480,9 +480,145 @@
     height: 16px;
     color: var(--accent);
     flex-shrink: 0;
-    margin-top: 2px;
   }
   .tip-row strong { color: var(--ink); font-weight: 600; }
+  .tip-copy { flex: 1; min-width: 0; }
+  .stuck-chip {
+    flex-shrink: 0;
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .stuck-chip:active { transform: scale(0.96); }
+
+  /* Apple-Style Slide-Up Rescue Sheet */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 540px;
+    max-height: 82dvh;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.2);
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.26s cubic-bezier(0.2, 0.85, 0.25, 1);
+    overflow: hidden;
+  }
+  .sheet-backdrop.open .sheet { transform: translateY(0); }
+  .sheet-grab {
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: #cbd5e1;
+    margin: 10px auto 4px auto;
+    flex-shrink: 0;
+  }
+  .sheet-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 18px 12px 18px;
+    border-bottom: 1px solid var(--hairline);
+    flex-shrink: 0;
+  }
+  .sheet-hdr h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .sheet-hdr p {
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    margin-top: 1px;
+  }
+  .sheet-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sheet-body {
+    padding: 14px 16px calc(22px + env(safe-area-inset-bottom)) 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .fix-card {
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fix-q {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .fix-a {
+    font-size: 0.83rem;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+  .fix-a strong { color: var(--ink); font-weight: 600; }
+  .fix-demo-btn {
+    align-self: flex-start;
+    margin-top: 2px;
+    border: 0;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .fix-demo-btn:active { transform: scale(0.97); }
 
   /* Expandable Inline Video Drawer */
   .vid-drawer {
@@ -556,6 +692,10 @@
         Cube Guide
       </div>
       <div class="top-actions">
+        <button type="button" class="icon-pill" onclick="openStuckSheet()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Stuck?
+        </button>
         <button type="button" class="icon-pill" id="vidToggleBtn" onclick="toggleVideo()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           Video
@@ -633,12 +773,28 @@
     </div>
   </section>
 
-  <!-- Quiet Coaching Tip -->
+  <!-- Quiet Coaching Tip + One-Tap Stuck? Rescue -->
   <div class="tip-row">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-    <div id="tipText"></div>
+    <div class="tip-copy" id="tipText"></div>
+    <button type="button" class="stuck-chip" onclick="openStuckSheet()">Stuck?</button>
   </div>
 </main>
+
+<!-- Slide-Up Complete Troubleshooting Sheet -->
+<div class="sheet-backdrop" id="stuckBackdrop" onclick="if(event.target===this) closeStuckSheet()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-hdr">
+      <div>
+        <h2 id="sheetTitle">Stuck on Step 1?</h2>
+        <p id="sheetSub">Every common problem &amp; exact fix</p>
+      </div>
+      <button type="button" class="sheet-close" onclick="closeStuckSheet()" aria-label="Close">×</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
 
 <nav class="botbar">
   <div class="bot-inner">
@@ -956,6 +1112,87 @@ const STEPS = [
     ]
   }
 ];
+
+/* ── Complete Every-Way-You-Can-Get-Stuck Rescue Library ─ */
+const STUCK_GUIDES = {
+  1: [
+    { q: "Pushing my white edge up kicks out another white petal!", a: "Turn <strong>ONLY the top layer</strong> until an empty space sits directly above the white piece you want to bring up — then push it up.", demo: 3 },
+    { q: "The white edge is already at the top, but white faces the FRONT (upside down)!", a: "Turn the <strong>front face once</strong> so that white piece moves to the left or right side, make a free space on top, then push that side straight up.", demo: 1 },
+    { q: "I can't find the 4th white edge anywhere!", a: "Check all 3 hiding spots: <strong>(1) turn the cube around</strong> to check the back sides, <strong>(2) tilt underneath</strong> to check the bottom face (swing it up 2×), or <strong>(3) top-front</strong> facing outward.", demo: 2 },
+    { q: "There are extra white corners around the yellow center — is that bad?", a: "<strong>Not at all!</strong> Completely ignore white corners. Even if you see 6 or 7 white stickers on top, all that matters is the <strong>4 middle edges</strong> around yellow." }
+  ],
+  2: [
+    { q: "The side color matches the center, but it's NOT white on top!", a: "Don't flip it! Keep turning the top layer past it until the piece above the center matches the color <strong>AND has white on top</strong>.", demo: 1 },
+    { q: "I can't find the matching white petal on top anymore!", a: "You probably already flipped it down! Tilt the cube and check the <strong>bottom (white center)</strong> — if all 4 white edges match their side centers, Step 2 is done!" },
+    { q: "One white edge on the bottom doesn't match its side center!", a: "Face that wrong edge, flip the <strong>front face 2× UP</strong> back to the Daisy, turn the top to match its real center color, then flip it <strong>2× DOWN</strong>." },
+    { q: "Flipping a petal down messed up my other petals!", a: "Make sure you ONLY turn the <strong>front face 180° (2 clicks)</strong> — turning the front 2× never touches the other 3 white cross petals." }
+  ],
+  3: [
+    { q: "No white corners left on top, but the white layer isn't finished!", a: "Your white corner is <strong>stuck on the bottom</strong> (twisted or in the wrong slot). Hold that wrong bottom corner on your <strong>front-right</strong> and do <strong>1 Righty Move</strong> to pop it up to the top, then sandwich &amp; solve.", demo: 2 },
+    { q: "The whole white face is white, but the bottom row side colors don't match!", a: "That's a 'White Side', not a 'White Layer'. Hold one mismatched bottom corner at <strong>front-right</strong>, do <strong>1 Righty Move</strong> to pop it up, check its other 2 colors, sandwich it between those 2 centers, and repeat Righty Move.", demo: 2 },
+    { q: "I did Righty Move 3 times and the white corner still isn't in!", a: "Totally normal! Depending on which way white faces, a corner takes <strong>1, 3, or 5 Righty Moves</strong>. Keep repeating all 4 moves until white lands cleanly on the bottom.", demo: 1 },
+    { q: "I did Righty Move 6+ times and it just keeps looping!", a: "Make sure you <strong>sandwiched</strong> the corner between its 2 matching centers first (at front-right), and always finish the <strong>4th move (Top right)</strong> every time." },
+    { q: "My White Cross broke!", a: "You probably paused halfway through a Righty Move or turned the left side by mistake. Quickly restore the White Cross in Step 2 — it only takes seconds!" }
+  ],
+  4: [
+    { q: "The piece I need is still stuck in the 2nd layer (flipped or in the wrong spot)!", a: "Keep Yellow on top, hold that stuck 2nd-layer piece on your <strong>RIGHT</strong>, ignore what's on top, and run <strong>Going Right</strong> once. That kicks it right out onto the top layer!", demo: 2 },
+    { q: "ALL 4 top edges have yellow, so nothing works!", a: "That means the piece you need is hiding in the 2nd layer! Hold the unsolved 2nd-layer spot on your <strong>RIGHT</strong> and run <strong>Going Right</strong> once with any yellow top edge to pop it out.", demo: 2 },
+    { q: "My edge went into the 2nd layer backwards / flipped!", a: "Hold that flipped edge on your <strong>RIGHT</strong>, run <strong>Stuck in 2nd</strong> to kick it back out to top, match its front color to the center, re-check if its top color goes Right or Left, and insert it again.", demo: 2 },
+    { q: "My white layer broke while doing Step 4!", a: "Check the cube turn in the middle: for <strong>Going Right</strong>, turn whole cube <strong>left</strong> then do <strong>Lefty Move</strong>; for <strong>Going Left</strong>, turn whole cube <strong>right</strong> then do <strong>Righty Move</strong>. Never do Righty twice in a row!" }
+  ],
+  5: [
+    { q: "I already have a Yellow Cross!", a: "Awesome — you can skip Step 5 completely and jump straight to <strong>Step 6</strong>!" },
+    { q: "Extra yellow corners make it look like a fish, square, or T — which shape is it?!", a: "<strong>Ignore all 4 corners!</strong> Look ONLY at the yellow center and the 4 middle edges next to it (Dot, L, Line, or Cross)." },
+    { q: "My L-shape went back to a Dot, or my Line didn't become a Cross!", a: "Check how you held the cube: <strong>L-Shape</strong> MUST sit in the <strong>TOP-LEFT corner</strong> (back + left edges), and <strong>Line</strong> MUST be held <strong>FLAT left-to-right</strong> (never pointing toward you!).", demo: 1 },
+    { q: "I only have 1 yellow edge or 3 yellow edges facing up!", a: "That is mathematically impossible on a normal cube (only 0, 2, or 4 edges can face up). One edge piece previously popped out and was put back in flipped — gently pop that edge out, flip it, and snap it back in." }
+  ],
+  6: [
+    { q: "Only 1 cross edge matches — I can't find 2!", a: "Keep turning <strong>ONLY the top layer</strong> (1, 2, or 3 clicks). It is mathematically guaranteed that <strong>at least 2 edges</strong> (or all 4!) will match their side centers." },
+    { q: "All 4 yellow cross edges already match!", a: "Skip straight to <strong>Step 7</strong>!" },
+    { q: "I did Sune with Opposite edges, and they still don't all match!", a: "Opposite always takes <strong>2 rounds</strong>: after your 1st Sune, turn the top layer to find <strong>2 matched edges next to each other</strong>, hold them on <strong>Back &amp; Right</strong>, and run Sune one more time!", demo: 0 },
+    { q: "The edges swapped the wrong way or didn't solve!", a: "Double-check you held the 2 <strong>SOLVED</strong> edges in the <strong>BACK and RIGHT</strong> (not front/left), and make sure you didn't skip the <strong>8th move (Top left)</strong> at the end!", demo: 0 }
+  ],
+  7: [
+    { q: "I have 0 Good Corners!", a: "Hold the cube <strong>any way</strong> (Yellow on top) and run <strong>Niklas</strong> once. Check all 4 corners again — you will now have <strong>1 Good Corner</strong> to place on your Front-Left!", demo: 1 },
+    { q: "I ran Niklas with 1 Good Corner on Front-Left and the other 3 are STILL bad!", a: "Totally normal! Sometimes corners need <strong>2 runs</strong> of Niklas. Keep that same Good Corner on <strong>Front-Left</strong> and run Niklas one more time.", demo: 0 },
+    { q: "All 4 corners are already Good Corners (just twisted)!", a: "You're done with Step 7! Good corners do NOT need yellow facing up yet — go straight to <strong>Step 8</strong>!" },
+    { q: "I think I have 2 or 3 Good Corners!", a: "First check that all 4 <strong>Yellow Cross edges</strong> still match their side centers. Remember a corner is 'Good' as long as its 3 colors match the 3 surrounding centers (even if twisted). Only 0, 1, or 4 is legally possible — if truly 2 are swapped, two pieces were reassembled in the wrong spots." }
+  ],
+  8: [
+    { q: "The top of my cube looks completely scrambled — DID I RUIN IT?!", a: "<strong>NO! Don't stop!</strong> The top ALWAYS looks scrambled between corners. Keep holding the same front face, spin <strong>ONLY the bottom layer</strong> to the next unsolved yellow corner, and repeat Righty Moves — it magically fixes itself on the last corner!", demo: 0 },
+    { q: "All 4 yellow corners face down, but the bottom row colors don't line up!", a: "Just spin the <strong>bottom layer</strong> 1 or 2 turns until the bottom colors match the sides — <strong>your cube is solved!</strong>" },
+    { q: "Every piece is solved EXCEPT 1 single twisted corner!", a: "That's a physical <strong>corner twist</strong> (impossible to solve with normal moves). Hold the cube firmly and gently twist just that <strong>1 corner</strong> back with your fingers until yellow faces down.", demo: 1 },
+    { q: "My whole cube really did get scrambled on Step 8!", a: "Two common causes: (1) stopping on move 3 of Righty and skipping the <strong>4th move (Top right)</strong>, or (2) rotating the whole cube instead of turning <strong>ONLY the bottom layer</strong>. Take a breath and restart from Step 1 — you'll fly back here!" }
+  ]
+};
+
+function openStuckSheet() {
+  stopPlayback();
+  const st = STEPS[curStep];
+  const items = STUCK_GUIDES[st.id] || [];
+  document.getElementById('sheetTitle').textContent = `Stuck on Step ${st.id}?`;
+  document.getElementById('sheetSub').textContent = `${st.title} — ${items.length} common fixes`;
+  document.getElementById('sheetBody').innerHTML = items.map(item => `
+    <div class="fix-card">
+      <div class="fix-q">${item.q}</div>
+      <div class="fix-a">${item.a}</div>
+      ${item.demo !== undefined ? `<button type="button" class="fix-demo-btn" onclick="launchFixDemo(${item.demo})">▶ Show in 3D</button>` : ''}
+    </div>
+  `).join('');
+  document.getElementById('stuckBackdrop').classList.add('open');
+}
+
+function closeStuckSheet() {
+  document.getElementById('stuckBackdrop').classList.remove('open');
+}
+
+function launchFixDemo(caseIdx) {
+  closeStuckSheet();
+  selectCase(caseIdx);
+  if (getActiveCase().moves.length > 0) {
+    setTimeout(() => togglePlay(), 220);
+  }
+}
 
 /* ── 3. SoupTimmy Crisp 3x3 Move Icon (Light Studio) ───── */
 function makeMoveGlyph(code) {
