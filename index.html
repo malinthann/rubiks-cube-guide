@@ -889,8 +889,11 @@ function createTargetCube(maskMode) {
         } else if (maskMode === 'second_layer') {
           if (!(isCenter || y <= 0)) for (const k in col) if (col[k]) col[k] = 'X';
         } else if (maskMode === 'yellow_cross') {
-          if (y === 1 && isCorner) for (const k in col) if (col[k]) col[k] = 'X';
-          else if (y === 1 && isEdge) for (const k in col) if (k !== 'U' && col[k]) col[k] = 'X';
+          if (y === 1 && isCorner) {
+            for (const k in col) if (col[k]) col[k] = 'X';
+          } else if (y === 1 && isEdge) {
+            for (const k in col) if (k !== 'U' && col[k]) col[k] = 'X';
+          }
         } else if (maskMode === 'align_cross') {
           if (y === 1 && isCorner) for (const k in col) if (col[k]) col[k] = 'X';
         } else if (maskMode === 'full_white_top') {
@@ -1031,13 +1034,30 @@ const STEPS = [
   },
   {
     id: 5, pill: "5. Y-Cross", title: "Make the Yellow Cross",
-    goal: "Ignore the corners. Run the same 6 moves: <strong>Dot → L (top-left) → Line (flat) → Cross</strong>.",
+    goal: "Only <strong>3 parts</strong>: <strong>Front ↻</strong> → <strong>Righty Move</strong> → <strong>Front ↺</strong>. Each run upgrades: <strong>Dot → L → Line → Cross</strong>.",
     hold: "Yellow on top", ytStart: 761, ytEnd: 860,
-    tip: "<strong>Already have a Yellow Cross?</strong> Skip straight to Step 6! Only see 1 or 3 yellow edges? One edge popped out and was put back flipped.",
+    tip: "<strong>Don't memorize 6 moves!</strong> Just think: <strong>Open Front → 1 Righty Move → Close Front</strong>. Hold L in <strong>Top-Left</strong>, hold Line <strong>Flat</strong>.",
     cases: [
-      { label: "1. Dot → L",    mask: "yellow_cross", extraUndo: ["F","R","U","R'","U'","F'","F","R","U","R'","U'","F'"], moves: ["F","R","U","R'","U'","F'"] },
-      { label: "2. L → Line",   mask: "yellow_cross", extraUndo: ["F","R","U","R'","U'","F'"], moves: ["F","R","U","R'","U'","F'"], overrideHold: "Hold L in TOP-LEFT" },
-      { label: "3. Line → Cross", mask: "yellow_cross", moves: ["F","R","U","R'","U'","F'"], overrideHold: "Hold Line FLAT (horizontal)" }
+      {
+        label: "1. Dot → L", mask: "yellow_cross",
+        extraUndo: ["F","R","U","R'","U'","F'","F","R","U","R'","U'","F'"],
+        moves: ["F","R","U","R'","U'","F'"],
+        overrideHold: "Dot: Hold ANY way",
+        customTitle: { 0: "Open Front (clockwise)", 1: "Righty Move (1/4): Right up", 2: "Righty Move (2/4): Top left", 3: "Righty Move (3/4): Right down", 4: "Righty Move (4/4): Top right", 5: "Close Front (back up)" }
+      },
+      {
+        label: "2. L → Line", mask: "yellow_cross",
+        extraUndo: ["F","R","U","R'","U'","F'"],
+        moves: ["F","R","U","R'","U'","F'"],
+        overrideHold: "L: Put in TOP-LEFT",
+        customTitle: { 0: "Open Front (clockwise)", 1: "Righty Move (1/4): Right up", 2: "Righty Move (2/4): Top left", 3: "Righty Move (3/4): Right down", 4: "Righty Move (4/4): Top right", 5: "Close Front (back up)" }
+      },
+      {
+        label: "3. Line → Cross", mask: "yellow_cross",
+        moves: ["F","R","U","R'","U'","F'"],
+        overrideHold: "Line: Hold FLAT",
+        customTitle: { 0: "Open Front (clockwise)", 1: "Righty Move (1/4): Right up", 2: "Righty Move (2/4): Top left", 3: "Righty Move (3/4): Right down", 4: "Righty Move (4/4): Top right", 5: "Close Front (back up)" }
+      }
     ]
   },
   {
@@ -1285,7 +1305,8 @@ function getActiveCase() { return STEPS[curStep].cases[curCase]; }
 
 function resetCamera() {
   camYaw = -0.58;
-  camPitch = STEPS[curStep].id === 8 ? 0.36 : 0.44;
+  const id = STEPS[curStep].id;
+  camPitch = id === 5 ? 0.72 : (id === 8 ? 0.36 : 0.44);
 }
 
 function toggleSlow() {
