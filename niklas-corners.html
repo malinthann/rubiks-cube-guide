@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rubik’s Cube Niklas Algorithm | Position Yellow Corners</title>
+<meta name="description" content="Find a good corner by checking two colors. Learn how to hold the cube for Niklas and what to do if zero, one or all four yellow corners fit.">
+<link rel="canonical" href="https://malinthann.github.io/rubiks-cube-guide/niklas-corners.html">
+<link rel="icon" type="image/svg+xml" href="assets/cube.svg">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Cube Guide">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rubik’s Cube Niklas Algorithm | Position Yellow Corners">
+<meta property="og:description" content="Find a good corner by checking two colors. Learn how to hold the cube for Niklas and what to do if zero, one or all four yellow corners fit.">
+<meta property="og:url" content="https://malinthann.github.io/rubiks-cube-guide/niklas-corners.html">
+<meta property="og:image" content="https://malinthann.github.io/rubiks-cube-guide/assets/step7_good_corner.jpg">
+<meta property="og:image:width" content="660">
+<meta property="og:image:height" content="440">
+<meta property="og:image:alt" content="Yellow corner between its matching side centers">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://malinthann.github.io/rubiks-cube-guide/niklas-corners.html","name":"Rubik’s Cube Niklas Algorithm | Position Yellow Corners","description":"Find a good corner by checking two colors. Learn how to hold the cube for Niklas and what to do if zero, one or all four yellow corners fit.","inLanguage":"en","image":"https://malinthann.github.io/rubiks-cube-guide/assets/step7_good_corner.jpg","isPartOf":{"@type":"WebSite","name":"Cube Guide","url":"https://malinthann.github.io/rubiks-cube-guide/"},"about":{"@type":"Thing","name":"3×3 Rubik’s Cube"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cube Guide","item":"https://malinthann.github.io/rubiks-cube-guide/"},{"@type":"ListItem","position":2,"name":"Rubik’s Cube Niklas Algorithm | Position Yellow Corners","item":"https://malinthann.github.io/rubiks-cube-guide/niklas-corners.html"}]}}</script>
+<link rel="stylesheet" href="tutor.css">
+<script defer src="steps.js"></script>
+<script defer src="tutor.js"></script>
+</head>
+<body data-step="7">
+<header class="topbar">
+  <div class="top-inner">
+    <div class="top-row">
+      <a href="./" class="brand" aria-label="Cube Guide home">
+        <span class="brand-mark">
+          <i style="background:#fde047"></i><i style="background:#22c55e"></i>
+          <i style="background:#3b82f6"></i><i style="background:#ef4444"></i>
+        </span>
+        Cube Guide
+      </a>
+      <div class="top-actions">
+        <button type="button" class="icon-pill" onclick="openStuckSheet()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Guide
+        </button>
+        <button type="button" class="icon-pill" id="vidToggleBtn" onclick="toggleVideo()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Video
+        </button>
+        <a class="icon-pill" href="Rubiks_Cube_Easy_Formulas_Guide.pdf" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          PDF
+        </a>
+      </div>
+    </div>
+    <nav class="step-tabs" id="stepTabs" aria-label="Solve a 3×3 Rubik’s Cube">
+      <a class="stab" href="white-daisy.html">1. Daisy</a>
+      <a class="stab" href="white-cross.html">2. White cross</a>
+      <a class="stab" href="white-corners.html">3. White corners</a>
+      <a class="stab" href="middle-layer.html">4. Middle layer</a>
+      <a class="stab" href="yellow-cross.html">5. Yellow cross</a>
+      <a class="stab" href="sune-yellow-edges.html">6. Sune</a>
+      <a class="stab active" href="niklas-corners.html" aria-current="step">7. Niklas</a>
+      <a class="stab" href="finish-yellow-corners.html">8. Finish</a>
+    </nav>
+  </div>
+</header>
+
+<main class="app">
+  <div class="step-header">
+    <h1 id="stepTitle">Place the corners</h1>
+    <p class="step-goal" id="stepGoal">Ignore yellow. Do the corner’s <strong>other two colors</strong> match the two side centers below it, in either order?</p>
+  </div>
+
+  <!-- Optional inline video drawer (toggled from top bar) -->
+  <div class="vid-drawer" id="vidDrawer"></div>
+
+  <!-- Segmented case switcher -->
+  <div class="seg-wrap" id="caseBar"></div>
+
+  <!-- 3D Studio Stage -->
+  <div class="stage">
+    <canvas id="cubeCanvas" aria-label="3D cube demonstration for Place the corners"></canvas>
+    <div class="hold-tag" id="holdTag">
+      <span class="hold-dot"></span>
+      <span id="holdText">Yellow on top</span>
+    </div>
+    <div class="stage-tools">
+      <button type="button" class="tool-btn" id="voiceBtn" onclick="toggleVoice()" title="Speak moves aloud" aria-label="Speak moves aloud">
+        <svg id="voiceIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button type="button" class="tool-btn" id="slowBtn" onclick="toggleSlow()">0.5×</button>
+      <button type="button" class="tool-btn" onclick="resetCamera()" title="Reset camera angle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+    <div class="drag-cue">Drag to rotate</div>
+  </div>
+
+  <!-- Unified Move & Playback Card -->
+  <section class="deck">
+    <div class="move-now">
+      <div class="move-glyph" id="moveGlyph"></div>
+      <div class="move-copy">
+        <div class="move-idx" id="moveIdx"></div>
+        <div class="move-title" id="moveTitle"></div>
+        <div class="move-sub" id="moveSub"></div>
+      </div>
+    </div>
+
+    <div class="seq-strip" id="seqStrip"></div>
+
+    <div class="controls">
+      <button type="button" class="c-icon" id="btnPrevMove" onclick="stepBackward()" aria-label="Previous move">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+      </button>
+      <button type="button" class="c-play" id="btnPlay" onclick="togglePlay()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>Play</span>
+      </button>
+      <button type="button" class="c-icon" id="btnNextMove" onclick="stepForward()" aria-label="Next move">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+      <button type="button" class="c-icon" onclick="replayCase()" aria-label="Replay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </section>
+
+
+</main>
+
+<!-- Slide-Up Complete Troubleshooting Sheet -->
+<div class="sheet-backdrop" id="stuckBackdrop" onclick="if(event.target===this) closeStuckSheet()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-hdr">
+      <div>
+        <h2 id="sheetTitle">Place the corners</h2>
+      </div>
+      <button type="button" class="sheet-close" onclick="closeStuckSheet()" aria-label="Close">×</button>
+    </div>
+    <div class="sheet-body" id="sheetBody">
+      <div class="guide-visual">
+        <div class="gv-pair">
+             <div class="gv-mini ok">
+               <svg viewBox="0 0 220 155"><polygon points="110,16 168,45 110,74 52,45" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><polygon points="52,45 110,74 110,136 52,107" fill="#ef4444" stroke="#0f172a" stroke-width="2"/><polygon points="110,74 168,45 168,107 110,136" fill="#22c55e" stroke="#0f172a" stroke-width="2"/><polygon points="110,54 134,66 110,78 86,66" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/><polygon points="86,66 110,78 110,104 86,92" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/><polygon points="110,78 134,66 134,92 110,104" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><circle cx="110" cy="79" r="30" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="5 3"/></svg>
+               <strong>✓ Good</strong><br/>Red and green fit here.
+             </div>
+             <div class="gv-mini no">
+               <svg viewBox="0 0 220 155"><polygon points="110,16 168,45 110,74 52,45" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><polygon points="52,45 110,74 110,136 52,107" fill="#22c55e" stroke="#0f172a" stroke-width="2"/><polygon points="110,74 168,45 168,107 110,136" fill="#f97316" stroke="#0f172a" stroke-width="2"/><polygon points="110,54 134,66 110,78 86,66" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/><polygon points="86,66 110,78 110,104 86,92" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/><polygon points="110,78 134,66 134,92 110,104" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/><circle cx="110" cy="79" r="30" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="5 3"/></svg>
+               <strong>✕ Wrong spot</strong><br/>Blue belongs elsewhere.
+             </div>
+           </div>
+        <ul class="instructions">
+          <li><strong>Ignore yellow.</strong> Compare the other two stickers with the side centers below the corner. Red and green belong between the red and green centers, even when twisted.</li>
+          <li><strong>0 fit</strong> · Keep yellow on top. Do Niklas once from any side, then count again.</li>
+          <li><strong>1 fits</strong> · Put it at the top front-left. Do Niklas once. If only one still fits, repeat once without changing your hold.</li>
+          <li><strong>Niklas</strong> · Right&nbsp;↑ · Top&nbsp;→ · Left&nbsp;↑ · Top&nbsp;← · Right&nbsp;↓ · Top&nbsp;→ · Left&nbsp;↓ · Top&nbsp;←</li>
+          <li><strong>4 fit</strong> · Go to Step 8 even if yellow faces sideways.</li>
+        </ul>
+      </div>
+      <a class="all-slides-link" href="slides.html#8">View slides →</a>
+      <h3 class="sheet-sec-lbl">Troubleshooting</h3>
+      <details class="fix-card">
+        <summary class="fix-q">Yellow faces sideways</summary>
+        <div class="fix-a">Ignore yellow. Compare the other two stickers with the two side centers below the corner. Either order counts.</div>
+        <button type="button" class="fix-demo-btn" onclick="launchFixDemo(0)">▶ Show in 3D</button>
+      </details>
+      <details class="fix-card">
+        <summary class="fix-q">No corners match</summary>
+        <div class="fix-a">Keep yellow on top. Do Niklas once from any side, then look for a matching corner.</div>
+        <button type="button" class="fix-demo-btn" onclick="launchFixDemo(3)">▶ Show in 3D</button>
+      </details>
+      <details class="fix-card">
+        <summary class="fix-q">One corner still matches after Niklas</summary>
+        <div class="fix-a">Keep that corner at the top front-left. Repeat all eight moves once with the same side facing you.</div>
+        <button type="button" class="fix-demo-btn" onclick="launchFixDemo(2)">▶ Show in 3D</button>
+      </details>
+      <details class="fix-card">
+        <summary class="fix-q">Two or three corners seem to match</summary>
+        <div class="fix-a">Check all four side edges in Step 6. Count again using both non-yellow stickers on each corner.</div>
+      </details>
+      <details class="fix-card">
+        <summary class="fix-q">All four corners match</summary>
+        <div class="fix-a">Go to Step 8, even if some yellow stickers face sideways.</div>
+      </details>
+      <details class="fix-card">
+        <summary class="fix-q">The cross or white layer changed</summary>
+        <div class="fix-a">Finish all eight turns. The top moves right, left, right, left. If a layer is still broken, return to the first unfinished step.</div>
+        <button type="button" class="fix-demo-btn" onclick="launchFixDemo(1)">▶ Show in 3D</button>
+      </details>
+      <div class="reference">
+        <a href="https://www.youtube.com/watch?v=iAa7_mDgjTw&amp;t=972s">Watch Step 7 with SoupTimmy ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="botbar">
+  <div class="bot-inner">
+    <a class="bnav prev" href="sune-yellow-edges.html">← Back</a>
+    <a class="bnav next" href="finish-yellow-corners.html">8. Finish →</a>
+  </div>
+</nav>
+</body>
+</html>

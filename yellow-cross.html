@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Yellow Cross on a 3×3 Rubik’s Cube | Dot, L and Line</title>
+<meta name="description" content="Learn the six turns for the yellow cross. See how to hold the dot, L shape or horizontal line, and when to stop before matching the side colors.">
+<link rel="canonical" href="https://malinthann.github.io/rubiks-cube-guide/yellow-cross.html">
+<link rel="icon" type="image/svg+xml" href="assets/cube.svg">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Cube Guide">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yellow Cross on a 3×3 Rubik’s Cube | Dot, L and Line">
+<meta property="og:description" content="Learn the six turns for the yellow cross. See how to hold the dot, L shape or horizontal line, and when to stop before matching the side colors.">
+<meta property="og:url" content="https://malinthann.github.io/rubiks-cube-guide/yellow-cross.html">
+<meta property="og:image" content="https://malinthann.github.io/rubiks-cube-guide/assets/step5_yellow_cross.jpg">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="420">
+<meta property="og:image:alt" content="Four yellow edges forming a cross on top">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://malinthann.github.io/rubiks-cube-guide/yellow-cross.html","name":"Yellow Cross on a 3×3 Rubik’s Cube | Dot, L and Line","description":"Learn the six turns for the yellow cross. See how to hold the dot, L shape or horizontal line, and when to stop before matching the side colors.","inLanguage":"en","image":"https://malinthann.github.io/rubiks-cube-guide/assets/step5_yellow_cross.jpg","isPartOf":{"@type":"WebSite","name":"Cube Guide","url":"https://malinthann.github.io/rubiks-cube-guide/"},"about":{"@type":"Thing","name":"3×3 Rubik’s Cube"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cube Guide","item":"https://malinthann.github.io/rubiks-cube-guide/"},{"@type":"ListItem","position":2,"name":"Yellow Cross on a 3×3 Rubik’s Cube | Dot, L and Line","item":"https://malinthann.github.io/rubiks-cube-guide/yellow-cross.html"}]}}</script>
+<link rel="stylesheet" href="tutor.css">
+<script defer src="steps.js"></script>
+<script defer src="tutor.js"></script>
+</head>
+<body data-step="5">
+<header class="topbar">
+  <div class="top-inner">
+    <div class="top-row">
+      <a href="./" class="brand" aria-label="Cube Guide home">
+        <span class="brand-mark">
+          <i style="background:#fde047"></i><i style="background:#22c55e"></i>
+          <i style="background:#3b82f6"></i><i style="background:#ef4444"></i>
+        </span>
+        Cube Guide
+      </a>
+      <div class="top-actions">
+        <button type="button" class="icon-pill" onclick="openStuckSheet()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Guide
+        </button>
+        <button type="button" class="icon-pill" id="vidToggleBtn" onclick="toggleVideo()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Video
+        </button>
+        <a class="icon-pill" href="Rubiks_Cube_Easy_Formulas_Guide.pdf" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          PDF
+        </a>
+      </div>
+    </div>
+    <nav class="step-tabs" id="stepTabs" aria-label="Solve a 3×3 Rubik’s Cube">
+      <a class="stab" href="white-daisy.html">1. Daisy</a>
+      <a class="stab" href="white-cross.html">2. White cross</a>
+      <a class="stab" href="white-corners.html">3. White corners</a>
+      <a class="stab" href="middle-layer.html">4. Middle layer</a>
+      <a class="stab active" href="yellow-cross.html" aria-current="step">5. Yellow cross</a>
+      <a class="stab" href="sune-yellow-edges.html">6. Sune</a>
+      <a class="stab" href="niklas-corners.html">7. Niklas</a>
+      <a class="stab" href="finish-yellow-corners.html">8. Finish</a>
+    </nav>
+  </div>
+</header>
+
+<main class="app">
+  <div class="step-header">
+    <h1 id="stepTitle">Make the yellow cross</h1>
+    <p class="step-goal" id="stepGoal">Ignore corners. Hold the yellow edges as shown, then do <strong>Front ↻ · Righty · Front ↺</strong>.</p>
+  </div>
+
+  <!-- Optional inline video drawer (toggled from top bar) -->
+  <div class="vid-drawer" id="vidDrawer"></div>
+
+  <!-- Segmented case switcher -->
+  <div class="seg-wrap" id="caseBar"></div>
+
+  <!-- 3D Studio Stage -->
+  <div class="stage">
+    <canvas id="cubeCanvas" aria-label="3D cube demonstration for Make the yellow cross"></canvas>
+    <div class="hold-tag" id="holdTag">
+      <span class="hold-dot"></span>
+      <span id="holdText">Yellow on top</span>
+    </div>
+    <div class="stage-tools">
+      <button type="button" class="tool-btn" id="voiceBtn" onclick="toggleVoice()" title="Speak moves aloud" aria-label="Speak moves aloud">
+        <svg id="voiceIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button type="button" class="tool-btn" id="slowBtn" onclick="toggleSlow()">0.5×</button>
+      <button type="button" class="tool-btn" onclick="resetCamera()" title="Reset camera angle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+    <div class="drag-cue">Drag to rotate</div>
+  </div>
+
+  <!-- Unified Move & Playback Card -->
+  <section class="deck">
+    <div class="move-now">
+      <div class="move-glyph" id="moveGlyph"></div>
+      <div class="move-copy">
+        <div class="move-idx" id="moveIdx"></div>
+        <div class="move-title" id="moveTitle"></div>
+        <div class="move-sub" id="moveSub"></div>
+      </div>
+    </div>
+
+    <div class="seq-strip" id="seqStrip"></div>
+
+    <div class="controls">
+      <button type="button" class="c-icon" id="btnPrevMove" onclick="stepBackward()" aria-label="Previous move">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+      </button>
+      <button type="button" class="c-play" id="btnPlay" onclick="togglePlay()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>Play</span>
+      </button>
+      <button type="button" class="c-icon" id="btnNextMove" onclick="stepForward()" aria-label="Next move">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+      <button type="button" class="c-icon" onclick="replayCase()" aria-label="Replay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </section>
+
+
+</main>
+
+<!-- Slide-Up Complete Troubleshooting Sheet -->
+<div class="sheet-backdrop" id="stuckBackdrop" onclick="if(event.target===this) closeStuckSheet()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-hdr">
+      <div>
+        <h2 id="sheetTitle">Make the yellow cross</h2>
+      </div>
+      <button type="button" class="sheet-close" onclick="closeStuckSheet()" aria-label="Close">×</button>
+    </div>
+    <div class="sheet-body" id="sheetBody">
+      <div class="guide-visual">
+        <div class="gv-photos"><img src="assets/s5_L.jpg" width="600" height="390" alt="Yellow edges forming an L at the back and left" loading="lazy" decoding="async"><span class="gv-arr">→</span><img src="assets/step5_yellow_cross.jpg" width="620" height="420" alt="Four yellow edges forming a cross on top" loading="lazy" decoding="async"></div>
+        <ul class="instructions">
+          <li>Look down at the yellow center. Ignore corners. With a <strong>dot</strong>, any side can face you. For an <strong>L</strong>, put the yellow edges at the back and left. Hold a <strong>line</strong> left to right.</li>
+          <li>Turn the front clockwise, do Righty, then turn the front counterclockwise.</li>
+          <li><strong>Righty</strong> · Right&nbsp;↑ · Top&nbsp;← · Right&nbsp;↓ · Top&nbsp;→</li>
+          <li>Check the shape after each round. Rotate the whole cube to set up the next shape. Stop when all four edges show yellow on top.</li>
+        </ul>
+      </div>
+      <a class="all-slides-link" href="slides.html#6">View slides →</a>
+      <h3 class="sheet-sec-lbl">Troubleshooting</h3>
+      <details class="fix-card">
+        <summary class="fix-q">I see a different shape</summary>
+        <div class="fix-a">Ignore corners. Look at the four edges touching the yellow center. If all four show yellow, go to Step 6.</div>
+      </details>
+      <details class="fix-card">
+        <summary class="fix-q">The L or line didn’t change as expected</summary>
+        <div class="fix-a">Look down from above. Put the L’s yellow edges at the back and left, or turn the line horizontally. Repeat the six turns.</div>
+        <button type="button" class="fix-demo-btn" onclick="launchFixDemo(1)">▶ Show in 3D</button>
+      </details>
+      <details class="fix-card">
+        <summary class="fix-q">Only one or three yellow edges face up</summary>
+        <div class="fix-a">Check the first two layers and recount without corners. If the count stays odd, an edge may have been reassembled upside down.</div>
+      </details>
+      <div class="reference">
+        <a href="https://www.youtube.com/watch?v=iAa7_mDgjTw&amp;t=761s">Watch Step 5 with SoupTimmy ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="botbar">
+  <div class="bot-inner">
+    <a class="bnav prev" href="middle-layer.html">← Back</a>
+    <a class="bnav next" href="sune-yellow-edges.html">6. Sune →</a>
+  </div>
+</nav>
+</body>
+</html>

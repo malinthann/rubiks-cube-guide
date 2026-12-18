@@ -50,3 +50,5 @@ const STUCK_GUIDES = {
     { q: "The cube is still scrambled at the end", a: "Check that you finished the last top-right turn. If the layers still don’t match, resume at the first unfinished step." }
   ]
 };
+
+if (typeof module !== "undefined") module.exports = STUCK_GUIDES;
