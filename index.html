@@ -1112,9 +1112,9 @@ const STEPS = [
   },
   {
     id: 7, pill: "7. Niklas", title: "Make All Good Corners",
-    goal: "A <strong>Good Corner</strong> sits between its 3 matching centers (even if twisted). Tap what you have:",
+    goal: "Put all 4 corners into their right <strong>3-wall spots</strong> (twisted sideways is <strong>DONE!</strong>). Lock your 1 Good Corner on <strong>Front-Left</strong>.",
     hold: "Good corner: Front-Left", ytStart: 972, ytEnd: 1078,
-    tip: "<strong>Think you have 2 or 3 good corners?</strong> Check that the yellow cross edges still match their centers — legally you can ONLY have 0, 1, or all 4!",
+    tip: "<strong>Niklas does NOT make the top all yellow!</strong> Once all 4 corners match their 3 walls (even twisted sideways), go straight to <strong>Step 8</strong>. Hold Good Corner on <strong>Front-Left</strong> (not Front-Right!).",
     cases: [
       {
         label: "What is Good?", mask: "full",
@@ -1316,9 +1316,10 @@ const STUCK_GUIDES = {
   ],
   7: [
     { q: "How do I tell if a corner is GOOD or BAD?", a: "Check the <strong>3 big colored walls</strong> around that corner! If the corner's 3 colors match those 3 walls in <strong>any order</strong> (even if twisted sideways!), it's <strong>GOOD</strong>. Tap below to inspect Good vs Bad in 3D!", demo: 0 },
+    { q: "I have 1 Good Corner, I keep running Niklas, and it STILL won't solve!", a: "Check 3 traps: <strong>(1)</strong> Is your 1 Good Corner on <strong>TOP FRONT-LEFT</strong> (NOT Front-Right!)? <strong>(2)</strong> Check all 4 corners — maybe all 4 are ALREADY Good (just twisted sideways — <strong>Niklas does NOT make the top all yellow</strong>; Step 8 does!). <strong>(3)</strong> Run Niklas <strong>2× in a row</strong> without turning the cube!", demo: 2 },
+    { q: "My Yellow Cross or white bottom broke during Niklas!", a: "One of the 8 turns went the wrong direction (notice top ALWAYS alternates: <strong>Right → Left → Right → Left</strong>, and never skip move 8!). Turn on <strong>0.5×</strong> + <strong>🔊 Voice</strong> and tap <strong>⏭</strong> one move at a time.", demo: 1 },
     { q: "I have 0 Good Corners!", a: "Hold the cube <strong>any way</strong> (Yellow on top) → run <strong>Niklas</strong> once → rotate whole cube so your new 1 Good Corner sits on <strong>Front-Left</strong> → run Niklas again! Tap below to watch the full 2-round fix.", demo: 3 },
-    { q: "I ran Niklas with 1 Good Corner on Front-Left and the other 3 are STILL bad!", a: "Totally normal! Sometimes corners need <strong>2 runs</strong> of Niklas. Keep that exact same Good Corner on <strong>Front-Left</strong> and run Niklas a 2nd time!", demo: 2 },
-    { q: "All 4 corners are already Good Corners (just twisted)!", a: "You're done with Step 7! Good corners do NOT need yellow facing up yet — go straight to <strong>Step 8</strong>!" },
+    { q: "All 4 corners are already Good Corners (just twisted)!", a: "You're DONE with Step 7! Good corners do NOT need yellow facing up yet — go straight to <strong>Step 8</strong>!" },
     { q: "I think I have 2 or 3 Good Corners!", a: "First check that all 4 <strong>Yellow Cross edges</strong> still match their side centers. Remember a corner is 'Good' as long as its 3 colors match the 3 surrounding walls (even if twisted). Only 0, 1, or 4 is legally possible — if truly 2 are swapped, two pieces were reassembled in the wrong spots." }
   ],
   8: [
