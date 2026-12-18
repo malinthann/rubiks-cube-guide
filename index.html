@@ -591,6 +591,9 @@
       <span id="holdText">Yellow on top</span>
     </div>
     <div class="stage-tools">
+      <button type="button" class="tool-btn" id="voiceBtn" onclick="toggleVoice()" title="Speak moves aloud" aria-label="Speak moves aloud">
+        <svg id="voiceIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
       <button type="button" class="tool-btn" id="slowBtn" onclick="toggleSlow()">0.5×</button>
       <button type="button" class="tool-btn" onclick="resetCamera()" title="Reset camera angle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -657,20 +660,20 @@ const STICKER_HEX = {
 };
 
 const MOVE_DEFS = {
-  "R":  { axis: 'x', layer:  1, angle: -Math.PI / 2, short: "Right ↑",   title: "Right hand up",              sub: "Push the right column away from you" },
-  "R'": { axis: 'x', layer:  1, angle:  Math.PI / 2, short: "Right ↓",   title: "Right hand down",            sub: "Pull the right column back toward you" },
-  "L'": { axis: 'x', layer: -1, angle: -Math.PI / 2, short: "Left ↑",    title: "Left hand up",               sub: "Push the left column away from you" },
-  "L":  { axis: 'x', layer: -1, angle:  Math.PI / 2, short: "Left ↓",    title: "Left hand down",             sub: "Pull the left column back toward you" },
-  "U":  { axis: 'y', layer:  1, angle: -Math.PI / 2, short: "Top ←",     title: "Push top left",              sub: "Flick the top layer left with your right index finger" },
-  "U'": { axis: 'y', layer:  1, angle:  Math.PI / 2, short: "Top →",     title: "Push top right",             sub: "Flick the top layer right with your left index finger" },
-  "U2": { axis: 'y', layer:  1, angle: -Math.PI,     short: "Top ← 2×",  title: "Push top left twice",        sub: "Flick the top layer left two times (1, 2)" },
-  "D":  { axis: 'y', layer: -1, angle:  Math.PI / 2, short: "Bottom →",  title: "Turn only the bottom layer", sub: "Keep the top still — slide the next corner to bottom-right" },
-  "D'": { axis: 'y', layer: -1, angle: -Math.PI / 2, short: "Bottom ←",  title: "Align the bottom layer",     sub: "One last turn of the bottom layer to finish" },
-  "F":  { axis: 'z', layer:  1, angle: -Math.PI / 2, short: "Front ↻",   title: "Turn front clockwise",       sub: "Rotate the front face so its right side goes down" },
-  "F'": { axis: 'z', layer:  1, angle:  Math.PI / 2, short: "Front ↺",   title: "Turn front back up",         sub: "Rotate the front face counter-clockwise" },
-  "F2": { axis: 'z', layer:  1, angle: -Math.PI,     short: "Front 2×",  title: "Flip front twice (1, 2)",    sub: "Turn the front face 180° all the way around" },
-  "y":  { axis: 'y', layer:  0, angle: -Math.PI / 2, short: "Turn ←",    title: "Rotate whole cube left",     sub: "Turn the cube so the right side now faces you" },
-  "y'": { axis: 'y', layer:  0, angle:  Math.PI / 2, short: "Turn →",    title: "Rotate whole cube right",    sub: "Turn the cube so the left side now faces you" },
+  "R":  { axis: 'x', layer:  1, angle: -Math.PI / 2, short: "Right ↑",   speak: "Right up",             title: "Right hand up",              sub: "Push the right column away from you" },
+  "R'": { axis: 'x', layer:  1, angle:  Math.PI / 2, short: "Right ↓",   speak: "Right down",           title: "Right hand down",            sub: "Pull the right column back toward you" },
+  "L'": { axis: 'x', layer: -1, angle: -Math.PI / 2, short: "Left ↑",    speak: "Left up",              title: "Left hand up",               sub: "Push the left column away from you" },
+  "L":  { axis: 'x', layer: -1, angle:  Math.PI / 2, short: "Left ↓",    speak: "Left down",            title: "Left hand down",             sub: "Pull the left column back toward you" },
+  "U":  { axis: 'y', layer:  1, angle: -Math.PI / 2, short: "Top ←",     speak: "Top left",             title: "Push top left",              sub: "Flick the top layer left with your right index finger" },
+  "U'": { axis: 'y', layer:  1, angle:  Math.PI / 2, short: "Top →",     speak: "Top right",            title: "Push top right",             sub: "Flick the top layer right with your left index finger" },
+  "U2": { axis: 'y', layer:  1, angle: -Math.PI,     short: "Top ← 2×",  speak: "Top left twice",       title: "Push top left twice",        sub: "Flick the top layer left two times (1, 2)" },
+  "D":  { axis: 'y', layer: -1, angle:  Math.PI / 2, short: "Bottom →",  speak: "Turn only the bottom", title: "Turn only the bottom layer", sub: "Keep the top still — slide the next corner to bottom-right" },
+  "D'": { axis: 'y', layer: -1, angle: -Math.PI / 2, short: "Bottom ←",  speak: "Bottom back",          title: "Align the bottom layer",     sub: "One last turn of the bottom layer to finish" },
+  "F":  { axis: 'z', layer:  1, angle: -Math.PI / 2, short: "Front ↻",   speak: "Front clockwise",      title: "Turn front clockwise",       sub: "Rotate the front face so its right side goes down" },
+  "F'": { axis: 'z', layer:  1, angle:  Math.PI / 2, short: "Front ↺",   speak: "Front back up",        title: "Turn front back up",         sub: "Rotate the front face counter-clockwise" },
+  "F2": { axis: 'z', layer:  1, angle: -Math.PI,     short: "Front 2×",  speak: "Front twice",          title: "Flip front twice (1, 2)",    sub: "Turn the front face 180° all the way around" },
+  "y":  { axis: 'y', layer:  0, angle: -Math.PI / 2, short: "Turn ←",    speak: "Turn whole cube left", title: "Rotate whole cube left",     sub: "Turn the cube so the right side now faces you" },
+  "y'": { axis: 'y', layer:  0, angle:  Math.PI / 2, short: "Turn →",    speak: "Turn whole cube right",title: "Rotate whole cube right",    sub: "Turn the cube so the left side now faces you" },
 };
 
 function invertToken(tok) {
@@ -927,8 +930,38 @@ function makeMoveGlyph(code) {
 
 /* ── 4. State & Controls ───────────────────────────────── */
 let curStep = 0, curCase = 0, cubies = [], moveIndex = 0;
-let isPlaying = false, slowMode = false, anim = null, playTimer = null, vidOpen = false;
+let isPlaying = false, slowMode = false, voiceOn = false, anim = null, playTimer = null, vidOpen = false;
 let camYaw = -0.58, camPitch = 0.44, confetti = [];
+
+const SVG_VOL_ON  = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+const SVG_VOL_OFF = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+
+function speakText(text) {
+  if (!voiceOn || !('speechSynthesis' in window) || !text) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = slowMode ? 0.9 : 1.08;
+    u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  const btn = document.getElementById('voiceBtn');
+  btn.classList.toggle('on', voiceOn);
+  document.getElementById('voiceIcon').innerHTML = voiceOn ? SVG_VOL_ON : SVG_VOL_OFF;
+  if (voiceOn) {
+    // Unlock iOS/Safari audio immediately on tap
+    const cObj = getActiveCase();
+    const tok = cObj.moves[moveIndex];
+    speakText(tok ? MOVE_DEFS[tok].speak : 'Voice on');
+  } else if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
 
 const canvas = document.getElementById('cubeCanvas');
 const ctx = canvas.getContext('2d');
@@ -993,6 +1026,7 @@ function updatePlayButton() {
 function stopPlayback() {
   isPlaying = false;
   clearTimeout(playTimer);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   updatePlayButton();
 }
 
@@ -1118,6 +1152,7 @@ function jumpToMove(targetIdx) {
 function startMoveAnim(tok, dir, onDone) {
   const m = MOVE_DEFS[tok];
   const baseDur = Math.abs(m.angle) > 2 ? 540 : 400;
+  if (dir === 1 && voiceOn) speakText(m.speak);
   anim = { tok, dir, startTime: performance.now(), duration: slowMode ? baseDur * 1.85 : baseDur, onDone };
   renderDeck();
 }
@@ -1140,8 +1175,10 @@ function stepForward(auto = false) {
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2100);
       if (curStep === 7) spawnConfetti();
+      if (voiceOn) speakText(curStep === 7 ? 'Cube solved!' : 'Step complete');
     } else if (auto && isPlaying) {
-      playTimer = setTimeout(() => stepForward(true), slowMode ? 480 : 230);
+      const pause = voiceOn ? (slowMode ? 900 : 620) : (slowMode ? 480 : 230);
+      playTimer = setTimeout(() => stepForward(true), pause);
     }
   });
 }
@@ -1320,6 +1357,9 @@ function renderFrame(now) {
   quads.sort((a, b) => a.z - b.z);
   for (const q of quads) drawRoundedQuad(q.pts, q.fill, q.stroke, q.lw);
 
+  // Glowing 3D directional arrow painted right over the active slice!
+  draw3DMoveArrow(now, w, h);
+
   if (confetti.length) {
     for (const p of confetti) {
       p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.rot += 0.14; p.life -= 0.012;
@@ -1334,6 +1374,120 @@ function renderFrame(now) {
     confetti = confetti.filter(p => p.life > 0);
   }
   requestAnimationFrame(renderFrame);
+}
+
+/* ── 7. Glowing 3D Move Arrow Directly on the Cube ─────── */
+function get3DArrowPath(tok) {
+  const zF = 1.66;
+  const pts = [];
+  let badge = null;
+  let color = '#16a34a';
+
+  if (tok === 'R' || tok === "R'") {
+    const y0 = tok === 'R' ? -0.92 : 0.92, y1 = -y0;
+    for (let i = 0; i <= 10; i++) pts.push([1.0, y0 + (y1 - y0) * (i / 10), zF]);
+  } else if (tok === "L'" || tok === 'L') {
+    const y0 = tok === "L'" ? -0.92 : 0.92, y1 = -y0;
+    for (let i = 0; i <= 10; i++) pts.push([-1.0, y0 + (y1 - y0) * (i / 10), zF]);
+  } else if (tok === 'U' || tok === "U'" || tok === 'U2') {
+    const x0 = tok === "U'" ? -0.95 : 0.95, x1 = -x0;
+    for (let i = 0; i <= 10; i++) pts.push([x0 + (x1 - x0) * (i / 10), 1.0, zF]);
+    if (tok === 'U2') badge = '2×';
+  } else if (tok === 'D' || tok === "D'") {
+    const x0 = tok === 'D' ? -0.95 : 0.95, x1 = -x0;
+    for (let i = 0; i <= 10; i++) pts.push([x0 + (x1 - x0) * (i / 10), -1.0, zF]);
+  } else if (tok === 'F' || tok === "F'" || tok === 'F2') {
+    // Sweeping arc on the front face
+    const r = 1.08;
+    const a0 = tok === "F'" ? 0.35 * Math.PI : 0.68 * Math.PI;
+    const a1 = tok === "F'" ? 1.12 * Math.PI : -0.12 * Math.PI;
+    for (let i = 0; i <= 14; i++) {
+      const a = a0 + (a1 - a0) * (i / 14);
+      pts.push([Math.cos(a) * r, Math.sin(a) * r, zF]);
+    }
+    if (tok === 'F2') badge = '2×';
+  } else if (tok === 'y' || tok === "y'") {
+    color = '#2563eb';
+    const r = 1.98;
+    const a0 = tok === 'y' ? 0.68 : -0.68;
+    const a1 = -a0;
+    for (let i = 0; i <= 14; i++) {
+      const a = a0 + (a1 - a0) * (i / 14);
+      pts.push([Math.sin(a) * r, 0, Math.cos(a) * r]);
+    }
+  }
+  return { pts, badge, color };
+}
+
+function draw3DMoveArrow(now, w, h) {
+  const cObj = getActiveCase();
+  if (!cObj) return;
+  const tok = anim ? (anim.dir === 1 ? anim.tok : null) : (moveIndex < cObj.moves.length ? cObj.moves[moveIndex] : null);
+  if (!tok) return;
+
+  const { pts, badge, color } = get3DArrowPath(tok);
+  if (pts.length < 2) return;
+
+  const proj = pts.map(p => projectPoint(p, w, h));
+  const pulse = anim ? 0.95 : (0.82 + 0.18 * Math.sin(now * 0.0055));
+
+  ctx.save();
+  ctx.globalAlpha = pulse;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Crisp white halo so arrow pops against ANY cube color (even green!)
+  ctx.beginPath();
+  ctx.moveTo(proj[0].x, proj[0].y);
+  for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].x, proj[i].y);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.lineWidth = 11.5;
+  ctx.stroke();
+
+  // Vibrant emerald / blue arrow shaft
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 5.6;
+  ctx.stroke();
+
+  // Crisp arrowhead aligned to final projected segment
+  const tip = proj[proj.length - 1];
+  const prev = proj[proj.length - 2];
+  const ang = Math.atan2(tip.y - prev.y, tip.x - prev.x);
+  const headLen = 15, headW = 10;
+
+  const drawHead = (scale, fill) => {
+    const L = headLen * scale, W = headW * scale;
+    const bx = tip.x - Math.cos(ang) * (L * 0.72);
+    const by = tip.y - Math.sin(ang) * (L * 0.72);
+    const nx = -Math.sin(ang), ny = Math.cos(ang);
+    ctx.beginPath();
+    ctx.moveTo(tip.x + Math.cos(ang) * (L * 0.32), tip.y + Math.sin(ang) * (L * 0.32));
+    ctx.lineTo(bx + nx * W, by + ny * W);
+    ctx.lineTo(bx - nx * W, by - ny * W);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  };
+  drawHead(1.32, 'rgba(255, 255, 255, 0.95)');
+  drawHead(1.0, color);
+
+  // Optional 2x pill badge for U2 / F2
+  if (badge) {
+    const mid = proj[Math.floor(proj.length / 2)];
+    ctx.fillStyle = '#0f172a';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(mid.x - 16, mid.y - 26, 32, 22, 11);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#fde047';
+    ctx.font = '800 12px Inter, -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badge, mid.x, mid.y - 14.5);
+  }
+  ctx.restore();
 }
 
 const urlStep = parseInt(new URLSearchParams(location.search).get('step') || '1', 10);
