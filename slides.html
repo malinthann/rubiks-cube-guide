@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Cube Guide — Easy Visual Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --hairline: rgba(15, 23, 42, 0.08);
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    line-height: 1.45;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(245, 246, 248, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+    padding: 10px 16px;
+  }
+  .top-in {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 0.96rem;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+
+  /* 12-Segment Progress Bar */
+  .pbar {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+  }
+  .pseg {
+    height: 5px;
+    border-radius: 99px;
+    background: #dbe2ea;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.18s;
+  }
+  .pseg.done { background: #86efac; }
+  .pseg.now { background: var(--green); }
+
+  /* Slide Viewport */
+  main {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 14px 14px 92px 14px;
+  }
+  .slide { display: none; animation: fadeIn 0.2s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    padding: 18px 18px 20px 18px;
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .stag {
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+  .try3d {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    padding: 4px 10px;
+    border-radius: 99px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .card h1 {
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    color: var(--ink);
+  }
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lead {
+    font-size: 0.94rem;
+    color: var(--ink-2);
+  }
+  .lead strong { color: var(--ink); }
+
+  .photo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .photo-row img {
+    width: 45%;
+    max-width: 195px;
+    border-radius: 12px;
+    border: 1px solid var(--hairline);
+    display: block;
+  }
+  .photo-row img:only-child {
+    width: 68%;
+    max-width: 240px;
+  }
+  .arr-big {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--green);
+  }
+
+  .diagram-svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    background: var(--bg);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .bullets strong { color: var(--ink); }
+
+  .pill-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.86rem;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 13px;
+    padding: 11px 13px;
+    font-weight: 600;
+  }
+
+  .callout {
+    border-radius: 13px;
+    padding: 11px 13px;
+    font-size: 0.88rem;
+    color: #334155;
+    background: var(--bg);
+    border-left: 4px solid #64748b;
+  }
+  .callout strong { color: var(--ink); }
+  .callout.good { background: #f0fdf4; border-left-color: #16a34a; color: #14532d; }
+  .callout.good strong { color: #14532d; }
+  .callout.warn { background: #fefce8; border-left-color: #eab308; color: #713f12; }
+  .callout.warn strong { color: #713f12; }
+  .callout.danger { background: #fef2f2; border-left-color: #dc2626; color: #7f1d1d; }
+  .callout.danger strong { color: #7f1d1d; }
+
+  .mini-note {
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    text-align: center;
+  }
+
+  .mgrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+  .mchip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: 11px;
+    padding: 6px 8px 5px 8px;
+    min-width: 72px;
+  }
+  .mgrid.sm .mchip { min-width: 62px; padding: 5px 5px 4px 5px; }
+  .mchip span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .yrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ybox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .ybox span { font-size: 0.72rem; font-weight: 700; color: var(--ink-2); }
+  .yarr { font-size: 1.15rem; font-weight: 900; color: var(--green); margin-bottom: 14px; }
+
+  /* Bottom Navigation */
+  .botbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--hairline);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .bot-in {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    height: 48px;
+    border-radius: 13px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn.back {
+    flex: 0.45;
+    border: 1px solid var(--hairline);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .btn.next {
+    flex: 1;
+    border: 0;
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn:disabled { opacity: 0.3; cursor: default; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="top-in">
+    <div class="top-row">
+      <a class="brand" href="index.html">← 3D Cube Tutor</a>
+      <span class="count" id="slideCount">Slide 1 of 12</span>
+    </div>
+    <div class="pbar" id="pbar"></div>
+  </div>
+</header>
+
+<main id="deck">
+  
+    <section class="slide active" data-idx="0" data-step="3">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Start Here</span>
+          <a class="try3d" href="index.html?step=3">Try in 3D →</a>
+        </div>
+        <h1>Learn 1 Move = Solve 80% of the Cube</h1>
+        <div class="card-body">
+          <p class="lead">You don't need to memorize hard codes. Almost the whole cube uses just <strong>4 tiny moves</strong> called the <strong>Righty Move</strong>:</p>
+          <div class="mgrid"><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 27 V7 M38.5 12.5 L44 6.5 L49.5 12.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1. Right up</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M52 17 H37 M42.5 11.5 L36.5 17 L42.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2. Top left</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 7 V27 M38.5 21.5 L44 27.5 L49.5 21.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3. Right down</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M36 17 H51 M45.5 11.5 L51.5 17 L45.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>4. Top right</span></div></div>
+          <div class="callout good">
+            <strong>Feel the rhythm in your hands:</strong><br/>
+            Right hand <strong>UP</strong> → push top left (right finger) → Right hand <strong>DOWN</strong> → flick top right (left finger).
+          </div>
+          <p class="mini-note">Practice doing it <strong>6 times in a row</strong> on a solved cube — it magically returns to solved!</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="1" data-step="1">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 1 of 8 · Daisy</span>
+          <a class="try3d" href="index.html?step=1">Try in 3D →</a>
+        </div>
+        <h1>Make a Flower (Yellow Center + 4 White Petals)</h1>
+        <div class="card-body">
+          <div class="photo-row"><img src="assets/step1_daisy.jpg" alt="Daisy"/></div>
+          <p class="lead">Hold <strong>Yellow on top</strong>. Bring <strong>4 white middle edges</strong> around it. <strong>Ignore white corners!</strong></p>
+          <div class="bullets">
+            <div><strong>On Side:</strong> Push straight UP.</div>
+            <div><strong>On Front:</strong> Turn front once to move it to the side, then push UP.</div>
+            <div><strong>On Bottom:</strong> Swing front UP twice (1, 2).</div>
+          </div>
+          <div class="callout warn"><strong>Golden rule:</strong> Always turn the top layer to an <strong>empty space</strong> before pushing a white piece up so you don't kick another petal out!</div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="2" data-step="2">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 2 of 8 · White Cross</span>
+          <a class="try3d" href="index.html?step=2">Try in 3D →</a>
+        </div>
+        <h1>Match Color → Flip Down Twice</h1>
+        <div class="card-body">
+          <div class="photo-row"><img src="assets/s2_match.jpg" alt="Match orange"/><span class="arr-big">→</span><img src="assets/step2_white_cross.jpg" alt="White cross"/></div>
+          <p class="lead">Keep <strong>Yellow on top</strong>. Repeat these 2 tiny steps for all 4 sides:</p>
+          <div class="bullets">
+            <div><strong>1. Match:</strong> Turn ONLY the top until a white petal's side color matches the front center <em>(make sure white is on top!)</em>.</div>
+            <div><strong>2. Flip down:</strong> Turn the front face <strong>twice (1, 2)</strong> to drop white to the bottom.</div>
+          </div>
+          <div class="mgrid"><div class="mchip"><svg width="68" height="32" viewBox="0 0 68 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M39 12 A7.5 7.5 0 1 1 40 22.5" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><polygon points="39,25.5 36.5,19 43,21" fill="#16a34a"/><text x="60.5" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d" font-family="Inter, sans-serif">2×</text></svg><span>Flip Front 2×</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="3" data-step="3">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 3 of 8 · White Layer</span>
+          <a class="try3d" href="index.html?step=3">Try in 3D →</a>
+        </div>
+        <h1>Sandwich the Corner → Repeat Righty Move</h1>
+        <div class="card-body">
+          <div class="photo-row"><img src="assets/s3_sandwich.jpg" alt="Sandwich"/><span class="arr-big">→</span><img src="assets/step3_white_layer.jpg" alt="White layer"/></div>
+          <div class="bullets">
+            <div><strong>1. Find white on top:</strong> Pick any top corner with white. Look at its <strong>other 2 colors</strong> (ex: Green &amp; Red).</div>
+            <div><strong>2. Sandwich it:</strong> Turn top until it sits <strong>between</strong> those 2 matching walls (on your front-right).</div>
+            <div><strong>3. Repeat Righty Move</strong> (1, 3, or 5 times) until it drops cleanly into the bottom!</div>
+          </div>
+          <div class="callout"><strong>Stuck on bottom?</strong> Hold the misplaced bottom corner at front-right and do <strong>1 Righty Move</strong> to pop it up to the top!</div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="4" data-step="4">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 4 of 8 · 2nd Layer</span>
+          <a class="try3d" href="index.html?step=4">Try in 3D →</a>
+        </div>
+        <h1>Push Away → White Out → Turn Cube → White In</h1>
+        <div class="card-body">
+          <div class="photo-row"><img src="assets/s4_match.jpg" alt="Match 2nd"/><span class="arr-big">→</span><img src="assets/step4_second_layer.jpg" alt="2nd layer"/></div>
+          <p class="lead">Find a top edge with <strong>NO yellow</strong>. Match its front color to the center, then check if its top color goes <strong>Right</strong> or <strong>Left</strong>:</p>
+          <div class="pill-box">
+            <div><strong>Going Right:</strong> Top ← · Righty · Turn cube left · Lefty</div>
+            <div><strong>Going Left:&nbsp;</strong> Top → · Lefty · Turn cube right · Righty</div>
+          </div>
+          <div class="callout"><strong>Piece still stuck in 2nd layer?</strong> Hold that stuck piece on your <strong>RIGHT</strong> and run <strong>Going Right</strong> once — it kicks it straight out to the top!</div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="5" data-step="5">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 5 of 8 · Yellow Cross</span>
+          <a class="try3d" href="index.html?step=5">Try in 3D →</a>
+        </div>
+        <h1>Just 3 Parts: Open Front → Righty → Close Front</h1>
+        <div class="card-body">
+          <div class="yrow">
+            <div class="ybox"><svg width="49" height="49" viewBox="0 0 49 49"><rect width="49" height="49" rx="6" fill="#0f172a"/><rect x="3" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="3" y="18" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="18" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="18" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="3" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/></svg><span>1. Dot (Any)</span></div>
+            <span class="yarr">→</span>
+            <div class="ybox"><svg width="49" height="49" viewBox="0 0 49 49"><rect width="49" height="49" rx="6" fill="#0f172a"/><rect x="3" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="3" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="3" y="18" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="18" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="18" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="3" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/></svg><span>2. L (Top-Left)</span></div>
+            <span class="yarr">→</span>
+            <div class="ybox"><svg width="49" height="49" viewBox="0 0 49 49"><rect width="49" height="49" rx="6" fill="#0f172a"/><rect x="3" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="3" y="18" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="18" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="18" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="3" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/></svg><span>3. Line (Flat)</span></div>
+            <span class="yarr">→</span>
+            <div class="ybox"><svg width="49" height="49" viewBox="0 0 49 49"><rect width="49" height="49" rx="6" fill="#0f172a"/><rect x="3" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="3" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="3" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="3" y="18" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="18" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="18" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="3" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/><rect x="18" y="33" width="13" height="13" rx="2.2" fill="#fde047" stroke="#0f172a" stroke-width="0.9"/><rect x="33" y="33" width="13" height="13" rx="2.2" fill="#94a3b8" stroke="#0f172a" stroke-width="0.9"/></svg><span>Cross!</span></div>
+          </div>
+          <p class="lead"><strong>Ignore the corners!</strong> You're NOT learning 6 random moves — just sandwich 1 Righty Move inside Front:</p>
+          <div class="mgrid"><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M39 12 A7.5 7.5 0 1 1 40 22.5" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><polygon points="39,25.5 36.5,19 43,21" fill="#16a34a"/></svg><span>Open Front</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 27 V7 M38.5 12.5 L44 6.5 L49.5 12.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right up</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M52 17 H37 M42.5 11.5 L36.5 17 L42.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top left</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 7 V27 M38.5 21.5 L44 27.5 L49.5 21.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right down</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M36 17 H51 M45.5 11.5 L51.5 17 L45.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top right</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M49 12 A7.5 7.5 0 1 0 48 22.5" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><polygon points="49,25.5 51.5,19 45,21" fill="#16a34a"/></svg><span>Close Front</span></div></div>
+          <div class="callout good">Every time you do it, your top upgrades one step: <strong>Dot → L → Line → Cross!</strong></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="6" data-step="6">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 6 of 8 · Sune</span>
+          <a class="try3d" href="index.html?step=6">Try in 3D →</a>
+        </div>
+        <h1>Match 2 Edges (Check the Back!) → Sune</h1>
+        <div class="card-body">
+          <p class="lead">Turn <strong>ONLY the top</strong> and check all 4 sides (including the <strong>BACK!</strong>) until 2 edges match:</p>
+          <div class="bullets">
+            <div><strong>Next to each other:</strong> Hold the 2 matched edges on <strong>BACK &amp; RIGHT</strong> → run Sune once → all 4 match!</div>
+            <div><strong>Opposite (Front &amp; Back):</strong> Run Sune once → <strong>turn top</strong> to find 2 next to each other → move to <strong>Back &amp; Right</strong> → run Sune again!</div>
+          </div>
+          <div class="mgrid sm"><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 27 V7 M38.5 12.5 L44 6.5 L49.5 12.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↑</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M52 17 H37 M42.5 11.5 L36.5 17 L42.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 7 V27 M38.5 21.5 L44 27.5 L49.5 21.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↓</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M52 17 H37 M42.5 11.5 L36.5 17 L42.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 27 V7 M38.5 12.5 L44 6.5 L49.5 12.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↑</span></div><div class="mchip"><svg width="68" height="32" viewBox="0 0 68 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M52 17 H37 M42.5 11.5 L36.5 17 L42.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="60.5" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d" font-family="Inter, sans-serif">2×</text></svg><span>Top ← 2×</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 7 V27 M38.5 21.5 L44 27.5 L49.5 21.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↓</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M52 17 H37 M42.5 11.5 L36.5 17 L42.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div></div>
+          <div class="callout good"><strong>Trick:</strong> Watch the white bar on the right go UP, go away, come back on the <strong>2× flick</strong>, and go DOWN!</div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="7" data-step="7">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 7 (Part 1 of 3) · Spot a GOOD Corner</span>
+          <a class="try3d" href="index.html?step=7">Try in 3D →</a>
+        </div>
+        <h1>Ignore Yellow! Just Check the Other 2 Colors</h1>
+        <div class="card-body">
+          
+    <svg viewBox="0 0 320 205" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top roof (Yellow - dimmed badge says IGNORE YELLOW) -->
+      <polygon points="160,28 232,64 160,100 88,64" fill="#fef08a" stroke="#0f172a" stroke-width="2.2"/>
+      <!-- Left Wall -->
+      <polygon points="88,64 160,100 160,178 88,142" fill="#ef4444" stroke="#0f172a" stroke-width="2.2"/>
+      <!-- Right Wall -->
+      <polygon points="160,100 232,64 232,142 160,178" fill="#22c55e" stroke="#0f172a" stroke-width="2.2"/>
+
+      <!-- Highlighted Top-Front Corner Cubie -->
+      <polygon points="160,74 190,89 160,104 130,89" fill="#22c55e" stroke="#0f172a" stroke-width="2.8"/>
+      <polygon points="130,89 160,104 160,138 130,123" fill="#fde047" stroke="#0f172a" stroke-width="2.8"/>
+      <polygon points="160,104 190,89 190,123 160,138" fill="#ef4444" stroke="#0f172a" stroke-width="2.8"/>
+
+      <!-- Dashed Ring -->
+      <circle cx="160" cy="106" r="39" fill="none" stroke="#ffffff" stroke-width="6.5"/>
+      <circle cx="160" cy="106" r="39" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-dasharray="6 4"/>
+
+      <!-- Wall Labels -->
+      <rect x="108" y="4" width="104" height="20" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
+      <text x="160" y="17.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">Ignore Yellow Top</text>
+
+      <text x="44" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">LEFT WALL</text>
+      <text x="44" y="144" text-anchor="middle" font-size="13" font-weight="900" fill="#ef4444">RED</text>
+
+      <text x="276" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">RIGHT WALL</text>
+      <text x="276" y="144" text-anchor="middle" font-size="13" font-weight="900" fill="#22c55e">GREEN</text>
+    </svg>
+          <div class="callout good">
+            <strong>✅ THIS IS A GOOD CORNER!</strong><br/>
+            Ignore Yellow. Its other 2 colors are <strong>Red &amp; Green</strong>.<br/>
+            The 2 walls right below it are <strong>Red &amp; Green</strong>.<br/>
+            <strong>Same 2 colors = GOOD!</strong> <em>(Even though it's twisted sideways!)</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="8" data-step="7">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 7 (Part 2 of 3) · Spot a BAD Corner</span>
+          <a class="try3d" href="index.html?step=7">Try in 3D →</a>
+        </div>
+        <h1>Even 1 Wrong Color = BAD Corner</h1>
+        <div class="card-body">
+          
+    <svg viewBox="0 0 320 205" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top roof (Yellow - dimmed badge says IGNORE YELLOW) -->
+      <polygon points="160,28 232,64 160,100 88,64" fill="#fef08a" stroke="#0f172a" stroke-width="2.2"/>
+      <!-- Left Wall -->
+      <polygon points="88,64 160,100 160,178 88,142" fill="#22c55e" stroke="#0f172a" stroke-width="2.2"/>
+      <!-- Right Wall -->
+      <polygon points="160,100 232,64 232,142 160,178" fill="#f97316" stroke="#0f172a" stroke-width="2.2"/>
+
+      <!-- Highlighted Top-Front Corner Cubie -->
+      <polygon points="160,74 190,89 160,104 130,89" fill="#fde047" stroke="#0f172a" stroke-width="2.8"/>
+      <polygon points="130,89 160,104 160,138 130,123" fill="#f97316" stroke="#0f172a" stroke-width="2.8"/>
+      <polygon points="160,104 190,89 190,123 160,138" fill="#2563eb" stroke="#0f172a" stroke-width="2.8"/>
+
+      <!-- Dashed Ring -->
+      <circle cx="160" cy="106" r="39" fill="none" stroke="#ffffff" stroke-width="6.5"/>
+      <circle cx="160" cy="106" r="39" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-dasharray="6 4"/>
+
+      <!-- Wall Labels -->
+      <rect x="108" y="4" width="104" height="20" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
+      <text x="160" y="17.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">Ignore Yellow Top</text>
+
+      <text x="44" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">LEFT WALL</text>
+      <text x="44" y="144" text-anchor="middle" font-size="13" font-weight="900" fill="#22c55e">GREEN</text>
+
+      <text x="276" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">RIGHT WALL</text>
+      <text x="276" y="144" text-anchor="middle" font-size="13" font-weight="900" fill="#f97316">ORANGE</text>
+    </svg>
+          <div class="callout danger">
+            <strong>❌ THIS IS A BAD CORNER!</strong><br/>
+            Ignore Yellow. Its other 2 colors are <strong>Orange &amp; Blue</strong>.<br/>
+            The 2 walls right below it are <strong>Green &amp; Orange</strong>.<br/>
+            <strong>There is NO Blue wall here → BAD!</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="9" data-step="7">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 7 (Part 3 of 3) · Niklas</span>
+          <a class="try3d" href="index.html?step=7">Try in 3D →</a>
+        </div>
+        <h1>Lock 1 Good Corner on Front-Left → Niklas</h1>
+        <div class="card-body">
+          <div class="bullets">
+            <div><strong>All 4 Good</strong> <em>(even twisted!)</em> → <strong>Skip straight to Step 8!</strong></div>
+            <div><strong>1 Good</strong> → Put it on your <strong>TOP FRONT-LEFT</strong> (not front-right!) → run Niklas (1× or 2×).</div>
+            <div><strong>0 Good</strong> → Hold any way → run Niklas once → now you'll have 1 Good!</div>
+          </div>
+          <div class="mgrid sm"><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 27 V7 M38.5 12.5 L44 6.5 L49.5 12.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1. Right ↑</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M36 17 H51 M45.5 11.5 L51.5 17 L45.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2. Top →</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M44 27 V7 M38.5 12.5 L44 6.5 L49.5 12.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3. Left ↑</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M52 17 H37 M42.5 11.5 L36.5 17 L42.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>4. Top ←</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><path d="M44 7 V27 M38.5 21.5 L44 27.5 L49.5 21.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5. Right ↓</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M36 17 H51 M45.5 11.5 L51.5 17 L45.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>6. Top →</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M44 7 V27 M38.5 21.5 L44 27.5 L49.5 21.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>7. Left ↓</span></div><div class="mchip"><svg width="56" height="32" viewBox="0 0 56 34"><rect x="2" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="12" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="22" y="2" width="8.5" height="8.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="0.9"/><rect x="2" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="12" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="2" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="12" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><rect x="22" y="22" width="8.5" height="8.5" rx="1.8" fill="#dbe2ea" stroke="#94a3b8" stroke-width="0.9"/><path d="M52 17 H37 M42.5 11.5 L36.5 17 L42.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8. Top ←</span></div></div>
+          <div class="callout good"><strong>Easy chant:</strong> <strong>Right ↑ · Left ↑ · Right ↓ · Left ↓</strong> — top ALWAYS alternates <strong>→ ← → ←</strong>! <em>(Niklas does NOT make the top all yellow — Step 8 does!)</em></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="10" data-step="8">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 8 (Part 1 of 2) · Final Step!</span>
+          <a class="try3d" href="index.html?step=8">Try in 3D →</a>
+        </div>
+        <h1>FIRST: Flip the Whole Cube Upside Down!</h1>
+        <div class="card-body">
+          <div class="photo-row"><img src="assets/step8_flip_white_up.jpg" alt="Flip White Up"/></div>
+          <div class="callout danger"><strong>Put WHITE on TOP and YELLOW on the BOTTOM!</strong></div>
+          <div class="bullets">
+            <div><strong>1.</strong> Hold an unsolved yellow corner at your <strong>BOTTOM-RIGHT</strong>.</div>
+            <div><strong>2.</strong> Repeat <strong>ALL 4 moves of the Righty Move</strong> (2× or 4×) until that corner's yellow sticker faces <strong>DOWN</strong>.</div>
+            <div><strong>⚠️ NEVER stop on move 3!</strong> Always finish move 4 (Top right)!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-idx="11" data-step="8">
+      <div class="card">
+        <div class="card-top">
+          <span class="stag">Step 8 (Part 2 of 2) · Finish!</span>
+          <a class="try3d" href="index.html?step=8">Try in 3D →</a>
+        </div>
+        <h1>Spin ONLY the Bottom Layer → Cube Solved!</h1>
+        <div class="card-body">
+          <div class="photo-row"><img src="assets/s8_down.jpg" alt="Spin only bottom"/><span class="arr-big">→</span><img src="assets/step8_cube_solved.jpg" alt="Solved cube"/></div>
+          <div class="bullets">
+            <div><strong>3. DO NOT rotate the whole cube!</strong> Keep the same front wall facing you and spin <strong>ONLY the bottom layer</strong> to slide the next yellow corner into bottom-right.</div>
+            <div><strong>4. Repeat Righty Moves!</strong> The top will look messy — <strong>don't panic!</strong> It magically clicks back 100% solved on the last corner!</div>
+          </div>
+          <div class="callout good"><strong>Only 1 single twisted corner left?</strong> Gently twist just that 1 corner back by hand — you did it! 🎉</div>
+        </div>
+      </div>
+    </section>
+</main>
+
+<nav class="botbar">
+  <div class="bot-in">
+    <button type="button" class="btn back" id="btnBack" onclick="go(cur - 1)">← Back</button>
+    <button type="button" class="btn next" id="btnNext" onclick="go(cur + 1)">Next Slide →</button>
+  </div>
+</nav>
+
+<script>
+const TOTAL = 12;
+let cur = 0;
+
+const pbar = document.getElementById('pbar');
+for (let i = 0; i < TOTAL; i++) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'pseg';
+  b.ariaLabel = 'Slide ' + (i + 1);
+  b.onclick = () => go(i);
+  pbar.appendChild(b);
+}
+
+function go(idx) {
+  if (idx < 0 || idx >= TOTAL) return;
+  cur = idx;
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === cur));
+  document.querySelectorAll('.pseg').forEach((p, i) => {
+    p.classList.toggle('done', i < cur);
+    p.classList.toggle('now', i === cur);
+  });
+  document.getElementById('slideCount').textContent = `Slide ${cur + 1} of ${TOTAL}`;
+  document.getElementById('btnBack').disabled = (cur === 0);
+  const next = document.getElementById('btnNext');
+  if (cur === TOTAL - 1) {
+    next.textContent = 'Open 3D Cube Tutor →';
+    next.onclick = () => location.href = 'index.html';
+  } else {
+    next.textContent = 'Next Slide →';
+    next.onclick = () => go(cur + 1);
+  }
+  history.replaceState(null, '', '#' + (cur + 1));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Swipe left/right support on phone!
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 48) go(cur + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
+// Keyboard arrow support
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') go(cur + 1);
+  if (e.key === 'ArrowLeft') go(cur - 1);
+});
+
+const hashNum = parseInt(location.hash.replace('#', ''), 10);
+go(!isNaN(hashNum) && hashNum >= 1 && hashNum <= TOTAL ? hashNum - 1 : 0);
+</script>
+</body>
+</html>

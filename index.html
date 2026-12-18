@@ -692,6 +692,10 @@
         Cube Guide
       </div>
       <div class="top-actions">
+        <a class="icon-pill" id="slidesLink" href="slides.html#1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
+          Slides
+        </a>
         <button type="button" class="icon-pill" onclick="openStuckSheet()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           Stuck?
@@ -1637,6 +1641,9 @@ function selectStep(idx) {
   curCase = 0;
 
   const st = STEPS[curStep];
+  const slideMap = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 11 };
+  const sLink = document.getElementById('slidesLink');
+  if (sLink) sLink.href = 'slides.html#' + (slideMap[st.id] || 1);
   document.getElementById('stepMeta').textContent = `Step ${st.id} of 8`;
   document.getElementById('stepTitle').textContent = st.title;
   document.getElementById('stepGoal').innerHTML = st.goal;
