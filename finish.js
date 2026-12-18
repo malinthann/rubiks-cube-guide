@@ -41,6 +41,7 @@ function cornerExample(side) {
         for (const f of c.faces) {
           if (target && ((side === 'front' && f.n[2]) || (side === 'right' && f.n[0]))) f.c = 'Y';
           else if (target) f.c = 'X';
+          else if(prefs.front && c.faces.length===1 && !f.n[1]) continue;
           else if (f.n[1] === 1 && (!side || c.faces.length === 1)) f.c = 'W';
           else if (f.n[1] === -1 && c.faces.length < 3) f.c = 'Y';
           else f.c = 'X';

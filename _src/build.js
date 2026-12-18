@@ -161,3 +161,11 @@ fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${[...pages.map(p=>p.path),pdf].map(p=>'  <url><loc>'+base+p+'</loc></url>').join('\n')}
 </urlset>
 `);
+
+// Keep the offline bundle version in sync with every generated page and asset.
+const assets=[...fs.readdirSync('.').filter(f=>f!=='sw.js'&&/\.(js|html|pdf|webmanifest|css)$/.test(f)),
+  ...fs.readdirSync('assets').filter(f=>!f.startsWith('.')).map(f=>'assets/'+f)].sort();
+const worker=fs.readFileSync('_src/worker.js','utf8');
+const hash=require('node:crypto').createHash('sha256').update(worker);
+for(const file of assets)hash.update(file).update(fs.readFileSync(file));
+fs.writeFileSync('sw.js',worker.replace('__VERSION__',hash.digest('hex').slice(0,12)).replace('__FILES__',JSON.stringify(assets)));

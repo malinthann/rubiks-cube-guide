@@ -736,3 +736,69 @@
     #finishDeck .move-glyph { width: 58px; }
     #finishDeck .move-now { gap: 9px; }
   }
+
+/* Shared tool sheet and touch targets. */
+#tools {
+  width: min(100% - 16px, 488px); max-height: 91dvh; margin:auto;
+  color:var(--ink); background:white; border:0; border-radius:22px;
+  box-shadow:0 18px 80px #0f172a38; overscroll-behavior:contain;
+}
+#tools::backdrop { background:#0f172a66; }
+body:has(#tools[open]) { overflow:hidden; }
+#tools .sheet-hdr { padding:16px 18px 0; }
+#toolBody { display:grid; gap:14px; padding:16px 18px 20px; }
+#toolBody p, #toolBody summary { font-size:.91rem; color:var(--ink-2); }
+#toolBody h3 { font-size:.96rem; }
+#toolBody .warning { color:#a12d12; font-size:.88rem; }
+.warning:empty { display:none; }
+#tools .finish-btn { min-height:43px; }
+#tools .finish-btn.primary { flex:1; }
+#tools summary { cursor:pointer; }
+#tools h2 { font-size:1.21rem; letter-spacing:-.03em; }
+#tools button, .utilities button, #listenBar button { touch-action:manipulation; cursor:pointer; }
+.palette, .finger { display:grid; gap:6px; grid-template-columns:repeat(auto-fit,minmax(66px,1fr)); }
+.palette:has(button:nth-child(6)),.finger { grid-template-columns:repeat(3,1fr); }
+.palette button,.pattern button,.paint-grid button {
+  color:var(--ink); font:inherit; font-weight:600; font-size:.83rem; background:var(--surface-2);
+  border:2px solid transparent; border-radius:11px; padding:7px 2px;
+}
+.palette button[aria-pressed=true] { border-color:var(--ink); background:white; }
+.paint { margin:0 auto 4px; display:grid; place-items:center; width:32px; height:32px; border:1px solid #0f172a33; border-radius:8px; font-style:normal; font-weight:800; }
+.palette .B,.paint-grid .B,.walls .B { color:white; }
+.pattern,.paint-grid { display:grid; width:min(220px,100%); margin:auto; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--ink); padding:5px; border-radius:16px; }
+.pattern > *, .paint-grid button { aspect-ratio:1;display:grid;place-items:center; }
+.pattern span { background:#475569; border-radius:11px; font-weight:700; font-size:.88rem; }
+.pattern .yellow { background:#fde047; }
+.pattern .match,.verdict.ok { background:#dcfce7; color:#14532d; }
+.pattern .match { background:#4ade80; }
+.verdict,.walls { padding:10px; border-radius:10px; font-size:.9rem; }
+.verdict.bad { background:#fff0ed; color:#962722; }
+.walls { display:flex; justify-content:center; align-items:center; gap:6px; background:var(--bg); font-weight:600; }
+.walls .paint { margin:0; }
+.face-list,.documents,.utilities,#runExit:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+.face-list .finish-btn { flex:1; }
+.center { text-align:center; }
+.paint-grid button { font-size:1.16rem; }
+.paint-grid button:disabled { opacity:1; cursor:default; box-shadow:inset 0 0 0 3px #0f172a66; }
+.switches label { display:flex; align-items:center; justify-content:space-between; min-height:43px; border-bottom:1px solid var(--hairline); font-size:.94rem; }
+.switches input { accent-color:#15803d; width:21px; height:21px; }
+.documents a,.utilities button,#listenBar button { background:none; color:#166534; font:inherit; font-size:.85rem; font-weight:650; border:none; min-height:36px; padding:4px; }
+.utilities { justify-content:space-around; font-variant-numeric:tabular-nums; flex-wrap:wrap; }
+#clock { font-size:3.1rem; font-variant-numeric:tabular-nums; font-weight:800; letter-spacing:-.05em; text-align:center; }
+#card { width:100%; border-radius:15px; }
+#listenBar { font-size:.85rem; text-align:center; }
+.mine { color:#126239; background:#dcfce7; }
+#runMode { font-size:.85rem; color:var(--ink-2); }
+body:not([data-step="8"]) #solvedBtn,.in-run #solvedBtn,.in-run #caseBar,.in-run .botbar,.in-run .overview { display:none!important; }
+.in-run .app { padding-bottom:25px; gap:10px; }
+#toolsBtn { font-variant-numeric:tabular-nums; }
+:focus-visible { outline:3px solid #2563eb;outline-offset:2px; }
+@media(max-width:370px){
+  .seg-btn { font-size:.74rem; padding:8px 2px; }
+  #toolBody { padding:14px 12px; }
+  .palette { grid-template-columns:repeat(auto-fit,minmax(56px,1fr)); }
+  .top-actions { gap:3px; }
+  .icon-pill { padding:0 7px; }
+}
+@media(scripting:none){ #toolsBtn,.utilities {display:none} }
+@media(prefers-reduced-motion:reduce){ * { transition:none!important; } }

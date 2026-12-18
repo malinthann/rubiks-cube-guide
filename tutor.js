@@ -1,135 +1,11 @@
-/* ── 1. Stickerless Speedcube Palette (Sunlit Studio) ──── */
-const STICKER_HEX = {
-  W: '#ffffff',
-  Y: '#fde047',
-  G: '#22c55e',
-  B: '#2563eb',
-  R: '#ef4444',
-  O: '#f97316',
-  X: '#94a3b8', // Clean cool slate so pure white daisy/cross stickers pop clearly
-};
-
-const MOVE_DEFS = {
-  "R":  { axis: 'x', layer:  1, angle: -Math.PI / 2, short: "Right ↑",   speak: "Right up", title: "Right up", sub: "" },
-  "R'": { axis: 'x', layer:  1, angle:  Math.PI / 2, short: "Right ↓",   speak: "Right down", title: "Right down", sub: "" },
-  "L'": { axis: 'x', layer: -1, angle: -Math.PI / 2, short: "Left ↑",    speak: "Left up", title: "Left up", sub: "" },
-  "L":  { axis: 'x', layer: -1, angle:  Math.PI / 2, short: "Left ↓",    speak: "Left down", title: "Left down", sub: "" },
-  "U":  { axis: 'y', layer:  1, angle: -Math.PI / 2, short: "Top ←",     speak: "Top left", title: "Top left", sub: "" },
-  "U'": { axis: 'y', layer:  1, angle:  Math.PI / 2, short: "Top →",     speak: "Top right", title: "Top right", sub: "" },
-  "U2": { axis: 'y', layer:  1, angle: -Math.PI,     short: "Top ← 2×",  speak: "Top left twice", title: "Top left twice", sub: "Half a turn." },
-  "D":  { axis: 'y', layer: -1, angle:  Math.PI / 2, short: "Bottom →",  speak: "Bottom right", title: "Bottom right", sub: "Keep the same side facing you." },
-  "D'": { axis: 'y', layer: -1, angle: -Math.PI / 2, short: "Bottom ←",  speak: "Bottom left", title: "Bottom left", sub: "Line up the bottom row." },
-  "F":  { axis: 'z', layer:  1, angle: -Math.PI / 2, short: "Front ↻",   speak: "Front clockwise", title: "Front clockwise", sub: "The right edge moves down." },
-  "F'": { axis: 'z', layer:  1, angle:  Math.PI / 2, short: "Front ↺",   speak: "Front counterclockwise", title: "Front counterclockwise", sub: "The right edge moves up." },
-  "F2": { axis: 'z', layer:  1, angle: -Math.PI,     short: "Front 2×",  speak: "Front half turn", title: "Front half turn", sub: "Turn the front face 180°." },
-  "y":  { axis: 'y', layer:  0, angle: -Math.PI / 2, short: "Cube ←",    speak: "Turn the whole cube left", title: "Turn the whole cube left", sub: "The right side now faces you." },
-  "y'": { axis: 'y', layer:  0, angle:  Math.PI / 2, short: "Cube →",    speak: "Turn the whole cube right", title: "Turn the whole cube right", sub: "The left side now faces you." },
-};
-
-function invertToken(tok) {
-  if (tok.endsWith("2")) return tok;
-  if (tok.endsWith("'")) return tok.slice(0, -1);
-  return tok + "'";
-}
-
-function rotVec(v, axis, ang) {
-  const c = Math.cos(ang), s = Math.sin(ang);
-  const [x, y, z] = v;
-  if (axis === 'x') return [x, y * c - z * s, y * s + z * c];
-  if (axis === 'y') return [x * c + z * s, y, -x * s + z * c];
-  return [x * c - y * s, x * s + y * c, z];
-}
-
-const BASE_FACES = [
-  { n: [ 0,  1,  0], u: [ 1, 0, 0], v: [0, 0, -1], key: 'U' },
-  { n: [ 0, -1,  0], u: [ 1, 0, 0], v: [0, 0,  1], key: 'D' },
-  { n: [ 0,  0,  1], u: [ 1, 0, 0], v: [0, 1,  0], key: 'F' },
-  { n: [ 0,  0, -1], u: [-1, 0, 0], v: [0, 1,  0], key: 'B' },
-  { n: [ 1,  0,  0], u: [ 0, 0,-1], v: [0, 1,  0], key: 'R' },
-  { n: [-1,  0,  0], u: [ 0, 0, 1], v: [0, 1,  0], key: 'L' },
-];
-
-function createTargetCube(maskMode) {
-  const cubies = [];
-  for (let x = -1; x <= 1; x++) {
-    for (let y = -1; y <= 1; y++) {
-      for (let z = -1; z <= 1; z++) {
-        const isCenter = (Math.abs(x) + Math.abs(y) + Math.abs(z)) === 1;
-        const isEdge   = (Math.abs(x) + Math.abs(y) + Math.abs(z)) === 2;
-        const isCorner = (Math.abs(x) + Math.abs(y) + Math.abs(z)) === 3;
-
-        let col = {
-          U: y ===  1 ? 'Y' : null,
-          D: y === -1 ? 'W' : null,
-          F: z ===  1 ? 'G' : null,
-          B: z === -1 ? 'B' : null,
-          R: x ===  1 ? 'O' : null,
-          L: x === -1 ? 'R' : null,
-        };
-
-        if (maskMode === 'daisy') {
-          col = {
-            U: (x === 0 && y === 1 && z === 0) ? 'Y' : ((y === 1 && isEdge) ? 'W' : (y === 1 ? 'X' : null)),
-            D: y === -1 ? 'X' : null,
-            F: z ===  1 ? 'X' : null,
-            B: z === -1 ? 'X' : null,
-            R: x ===  1 ? 'X' : null,
-            L: x === -1 ? 'X' : null,
-          };
-        } else if (maskMode === 'white_cross') {
-          if (!(isCenter || (y === -1 && isEdge))) for (const k in col) if (col[k]) col[k] = 'X';
-        } else if (maskMode === 'white_layer') {
-          if (!(isCenter || y === -1)) for (const k in col) if (col[k]) col[k] = 'X';
-        } else if (maskMode === 'second_layer') {
-          if (!(isCenter || y <= 0)) for (const k in col) if (col[k]) col[k] = 'X';
-        } else if (maskMode === 'yellow_cross') {
-          if (y === 1 && isCorner) {
-            for (const k in col) if (col[k]) col[k] = 'X';
-          } else if (y === 1 && isEdge) {
-            for (const k in col) if (k !== 'U' && col[k]) col[k] = 'X';
-          }
-        } else if (maskMode === 'align_cross') {
-          if (y === 1 && isCorner) for (const k in col) if (col[k]) col[k] = 'X';
-        } else if (maskMode === 'full_white_top') {
-          col = {
-            U: y ===  1 ? 'W' : null,
-            D: y === -1 ? 'Y' : null,
-            F: z ===  1 ? 'G' : null,
-            B: z === -1 ? 'B' : null,
-            R: x ===  1 ? 'R' : null,
-            L: x === -1 ? 'O' : null,
-          };
-        }
-
-        const faces = [];
-        for (const bf of BASE_FACES) {
-          if (col[bf.key]) faces.push({ n: bf.n.slice(), u: bf.u.slice(), v: bf.v.slice(), c: col[bf.key] });
-        }
-        cubies.push({ pos: [x, y, z], faces });
-      }
-    }
-  }
-  return cubies;
-}
-
-function applyMoveInstant(cubies, tok) {
-  const m = MOVE_DEFS[tok];
-  const ai = m.axis === 'x' ? 0 : (m.axis === 'y' ? 1 : 2);
-  for (const cubie of cubies) {
-    if (m.layer === 0 || Math.round(cubie.pos[ai]) === m.layer) {
-      cubie.pos = rotVec(cubie.pos, m.axis, m.angle).map(v => Math.round(v));
-      for (const f of cubie.faces) {
-        f.n = rotVec(f.n, m.axis, m.angle).map(v => Math.round(v));
-        f.u = rotVec(f.u, m.axis, m.angle).map(v => Math.round(v));
-        f.v = rotVec(f.v, m.axis, m.angle).map(v => Math.round(v));
-      }
-    }
-  }
-}
-
 /* ── 2. Exact 8-Step Curriculum + Every Stuck-Case Fix ─── */
 function openStuckSheet() {
   stopPlayback();
+  const step=run?.part.step??curStep+1;
+  if(typeof TUTOR_ROUTES!=='undefined'){
+    el('sheetTitle').textContent=STEPS[step-1].title;
+    el('sheetBody').innerHTML=Object.values(TUTOR_ROUTES).find(route=>route.id===step && route.guide).guide;
+  }
   document.getElementById('sheetBody').scrollTop = 0;
   document.getElementById('stuckBackdrop').classList.add('open');
   document.querySelector('.sheet-close').focus({preventScroll:true});
@@ -145,6 +21,7 @@ document.addEventListener('keydown', e => {
 
 function launchFixDemo(caseIdx) {
   closeStuckSheet();
+  if(run?.part.step && run.part.step!==curStep+1)tabs[run.part.step-1].click();
   selectCase(caseIdx);
   if (!finish?.guided && getActiveCase().moves.length > 0) {
     playTimer = setTimeout(togglePlay, 220);
@@ -153,6 +30,7 @@ function launchFixDemo(caseIdx) {
 
 /* ── 3. SoupTimmy Crisp 3x3 Move Icon (Light Studio) ───── */
 function makeMoveGlyph(code) {
+  if (code === "z2") return '<strong>↻ 180°</strong>';
   if (!code) {
     return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
   }
@@ -222,7 +100,7 @@ function toggleVoice() {
   const btn = document.getElementById('voiceBtn');
   btn.classList.toggle('on', voiceOn);
   document.getElementById('voiceIcon').innerHTML = voiceOn ? SVG_VOL_ON : SVG_VOL_OFF;
-  if (voiceOn) {
+  if (voiceOn && run?.level!=='test') {
     // Unlock iOS/Safari audio immediately on tap
     const cObj = getActiveCase();
     const tok = cObj.moves[moveIndex];
@@ -241,12 +119,13 @@ const SVG_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4
 const SVG_REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
 
 function getActiveCase() {
-  return finish?.example ?? STEPS[curStep].cases[curCase];
+  return run?.example ?? finish?.example ?? STEPS[curStep].cases[curCase];
 }
 
 function resetCamera() {
   requestDraw();
-  const id = STEPS[curStep].id;
+  if(run?.level==='test'){camYaw=camPitch=0;return}
+  const id = run?.part.step ?? STEPS[curStep].id;
   const cObj = getActiveCase();
   // On Step 7 "What is Good?" explainer, show a straight front-top view so BOTH Front-Left (GOOD) and Front-Right (BAD) are crystal clear!
   if (id === 7 && cObj && cObj.infoGlyph === 'goodbad') {
@@ -280,8 +159,9 @@ function closeVideo() {
 
 function toggleVideo() {
   if (vidOpen) { closeVideo(); return; }
+  stopPlayback();
   vidOpen = true;
-  const st = STEPS[curStep];
+  const st = STEPS[(run?.part.step??curStep+1)-1];
   const d = document.getElementById('vidDrawer');
   d.innerHTML = `<iframe title="Cube tutorial, step ${st.id}" src="https://www.youtube-nocookie.com/embed/iAa7_mDgjTw?start=${st.ytStart}&end=${st.ytEnd}&autoplay=1&playsinline=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   d.classList.add('open');
@@ -289,19 +169,21 @@ function toggleVideo() {
 }
 
 function buildStartState(cObj) {
+  if(run)return structuredClone(run.start);
   const state = createTargetCube(cObj.mask);
   if (cObj.setup) {
     cObj.setup(state);
-    return state;
+    return recolor(state,prefs.front);
   }
   if (cObj.extraUndo) {
     for (let i = cObj.extraUndo.length - 1; i >= 0; i--) applyMoveInstant(state, invertToken(cObj.extraUndo[i]));
   }
   for (let i = cObj.moves.length - 1; i >= 0; i--) applyMoveInstant(state, invertToken(cObj.moves[i]));
-  return state;
+  return recolor(state,prefs.front);
 }
 
 function updatePlayButton() {
+  if(run){renderRun();return}
   if (finish) { renderFinish(); return; }
   const b = document.getElementById('btnPlay');
   const total = getActiveCase().moves.length;
@@ -330,7 +212,8 @@ function renderCases() {
   if (bar.dataset.step !== String(curStep)) {
     bar.dataset.step = curStep;
     const order = STEPS[curStep].caseOrder || cases.map((_, i) => i);
-    bar.innerHTML = order.map(i =>
+    const mine=curStep>=3&&curStep<=6?'<button class="seg-btn mine" onclick="coach()">My cube</button>':'';
+    bar.innerHTML = mine + order.map(i =>
       `<button type="button" class="seg-btn" data-case="${i}" onclick="selectCase(${i})">${cases[i].label}</button>`
     ).join('');
   }
@@ -354,6 +237,7 @@ function checkpoint() {
 }
 
 function renderDeck() {
+  if(run){renderRun();return}
   const cObj = getActiveCase();
   const total = cObj.moves.length;
   if (curStep === 5 && curCase === 1) {
@@ -375,7 +259,7 @@ function renderDeck() {
     delete strip.dataset.case;
     document.getElementById('moveIdx').textContent = '';
     document.getElementById('moveTitle').textContent = cObj.infoTitle || 'Quick fix';
-    document.getElementById('moveSub').textContent = cObj.infoSub || '';
+    document.getElementById('moveSub').textContent = cObj.infoGlyph==='goodbad' && prefs.front ? 'The left corner has both center colors. The right corner has a color from a different side.' : cObj.infoSub || '';
     document.getElementById('moveGlyph').innerHTML = cObj.infoGlyph === 'goodbad'
       ? '<svg width="34" height="34" viewBox="0 0 36 36"><circle cx="11" cy="18" r="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><path d="M7.5 18l2.5 2.5 4.5-5" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="18" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><path d="M22 15l6 6M28 15l-6 6" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/></svg>'
       : '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
@@ -399,7 +283,7 @@ function renderDeck() {
   } else {
     document.getElementById('moveIdx').textContent = total === 1 ? '' : `Move ${idx + 1} of ${total}`;
     document.getElementById('moveTitle').textContent = def.title;
-    document.getElementById('moveSub').textContent = cObj.cues?.[idx] || def.sub;
+    document.getElementById('moveSub').textContent = (cObj.cues?.[idx] || def.sub).replaceAll('green',colors[prefs.front]?.toLowerCase()||'green');
     document.getElementById('moveGlyph').innerHTML = makeMoveGlyph(tok);
   }
 
@@ -423,6 +307,8 @@ function renderDeck() {
 }
 
 function selectCase(idx) {
+  endRun();
+  document.querySelector('.drag-cue').textContent='Drag to rotate';
   stopPlayback(false);
   anim = null;
   confetti = [];
@@ -459,6 +345,9 @@ function selectCase(idx) {
   cubies = buildStartState(cObj);
   moveIndex = 0;
   if (finish?.guided) restoreCorner();
+  if(prefs.front && curStep===1) {
+    document.getElementById('stepGoal').textContent='Match the petal to its center. Turn that face halfway.';
+  }
   resetCamera();
   renderCases();
   renderDeck();
@@ -484,29 +373,35 @@ function startMoveAnim(tok, dir, onDone) {
   requestDraw();
   const m = MOVE_DEFS[tok];
   const baseDur = Math.abs(m.angle) > 2 ? 540 : 400;
-  if (dir === 1 && voiceOn) speakText(m.speak);
+  if (dir===1 && run?.level!=='test') {
+    playClick();
+    if(voiceOn)speakText(m.speak);
+  }
   anim = { tok, dir, startTime: performance.now(), duration: slowMode ? baseDur * 1.85 : baseDur, onDone };
   renderDeck();
 }
 
 function stepForward(auto = false) {
-  if (anim || (finish && (!finish.part || moveIndex >= finish.part.end))) return;
+  if (anim || (isPlaying&&!auto) || (finish && (!finish.part || moveIndex >= finish.part.end))) return;
   const cObj = getActiveCase();
   if (moveIndex >= cObj.moves.length) { stopPlayback(); return; }
   const tok = cObj.moves[moveIndex];
+  const turnStart = performance.now();
   startMoveAnim(tok, 1, () => {
     applyMoveInstant(cubies, tok);
     moveIndex++;
     anim = null;
     if (finish && finishAfterMove()) return;
+    saveRescue();
+    if (run && moveIndex===cObj.moves.length) {completedPart();return}
     renderDeck();
 
     if (moveIndex >= cObj.moves.length) {
-      stopPlayback();
-      if (curStep === 7) spawnConfetti();
-      if (voiceOn) speakText(checkpoint());
+      stopPlayback(false,true);
+      updatePlayButton();
+      if (voiceOn) speakText(checkpoint(),true);
     } else if (auto && isPlaying) {
-      const pause = voiceOn ? (slowMode ? 900 : 620) : (slowMode ? 480 : 230);
+      const pause = prefs.pace ? Math.max(80,prefs.pace*1000-(performance.now()-turnStart)) : voiceOn ? (slowMode ? 900 : 620) : (slowMode ? 480 : 230);
       playTimer = setTimeout(() => stepForward(true), pause);
     }
   });
@@ -521,11 +416,14 @@ function stepBackward() {
     applyMoveInstant(cubies, inv);
     moveIndex--;
     anim = null;
+    saveRescue();
+    if(finish){saveCorner();resetCamera()}
     renderDeck();
   });
 }
 
 function togglePlay() {
+  if(run?.level==="test" || (run && moveIndex===run.part.moves.length) || (anim&&!isPlaying)) return;
   clearTimeout(playTimer);
   if (isPlaying) { stopPlayback(); return; }
   const cObj = getActiveCase();
@@ -557,13 +455,13 @@ canvas.addEventListener('pointerdown', e => {
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove', e => {
-  if (!dragging) return;
+  if (!dragging||run?.level==='test') return;
   camYaw += (e.clientX - lastX) * 0.011;
   camPitch = Math.max(-1.25, Math.min(1.25, camPitch + (e.clientY - lastY) * 0.011));
   lastX = e.clientX; lastY = e.clientY;
   requestDraw();
 });
-canvas.addEventListener('pointerup', () => { dragging = false; });
+canvas.addEventListener('pointerup', e => { if(dragging && run?.level==='test') swipeTurn(e); dragging = false; });
 canvas.addEventListener('pointercancel', () => { dragging = false; });
 
 /* ── 6. Studio 3D Renderer ─────────────────────────────── */
@@ -693,7 +591,7 @@ function renderFrame(now) {
       quads.push({
         z: (corners[0].z+corners[1].z+corners[2].z+corners[3].z)/4 + 0.004,
         pts: corners,
-        fill: shadeHex(hex, shade),
+        fill: shadeHex(hex, shade), letter:prefs.labels && f.c!=="X"?f.c:null,
         stroke: turning ? 'rgba(22,163,74,0.55)' : 'rgba(15,23,42,0.14)',
         lw: turning ? 1.6 : 0.8
       });
@@ -701,11 +599,24 @@ function renderFrame(now) {
   }
 
   quads.sort((a, b) => a.z - b.z);
-  for (const q of quads) drawRoundedQuad(q.pts, q.fill, q.stroke, q.lw);
+  for (const q of quads) {
+    drawRoundedQuad(q.pts,q.fill,q.stroke,q.lw);
+    if(q.letter){
+      const [a,b,c,d]=q.pts;
+      const size=Math.min(Math.hypot(a.x-b.x,a.y-b.y),Math.hypot(b.x-c.x,b.y-c.y));
+      if(size<12)continue;
+      ctx.save();
+      ctx.font='bold '+Math.min(16,Math.round(size*.54))+'px system-ui';
+      ctx.fillStyle=q.letter==='B'?'white':'#0f172a';
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(q.letter,(a.x+c.x)/2,(a.y+c.y)/2);
+      ctx.restore();
+    }
+  }
 
   // Glowing 3D directional arrow painted right over the active slice!
   if (finish) drawFinishTarget(w, h);
-  if (!finish || (finish.part && moveIndex < finish.part.end)) draw3DMoveArrow(w, h);
+  if (run?.level!=="test" && (!finish || (finish.part && moveIndex < finish.part.end))) draw3DMoveArrow(w, h);
 
   // Floating 3D corner callout badges (e.g. ✓ GOOD vs ✕ BAD on Step 7!)
   draw3DCornerBadges(w, h);
@@ -746,7 +657,7 @@ function get3DArrowPath(tok) {
   } else if (tok === 'D' || tok === "D'") {
     const x0 = tok === 'D' ? -0.95 : 0.95, x1 = -x0;
     for (let i = 0; i <= 10; i++) pts.push([x0 + (x1 - x0) * (i / 10), -1.0, zF]);
-  } else if (tok === 'F' || tok === "F'" || tok === 'F2') {
+  } else if (tok === 'F' || tok === "F'" || tok === 'F2' || tok==='z2') {
     // Sweeping arc on the front face
     const r = 1.08;
     const a0 = tok === "F'" ? 0.35 * Math.PI : 0.68 * Math.PI;
@@ -755,7 +666,7 @@ function get3DArrowPath(tok) {
       const a = a0 + (a1 - a0) * (i / 14);
       pts.push([Math.cos(a) * r, Math.sin(a) * r, zF]);
     }
-    if (tok === 'F2') badge = '2×';
+    if (tok === 'F2'||tok==='z2') badge = '2×';
   } else if (tok === 'y' || tok === "y'") {
     color = '#2563eb';
     const r = 1.98;
@@ -943,6 +854,7 @@ function demoFromURL(url) {
 }
 
 function showRoute(route, url) {
+  endRun();panel.close();
   if (vidOpen) closeVideo();
   if (document.getElementById('stuckBackdrop').classList.contains('open')) closeStuckSheet();
   dragging = false;
@@ -976,6 +888,7 @@ document.addEventListener('click', event => {
   if (!route || url.origin !== location.origin || url.hash) return;
   if (curStep === 7 && link.matches('.bnav.next')) clearCorner();
   if (url.href === location.href) {
+    if(run)selectCase(curCase);
     event.preventDefault();
     return;
   }

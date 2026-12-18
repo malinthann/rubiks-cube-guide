@@ -16,3 +16,21 @@
 ## Updating the guide
 
 Edit the lessons and template in `_src/`, the animations in `steps.js` and `tutor.js`, or the troubleshooting text in `fixes.js`. Run `node _src/build.js` and commit the generated HTML, `routes.js` and [sitemap](https://malinthann.github.io/rubiks-cube-guide/sitemap.xml) with your source changes. The slide content lives in `slides.html`. The build updates its metadata, image descriptions and lesson links.
+
+## Using the coach
+
+Choose **My cube** on Steps 4–8. Use **Tools → Rescue** to copy all six faces of a standard 3×3. For the side faces keep yellow above. For yellow keep blue above, and for white keep green above. Rescue checks the pieces, plans beginner moves locally, and pauses between groups. Resume a rescue in the same browser tab.
+
+**Tools** also includes practice, timing, color letters, playback settings and offline installation. The microphone starts only on request and browser speech recognition may require internet. Timer records and preferences stay in this browser. Share cards are created locally.
+
+## Verification
+
+Run these commands from the repository root with Node 22.
+
+```sh
+node _src/test-coach.js
+node _src/test-rescue.js 1000
+node _src/build.js
+```
+
+The build regenerates the service worker cache list. Rebuild after changing scripts, styles, pages or assets. Close old tabs to activate an updated offline version.

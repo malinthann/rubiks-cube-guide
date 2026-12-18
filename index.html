@@ -19,11 +19,18 @@
 <meta property="og:image:alt" content="Solved 3×3 Rubik’s Cube">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://malinthann.github.io/rubiks-cube-guide/","name":"How to Solve a 3×3 Rubik’s Cube | Free 3D Beginner Guide","description":"Solve a 3×3 Rubik’s Cube in eight steps. Follow 3D arrows and spoken moves, find fixes for stuck pieces, or print the illustrated PDF guide.","inLanguage":"en","image":"https://malinthann.github.io/rubiks-cube-guide/assets/step8_cube_solved.jpg","isPartOf":{"@type":"WebSite","name":"Cube Guide","url":"https://malinthann.github.io/rubiks-cube-guide/"},"about":{"@type":"Thing","name":"3×3 Rubik’s Cube"},"mainEntity":{"@type":"ItemList","name":"Eight steps to solve a 3×3 Rubik’s Cube","itemListElement":[{"@type":"ListItem","position":1,"name":"Make a daisy","url":"https://malinthann.github.io/rubiks-cube-guide/white-daisy.html"},{"@type":"ListItem","position":2,"name":"Make the white cross","url":"https://malinthann.github.io/rubiks-cube-guide/white-cross.html"},{"@type":"ListItem","position":3,"name":"Solve the white corners","url":"https://malinthann.github.io/rubiks-cube-guide/white-corners.html"},{"@type":"ListItem","position":4,"name":"Fill the middle layer","url":"https://malinthann.github.io/rubiks-cube-guide/middle-layer.html"},{"@type":"ListItem","position":5,"name":"Make the yellow cross","url":"https://malinthann.github.io/rubiks-cube-guide/yellow-cross.html"},{"@type":"ListItem","position":6,"name":"Match the side colors","url":"https://malinthann.github.io/rubiks-cube-guide/sune-yellow-edges.html"},{"@type":"ListItem","position":7,"name":"Place the corners","url":"https://malinthann.github.io/rubiks-cube-guide/niklas-corners.html"},{"@type":"ListItem","position":8,"name":"Finish one corner at a time","url":"https://malinthann.github.io/rubiks-cube-guide/finish-yellow-corners.html"}]}}</script>
-<link rel="stylesheet" href="tutor.css?v=3">
-<script defer src="steps.js?v=3"></script>
-<script defer src="routes.js?v=3"></script>
-<script defer src="finish.js"></script>
-<script defer src="tutor.js?v=3"></script>
+<link rel="stylesheet" href="tutor.css?v=4">
+<script defer src="steps.js?v=4"></script>
+<script defer src="routes.js?v=4"></script>
+<script defer src="finish.js?v=4"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#f5f6f8">
+<script defer src="cube.js"></script>
+<script defer src="rescue.js"></script>
+<script defer src="coach.js"></script>
+<script defer src="tools.js"></script>
+<script defer src="tutor.js?v=4"></script>
 </head>
 <body data-step="1">
 <header class="topbar">
@@ -45,10 +52,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           Video
         </button>
-        <a class="icon-pill" href="Rubiks_Cube_Easy_Formulas_Guide.pdf" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          PDF
-        </a>
+        <button type="button" class="icon-pill" id="toolsBtn" onclick="openTools()">Tools</button>
       </div>
     </div>
     <nav class="step-tabs" id="stepTabs" aria-label="Solve a 3×3 Rubik’s Cube">
@@ -64,7 +68,12 @@
   </div>
 </header>
 
+<dialog id="tools" aria-labelledby="toolTitle">
+  <div class="sheet-hdr"><h2 id="toolTitle">Tools</h2><button class="sheet-close" onclick="panel.close()" aria-label="Close tools">×</button></div>
+  <div id="toolBody"></div>
+</dialog>
 <main class="app">
+  <div id="runExit" hidden><button class="finish-link" onclick="selectCase(curCase)">← Back to lesson</button><span id="runMode"></span></div>
   <div class="step-header">
     <h1 id="stepTitle" tabindex="-1">How to solve a 3×3 Rubik’s Cube</h1>
     <p class="step-goal" id="stepGoal">Bring four white edges around the yellow center. Ignore corners.</p>
@@ -96,7 +105,7 @@
   </div>
 
   <!-- Unified Move & Playback Card -->
-  <section class="deck" id="finishDeck" aria-label="Step 8 coach" hidden></section>
+  <section class="deck" id="finishDeck" aria-label="Move coach" aria-live="polite" hidden></section>
   <section class="deck" id="moveDeck">
     <div class="move-now">
       <div class="move-glyph" id="moveGlyph"></div>
@@ -126,6 +135,8 @@
     </div>
   </section>
 
+  <div class="utilities"><button onclick="rescueMenu()">Rescue</button><button onclick="practiceMenu()">Practice</button><button onclick="timerMenu()" id="timerLabel">Timer</button><button id="solvedBtn" onclick="celebrate()">I solved it!</button></div>
+  <div id="listenBar" hidden><button onclick="stopMic()">Stop listening</button> · Next, back, repeat, pause</div>
 <details class="overview">
     <summary>All 8 steps for beginners</summary>
     <ol>
