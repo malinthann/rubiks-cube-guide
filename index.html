@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Cube Guide — Interactive 3D Rubik's Cube Tutor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,13 +161,6 @@
     flex-direction: column;
     gap: 4px;
   }
-  .step-meta {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
   .step-header h1 {
     font-size: 1.42rem;
     font-weight: 800;
@@ -197,7 +190,7 @@
     color: var(--ink-2);
     font-size: 0.8rem;
     font-weight: 600;
-    padding: 8px 8px;
+    padding: 9px 4px;
     border-radius: 10px;
     cursor: pointer;
     font-family: inherit;
@@ -214,7 +207,7 @@
   /* ── Hero 3D Studio Stage ───────────────────────────── */
   .stage {
     position: relative;
-    height: 300px;
+    height: clamp(238px, 35dvh, 300px);
     border-radius: var(--radius-lg);
     background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef2f7 68%, #e4e9f0 100%);
     border: 1px solid var(--hairline);
@@ -306,29 +299,10 @@
     transform: translateX(-50%);
     font-size: 0.7rem;
     font-weight: 600;
-    color: var(--ink-3);
+    color: var(--ink-2);
     pointer-events: none;
     white-space: nowrap;
   }
-
-  .done-toast {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.9);
-    background: var(--ink);
-    color: #ffffff;
-    font-size: 0.92rem;
-    font-weight: 700;
-    padding: 10px 18px;
-    border-radius: 99px;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    white-space: nowrap;
-  }
-  .done-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
   /* ── Unified Move & Playback Deck ───────────────────── */
   .deck {
@@ -346,6 +320,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
+    min-height: 74px;
   }
   .move-glyph {
     width: 74px;
@@ -367,7 +342,7 @@
     font-weight: 700;
     color: var(--accent);
     letter-spacing: 0.03em;
-    text-transform: uppercase;
+
   }
   .move-title {
     font-size: 1.06rem;
@@ -463,42 +438,6 @@
   }
   .c-play svg { width: 17px; height: 17px; }
 
-  /* Quiet Coaching Tip + Stuck? Trigger */
-  .tip-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 14px;
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    font-size: 0.83rem;
-    color: var(--ink-2);
-  }
-  .tip-row svg {
-    width: 16px;
-    height: 16px;
-    color: var(--accent);
-    flex-shrink: 0;
-  }
-  .tip-row strong { color: var(--ink); font-weight: 600; }
-  .tip-copy { flex: 1; min-width: 0; }
-  .stuck-chip {
-    flex-shrink: 0;
-    border: 1px solid rgba(22, 163, 74, 0.3);
-    background: var(--accent-soft);
-    color: var(--accent-ink);
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 6px 11px;
-    border-radius: 99px;
-    cursor: pointer;
-    font-family: inherit;
-    white-space: nowrap;
-    transition: transform 0.1s, background 0.15s;
-  }
-  .stuck-chip:active { transform: scale(0.96); }
-
   /* Visual Explainer Card inside Unified Guide Sheet */
   .guide-visual {
     background: var(--surface);
@@ -538,15 +477,14 @@
   .gv-mini.ok { background: #f0fdf4; border: 1.5px solid #86efac; color: #14532d; }
   .gv-mini.no { background: #fef2f2; border: 1.5px solid #fca5a5; color: #7f1d1d; }
   .gv-mini svg { width: 100%; max-width: 155px; height: auto; display: block; margin: 0 auto 4px auto; }
-  .gv-title { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
   .gv-text { font-size: 0.83rem; color: var(--ink-2); line-height: 1.45; }
   .gv-text strong { color: var(--ink); }
   .sheet-sec-lbl {
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-3);
+
+    color: var(--ink-2);
     margin-top: 4px;
     padding-left: 2px;
   }
@@ -620,11 +558,6 @@
     letter-spacing: -0.02em;
     color: var(--ink);
   }
-  .sheet-hdr p {
-    font-size: 0.78rem;
-    color: var(--ink-2);
-    margin-top: 1px;
-  }
   .sheet-close {
     width: 32px;
     height: 32px;
@@ -651,12 +584,13 @@
     background: var(--bg);
     border: 1px solid var(--hairline);
     border-radius: 14px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    padding: 0 14px;
   }
+  .fix-card > :last-child:not(summary) { margin-bottom: 12px; }
+  .fix-card button { margin-top: 8px; }
   .fix-q {
+    cursor: pointer;
+    padding: 13px 0;
     font-size: 0.88rem;
     font-weight: 700;
     color: var(--ink);
@@ -743,6 +677,20 @@
     color: #ffffff;
   }
   .bnav:disabled { opacity: 0.3; cursor: default; }
+  .controls.single button[aria-label="Replay"], .stage-tools [hidden], .move-sub:empty, .move-idx:empty { display: none; }
+  .move-idx, .sheet-sec-lbl { color: #14713a; }
+  .guide-visual, .all-slides-link, .fix-card { flex-shrink: 0; }
+  .sheet-backdrop:not(.open) { visibility: hidden; }
+  @media (max-width: 400px) {
+    .icon-pill { padding: 0 8px; }
+    .app { padding: 12px 12px 86px; gap: 10px; }
+    .deck { padding: 12px; gap: 10px; }
+    .topbar { padding: 9px 12px; }
+  }
+  @media (max-width: 365px) {
+    .icon-pill svg { display: none; }
+    .seg-btn { font-size: 0.75rem; }
+  }
 </style>
 </head>
 <body>
@@ -778,8 +726,7 @@
 
 <main class="app">
   <div class="step-header">
-    <div class="step-meta" id="stepMeta">Step 1 of 8</div>
-    <h1 id="stepTitle">Make the Daisy</h1>
+    <h1 id="stepTitle">Make a daisy</h1>
     <p class="step-goal" id="stepGoal"></p>
   </div>
 
@@ -805,8 +752,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
       </button>
     </div>
-    <div class="drag-cue">Drag cube to inspect any side</div>
-    <div class="done-toast" id="doneToast">Step complete</div>
+    <div class="drag-cue">Drag to rotate</div>
   </div>
 
   <!-- Unified Move & Playback Card -->
@@ -815,8 +761,8 @@
       <div class="move-glyph" id="moveGlyph"></div>
       <div class="move-copy">
         <div class="move-idx" id="moveIdx">Move 1 of 1</div>
-        <div class="move-title" id="moveTitle">Right hand up</div>
-        <div class="move-sub" id="moveSub">Push the right side away from you</div>
+        <div class="move-title" id="moveTitle"></div>
+        <div class="move-sub" id="moveSub"></div>
       </div>
     </div>
 
@@ -828,7 +774,7 @@
       </button>
       <button type="button" class="c-play" id="btnPlay" onclick="togglePlay()">
         <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        <span>Play Animation</span>
+        <span>Play</span>
       </button>
       <button type="button" class="c-icon" id="btnNextMove" onclick="stepForward()" aria-label="Next move">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
@@ -839,12 +785,6 @@
     </div>
   </section>
 
-  <!-- Quiet Coaching Tip + Unified Guide & Stuck Trigger -->
-  <div class="tip-row">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-    <div class="tip-copy" id="tipText"></div>
-    <button type="button" class="stuck-chip" onclick="openStuckSheet()">Guide &amp; Fixes</button>
-  </div>
 </main>
 
 <!-- Slide-Up Complete Troubleshooting Sheet -->
@@ -854,7 +794,6 @@
     <div class="sheet-hdr">
       <div>
         <h2 id="sheetTitle">Stuck on Step 1?</h2>
-        <p id="sheetSub">Every common problem &amp; exact fix</p>
       </div>
       <button type="button" class="sheet-close" onclick="closeStuckSheet()" aria-label="Close">×</button>
     </div>
@@ -865,10 +804,11 @@
 <nav class="botbar">
   <div class="bot-inner">
     <button type="button" class="bnav prev" id="btnPrevStep" onclick="selectStep(curStep - 1)">← Back</button>
-    <button type="button" class="bnav next" id="btnNextStep" onclick="selectStep(curStep + 1)">Next: White Cross →</button>
+    <button type="button" class="bnav next" id="btnNextStep" onclick="selectStep(curStep + 1)">2. White cross →</button>
   </div>
 </nav>
 
+<script src="fixes.js"></script>
 <script>
 /* ── 1. Stickerless Speedcube Palette (Sunlit Studio) ──── */
 const STICKER_HEX = {
@@ -882,20 +822,20 @@ const STICKER_HEX = {
 };
 
 const MOVE_DEFS = {
-  "R":  { axis: 'x', layer:  1, angle: -Math.PI / 2, short: "Right ↑",   speak: "Right up",             title: "Right hand up",              sub: "Push the right column away from you" },
-  "R'": { axis: 'x', layer:  1, angle:  Math.PI / 2, short: "Right ↓",   speak: "Right down",           title: "Right hand down",            sub: "Pull the right column back toward you" },
-  "L'": { axis: 'x', layer: -1, angle: -Math.PI / 2, short: "Left ↑",    speak: "Left up",              title: "Left hand up",               sub: "Push the left column away from you" },
-  "L":  { axis: 'x', layer: -1, angle:  Math.PI / 2, short: "Left ↓",    speak: "Left down",            title: "Left hand down",             sub: "Pull the left column back toward you" },
-  "U":  { axis: 'y', layer:  1, angle: -Math.PI / 2, short: "Top ←",     speak: "Top left",             title: "Push top left",              sub: "Flick the top layer left with your right index finger" },
-  "U'": { axis: 'y', layer:  1, angle:  Math.PI / 2, short: "Top →",     speak: "Top right",            title: "Push top right",             sub: "Flick the top layer right with your left index finger" },
-  "U2": { axis: 'y', layer:  1, angle: -Math.PI,     short: "Top ← 2×",  speak: "Top left twice",       title: "Push top left twice",        sub: "Flick the top layer left two times (1, 2)" },
-  "D":  { axis: 'y', layer: -1, angle:  Math.PI / 2, short: "Bottom →",  speak: "Turn only the bottom", title: "Turn only the bottom layer", sub: "Keep the top still — slide the next corner to bottom-right" },
-  "D'": { axis: 'y', layer: -1, angle: -Math.PI / 2, short: "Bottom ←",  speak: "Bottom back",          title: "Align the bottom layer",     sub: "One last turn of the bottom layer to finish" },
-  "F":  { axis: 'z', layer:  1, angle: -Math.PI / 2, short: "Front ↻",   speak: "Front clockwise",      title: "Turn front clockwise",       sub: "Rotate the front face so its right side goes down" },
-  "F'": { axis: 'z', layer:  1, angle:  Math.PI / 2, short: "Front ↺",   speak: "Front back up",        title: "Turn front back up",         sub: "Rotate the front face counter-clockwise" },
-  "F2": { axis: 'z', layer:  1, angle: -Math.PI,     short: "Front 2×",  speak: "Front twice",          title: "Flip front twice (1, 2)",    sub: "Turn the front face 180° all the way around" },
-  "y":  { axis: 'y', layer:  0, angle: -Math.PI / 2, short: "Turn ←",    speak: "Turn whole cube left", title: "Rotate whole cube left",     sub: "Turn the cube so the right side now faces you" },
-  "y'": { axis: 'y', layer:  0, angle:  Math.PI / 2, short: "Turn →",    speak: "Turn whole cube right",title: "Rotate whole cube right",    sub: "Turn the cube so the left side now faces you" },
+  "R":  { axis: 'x', layer:  1, angle: -Math.PI / 2, short: "Right ↑",   speak: "Right up", title: "Right up", sub: "" },
+  "R'": { axis: 'x', layer:  1, angle:  Math.PI / 2, short: "Right ↓",   speak: "Right down", title: "Right down", sub: "" },
+  "L'": { axis: 'x', layer: -1, angle: -Math.PI / 2, short: "Left ↑",    speak: "Left up", title: "Left up", sub: "" },
+  "L":  { axis: 'x', layer: -1, angle:  Math.PI / 2, short: "Left ↓",    speak: "Left down", title: "Left down", sub: "" },
+  "U":  { axis: 'y', layer:  1, angle: -Math.PI / 2, short: "Top ←",     speak: "Top left", title: "Top left", sub: "" },
+  "U'": { axis: 'y', layer:  1, angle:  Math.PI / 2, short: "Top →",     speak: "Top right", title: "Top right", sub: "" },
+  "U2": { axis: 'y', layer:  1, angle: -Math.PI,     short: "Top ← 2×",  speak: "Top left twice", title: "Top left twice", sub: "Half a turn." },
+  "D":  { axis: 'y', layer: -1, angle:  Math.PI / 2, short: "Bottom →",  speak: "Bottom right", title: "Bottom right", sub: "Keep the same side facing you." },
+  "D'": { axis: 'y', layer: -1, angle: -Math.PI / 2, short: "Bottom ←",  speak: "Bottom left", title: "Bottom left", sub: "Line up the bottom row." },
+  "F":  { axis: 'z', layer:  1, angle: -Math.PI / 2, short: "Front ↻",   speak: "Front clockwise", title: "Front clockwise", sub: "The right edge moves down." },
+  "F'": { axis: 'z', layer:  1, angle:  Math.PI / 2, short: "Front ↺",   speak: "Front counterclockwise", title: "Front counterclockwise", sub: "The right edge moves up." },
+  "F2": { axis: 'z', layer:  1, angle: -Math.PI,     short: "Front 2×",  speak: "Front half turn", title: "Front half turn", sub: "Turn the front face 180°." },
+  "y":  { axis: 'y', layer:  0, angle: -Math.PI / 2, short: "Cube ←",    speak: "Turn the whole cube left", title: "Turn the whole cube left", sub: "The right side now faces you." },
+  "y'": { axis: 'y', layer:  0, angle:  Math.PI / 2, short: "Cube →",    speak: "Turn the whole cube right", title: "Turn the whole cube right", sub: "The left side now faces you." },
 };
 
 function invertToken(tok) {
@@ -1002,79 +942,67 @@ function applyMoveInstant(cubies, tok) {
 /* ── 2. Exact 8-Step Curriculum + Every Stuck-Case Fix ─── */
 const STEPS = [
   {
-    id: 1, pill: "1. Daisy", title: "Make the Daisy",
-    goal: "Put <strong>Yellow on top</strong> and bring <strong>4 white edges</strong> around it (ignore corners).",
+    id: 1, pill: "1. Daisy", title: "Make a daisy",
+    goal: "Bring four white edges around the yellow center. Ignore corners.",
+    check: "Repeat until four white petals surround yellow.",
     hold: "Yellow on top", ytStart: 0, ytEnd: 191,
-    tip: "<strong>Golden rule:</strong> Before pushing ANY white edge up, check the spot above it — if a white petal is already there, turn the top layer to an empty space first!",
     cases: [
-      { label: "On Side",    mask: "daisy", moves: ["R"],      customSub: { 0: "Push the side white edge straight up onto the top" } },
-      { label: "On Front",   mask: "daisy", moves: ["F", "R"], customSub: { 0: "Turn front once so white moves to the side", 1: "Now push that side straight up onto the top" } },
-      { label: "On Bottom",  mask: "daisy", moves: ["F2"],     customSub: { 0: "Swing the bottom white edge 180° straight up to the top" } },
-      { label: "Spot Taken", mask: "daisy",
+      { label: "Side", cues: {"0": "Make sure there’s room above the edge."},    mask: "daisy", moves: ["R"] },
+      { label: "Front", cues: {"0": "Move the white edge to the right."},   mask: "daisy", moves: ["F", "R"] },
+      { label: "Bottom", cues: {"0": "Bring the bottom edge to the top."},  mask: "daisy", moves: ["F2"] },
+      { label: "Blocked", cues: {"0": "Clear the spot above the edge."}, mask: "daisy",
         setup(st) {
           // Put white edge on front-right (waiting to go up) while top-right ALREADY has a white petal!
           applyMoveInstant(st, "R'");
           applyMoveInstant(st, "U'");
         },
-        moves: ["U", "R"],
-        customTitle: { 0: "Make a free space first (top left)", 1: "Now push right side up!" },
-        customSub:   { 0: "A white petal is blocking the top-right — move the top to an empty spot first", 1: "Now bring the white edge up without kicking anything out" }
+        moves: ["U", "R"]
       }
     ]
   },
   {
-    id: 2, pill: "2. Cross", title: "Make the White Cross",
-    goal: "Match each white petal's side color to its center, then flip down <strong>twice</strong>.",
+    id: 2, pill: "2. White cross", title: "Make the white cross",
+    goal: "Match a white petal’s side color to its center. Turn that face halfway.",
+    check: "Repeat until the white cross is underneath and all four sides match.",
     hold: "Yellow on top", ytStart: 191, ytEnd: 281,
-    tip: "<strong>Watch out:</strong> Don't get tricked by a matching side color that doesn't have <strong>white on top</strong> — keep turning the top until both match!",
     cases: [
       {
-        label: "Match & Flip", mask: "white_cross", moves: ["U", "F2"],
-        customTitle: { 0: "Match color to front center", 1: "Flip front down twice" },
-        customSub:   { 0: "Turn top until Green matches Green center (with white on top)", 1: "White petal flips cleanly onto the bottom cross" }
+        label: "Match and turn", cues: {"0": "Line up the green sticker with its center."}, mask: "white_cross", moves: ["U", "F2"]
       },
       {
-        label: "No White on Top?", mask: "white_cross", moves: ["U", "U", "F2"],
-        customTitle: { 0: "Skip non-white edges (keep turning top)", 1: "Keep turning until color + white match", 2: "Now flip front down twice" },
-        customSub:   { 0: "Only flip an edge if it actually has WHITE on top!", 1: "Green matches Green center AND white is on top", 2: "Flip 180° down onto the white bottom cross" }
+        label: "No white on top", cues: {"0": "Skip edges without white on top.", "1": "Look for white on top and green in front."}, mask: "white_cross", moves: ["U", "U", "F2"]
       }
     ]
   },
   {
-    id: 3, pill: "3. White", title: "Solve the White Layer",
-    goal: "Sandwich a white top corner between its <strong>2 matching centers</strong>, then repeat the <strong>Righty Move</strong>.",
+    id: 3, pill: "3. White corners", title: "Solve the white corners",
+    goal: "Put a white corner above its two matching centers at the <strong>front-right</strong>. Repeat Righty until white faces down.",
+    check: "Check the bottom row on every side. Repeat for any unfinished corner.",
     hold: "Yellow on top", ytStart: 281, ytEnd: 530,
-    tip: "<strong>No white corners on top?</strong> Tap <strong>Stuck Bottom</strong> above — hold the misplaced bottom corner at front-right and do 1 Righty Move to pop it up.",
     cases: [
-      { label: "1× Righty", mask: "white_layer", moves: ["R","U","R'","U'"] },
-      { label: "3× Righty", mask: "white_layer", moves: ["R","U","R'","U'","R","U","R'","U'","R","U","R'","U'"] },
-      { label: "Stuck Bottom", mask: "white_layer", moves: ["R","U","R'","U'","R","U","R'","U'"],
-        customTitle: { 0: "Pop stuck corner UP: Right hand up", 4: "Now it's on top — lock it in!" },
-        customSub:   { 0: "Hold the stuck/wrong bottom corner on your front-right and do 1 Righty Move", 4: "Sandwich it between its 2 matching centers and repeat Righty until white drops down" }
+      { label: "Righty ×1", cues: {"0": "White corner at the top front-right."}, mask: "white_layer", moves: ["R","U","R'","U'"] },
+      { label: "Righty ×3", cues: {"0": "Check white after each group of four.", "4": "Second Righty", "8": "Third Righty"}, mask: "white_layer", moves: ["R","U","R'","U'","R","U","R'","U'","R","U","R'","U'"] },
+      { label: "Stuck below", cues: {"0": "Lift the misplaced corner.", "4": "Check both side colors before you repeat."}, mask: "white_layer", moves: ["R","U","R'","U'","R","U","R'","U'"]
       }
     ]
   },
   {
-    id: 4, pill: "4. 2nd Layer", title: "Solve the 2nd Layer",
-    goal: "Match a <strong>non-yellow top edge</strong> to its center. Check if its top color goes <strong>Right</strong> or <strong>Left</strong>.",
+    id: 4, pill: "4. Middle layer", title: "Fill the middle layer",
+    goal: "Match a top edge with <strong>no yellow</strong> to its side center. Its top color tells you which way to go.",
+    check: "Repeat until the bottom two rows match on all four sides.",
     hold: "Yellow on top", ytStart: 530, ytEnd: 761,
-    tip: "<strong>Piece still stuck in the 2nd layer?</strong> Tap <strong>Stuck in 2nd</strong> above — hold that stuck piece on your RIGHT and run Going Right once to kick it out to the top!",
     cases: [
       {
-        label: "Going Right", mask: "second_layer",
-        moves: ["U","R","U","R'","U'","y","L'","U'","L","U"],
-        customTitle: { 0: "Push edge away (top left)", 5: "Rotate whole cube left" },
-        customSub:   { 0: "Top color is Green (on your right) — push it away to the left", 5: "Now the white corner faces you on the front-left" }
+        label: "Going right", cues: {"0": "Push the edge away from the right center.", "1": "Start Righty.", "6": "Start Lefty."}, mask: "second_layer",
+        moves: ["U","R","U","R'","U'","y","L'","U'","L","U"]
       },
       {
-        label: "Going Left", mask: "second_layer",
-        moves: ["U'","L'","U'","L","U","y'","R","U","R'","U'"],
-        customTitle: { 0: "Push edge away (top right)", 5: "Rotate whole cube right" },
-        customSub:   { 0: "Top color is Green (on your left) — push it away to the right", 5: "Now the white corner faces you on the front-right" }
+        label: "Going left", cues: {"0": "Push the edge away from the left center.", "1": "Start Lefty.", "6": "Start Righty."}, mask: "second_layer",
+        moves: ["U'","L'","U'","L","U","y'","R","U","R'","U'"]
       },
       {
-        label: "Stuck in 2nd", mask: "second_layer",
-        overrideHold: "Hold stuck piece on RIGHT",
+        label: "Stuck edge", cues: {"0": "Use any top edge to push the stuck one out.", "1": "Start Righty.", "6": "Start Lefty."}, mask: "second_layer",
+        overrideHold: "Edge at front-right",
         setup(st) {
           // Flip the Front-Right 2nd-layer edge in place so it's visibly stuck/backwards in the 2nd layer!
           const fr = st.find(c => c.pos[0] === 1 && c.pos[1] === 0 && c.pos[2] === 1);
@@ -1084,28 +1012,18 @@ const STEPS = [
             fr.faces[1].c = tmp;
           }
         },
-        moves: ["U","R","U","R'","U'","y","L'","U'","L","U"],
-        customTitle: {
-          0: "Kick it out: run Going Right once!",
-          5: "Rotate whole cube left",
-          9: "Popped out to top! Now solve normally"
-        },
-        customSub: {
-          0: "Ignore what's on top — hold the stuck 2nd-layer piece on your RIGHT and push top left",
-          5: "Turn cube left, then do Lefty Move to put the white corner back",
-          9: "The stuck piece is now on the top layer! Match it and use Going Right or Left"
-        }
+        moves: ["U","R","U","R'","U'","y","L'","U'","L","U"]
       }
     ]
   },
   {
-    id: 5, pill: "5. Y-Cross", title: "Make the Yellow Cross",
-    goal: "Only <strong>3 parts</strong>: <strong>Front ↻</strong> → <strong>Righty Move</strong> → <strong>Front ↺</strong>. Each run upgrades: <strong>Dot → L → Line → Cross</strong>.",
+    id: 5, pill: "5. Yellow cross", title: "Make the yellow cross",
+    goal: "Ignore corners. Hold the yellow edges as shown, then do <strong>Front ↻ · Righty · Front ↺</strong>.",
+    check: "Check the four yellow edges.",
     hold: "Yellow on top", ytStart: 761, ytEnd: 860,
-    tip: "<strong>Don't memorize 6 moves!</strong> Just think: <strong>Open Front → 1 Righty Move → Close Front</strong>. Hold L in <strong>Top-Left</strong>, hold Line <strong>Flat</strong>.",
     cases: [
       {
-        label: "1. Dot → L", mask: "yellow_cross",
+        label: "Dot", cues: {"1": "Start Righty.", "5": "Undo the first front turn."}, mask: "yellow_cross",
         setup(st) {
           // Flip all 4 top edges so ONLY the yellow center dot shows on top!
           for (const c of st) {
@@ -1117,74 +1035,54 @@ const STEPS = [
           }
         },
         moves: ["F","R","U","R'","U'","F'"],
-        overrideHold: "Dot: Hold ANY way",
-        customTitle: { 0: "Open Front (clockwise)", 1: "Righty Move (1/4): Right up", 2: "Righty Move (2/4): Top left", 3: "Righty Move (3/4): Right down", 4: "Righty Move (4/4): Top right", 5: "Close Front (back up)" }
+        overrideHold: "Yellow on top"
       },
       {
-        label: "2. L → Line", mask: "yellow_cross",
+        label: "L shape", cues: {"1": "Start Righty.", "5": "Undo the first front turn."}, mask: "yellow_cross",
         extraUndo: ["F","R","U","R'","U'","F'"],
         moves: ["F","R","U","R'","U'","F'"],
-        overrideHold: "L: Put in TOP-LEFT",
-        customTitle: { 0: "Open Front (clockwise)", 1: "Righty Move (1/4): Right up", 2: "Righty Move (2/4): Top left", 3: "Righty Move (3/4): Right down", 4: "Righty Move (4/4): Top right", 5: "Close Front (back up)" }
+        overrideHold: "Back and left"
       },
       {
-        label: "3. Line → Cross", mask: "yellow_cross",
+        label: "Line", cues: {"1": "Start Righty.", "5": "Undo the first front turn."}, mask: "yellow_cross",
         moves: ["F","R","U","R'","U'","F'"],
-        overrideHold: "Line: Hold FLAT",
-        customTitle: { 0: "Open Front (clockwise)", 1: "Righty Move (1/4): Right up", 2: "Righty Move (2/4): Top left", 3: "Righty Move (3/4): Right down", 4: "Righty Move (4/4): Top right", 5: "Close Front (back up)" }
+        overrideHold: "Line across"
       }
     ]
   },
   {
-    id: 6, pill: "6. Sune", title: "Match Yellow Cross",
-    goal: "Turn <strong>ONLY the top</strong> until 2 edges match (check the <strong>Back</strong> too!). Then tap your case below:",
-    hold: "Matched: Back & Right", ytStart: 860, ytEnd: 972,
-    tip: "<strong>Only see 1 matching side?</strong> Always check the <strong>BACK</strong> of the cube! If still only 1 matches, keep turning the top layer — at least 2 (or all 4!) will always match.",
+    id: 6, pill: "6. Sune", title: "Match the side colors",
+    goal: "Turn only the top. Count how many top edges match the side centers. <strong>Four matches?</strong> Go to Step 7.",
+    check: "Each top edge should match its side center.",
+    hold: "Matches at back and right", ytStart: 860, ytEnd: 972,
     cases: [
-      { label: "Back & Right", mask: "align_cross", moves: ["R","U","R'","U","R","U2","R'","U"] },
+      { label: "Neighbors", cues: {"0": "Start Sune with yellow on top."}, mask: "align_cross", moves: ["R","U","R'","U","R","U2","R'","U"] },
       {
-        label: "Opposite (Full Fix)", mask: "align_cross",
-        overrideHold: "Matched: Front & Back",
+        label: "Opposite", cues: {"8": "Turn the top until two neighbors match.", "9": "Put the matches at back and right.", "10": "Repeat Sune."}, mask: "align_cross",
+        overrideHold: "Matches at front and back",
         moves: [
           "R","U","R'","U","R","U2","R'","U",
           "U'", "y'",
           "R","U","R'","U","R","U2","R'","U"
-        ],
-        customTitle: {
-          0:  "Round 1 Sune (1/8): Right up",
-          7:  "Round 1 Sune (8/8): Top left",
-          8:  "Turn top to find 2 next to each other!",
-          9:  "Turn cube so solved 2 sit on Back & Right",
-          10: "Round 2 Sune (1/8): Right up",
-          17: "Final Top left → All 4 match!"
-        },
-        customSub: {
-          0:  "Hold your 2 opposite matched edges on Front & Back and run Sune once",
-          8:  "After Sune #1, spin the top layer until 2 edges match next to each other (Front & Right)",
-          9:  "Rotate the whole cube right so those 2 matched edges move into BACK & RIGHT",
-          10: "Now run Sune one more time to line up all 4 edges!",
-          17: "Every yellow cross edge now matches its 2nd-layer center!"
-        }
+        ]
       },
       {
-        label: "Only 1 Matches?", mask: "align_cross",
-        overrideHold: "Turn ONLY Top Layer",
+        label: "One match", cues: {"0": "Check all four sides after each turn."}, mask: "align_cross",
+        overrideHold: "Yellow on top",
         extraUndo: ["R","U","R'","U","R","U2","R'","U"],
-        moves: ["U"],
-        customTitle: { 0: "Turn top layer to reveal 2 matches!" },
-        customSub:   { 0: "Keep turning ONLY the top (1–3 clicks) & check ALL 4 sides including the BACK — 2 edges will ALWAYS match!" }
+        moves: ["U"]
       }
     ]
   },
   {
-    id: 7, pill: "7. Niklas", title: "Make All Good Corners",
-    goal: "Easy rhythm: <strong>Right ↑ · Left ↑ · Right ↓ · Left ↓</strong> (top alternates <strong>→ ← → ←</strong>). Lock 1 Good Corner on <strong>Front-Left</strong>.",
-    hold: "Good corner: Front-Left", ytStart: 972, ytEnd: 1078,
-    tip: "<strong>Memory trick:</strong> Right UP (push away →), Left UP (push away ←), Right DOWN (bring white bar back →), Left DOWN (align cross ←). <strong>Twisted sideways = DONE → go to Step 8!</strong>",
+    id: 7, pill: "7. Niklas", title: "Place the corners",
+    goal: "Ignore yellow. Do the corner’s <strong>other two colors</strong> match the two side centers below it, in either order?",
+    check: "All four fit? Go to Step 8. If only one fits, keep it at front-left and repeat once.",
+    hold: "Yellow on top", ytStart: 972, ytEnd: 1078,
     cases: [
       {
-        label: "What is Good?", mask: "full",
-        overrideHold: "Compare Front-Left vs Front-Right",
+        label: "Compare", mask: "full",
+        overrideHold: "Yellow on top",
         infoOnly: true,
         cornerBadges: [
           { pos: [-1, 1, 1], text: "✓ GOOD", color: "#16a34a" },
@@ -1202,134 +1100,51 @@ const STEPS = [
           }
         },
         moves: [],
-        infoBadge: "3-Walls Test",
         infoGlyph: "goodbad",
-        infoTitle: "Ask: Do all 3 colors match the 3 walls around it?",
-        infoSub: "✓ Front-Left has Yellow, Green & Red on Yellow, Green & Red walls — GOOD (even twisted!). ✕ Front-Right has wrong colors for the Green & Orange walls — BAD! Drag the cube to peek around."
+        infoTitle: "The left corner fits.",
+        infoSub: "Red and green fit on the left. Blue doesn’t belong on the right. If all four fit, go to Step 8.",
       },
       {
-        label: "1 Good (1×)", mask: "full",
+        label: "1 good", mask: "full",
         cornerBadges: [{ pos: [-1, 1, 1], text: "✓ GOOD", color: "#16a34a" }],
-        moves: ["R","U'","L'","U","R'","U'","L","U"],
-        customTitle: {
-          0: "1. Right UP (white bar comes up)",
-          1: "2. Top RIGHT (left finger pushes away)",
-          2: "3. Left UP (left white bar comes up)",
-          3: "4. Top LEFT (right finger lines up right bar)",
-          4: "5. Right DOWN (right white bar goes home)",
-          5: "6. Top RIGHT (left finger lines up left bar)",
-          6: "7. Left DOWN (left white bar goes home)",
-          7: "8. Top LEFT (click cross back in place!)"
-        },
-        customSub: {
-          0: "Keep your ✓ GOOD corner locked on Front-Left!",
-          1: "Top ALWAYS alternates: Right → Left → Right → Left",
-          2: "Now bring the left side up",
-          3: "Watch the right white bar snap back onto the right side!",
-          4: "Pull the right white bar straight back down",
-          5: "Watch the left white bar snap back onto the left side!",
-          6: "Pull the left white bar straight back down",
-          7: "All 4 corners are now in their right spots (twisted = ready for Step 8!)"
-        }
+        moves: ["R","U'","L'","U","R'","U'","L","U"]
       },
       {
-        label: "1 Good (2×)", mask: "full",
+        label: "2 rounds", cues: {"0": "Round 1 of 2", "8": "Round 2 of 2 · Keep the same hold."}, mask: "full",
         cornerBadges: [{ pos: [-1, 1, 1], text: "✓ GOOD", color: "#16a34a" }],
         moves: [
           "R","U'","L'","U","R'","U'","L","U",
           "R","U'","L'","U","R'","U'","L","U"
-        ],
-        customTitle: {
-          0:  "Round 1: Right UP (white bar up)",
-          1:  "Top RIGHT (left finger →)",
-          2:  "Left UP (left bar up)",
-          3:  "Top LEFT (right finger ←)",
-          4:  "Right DOWN (right bar home)",
-          5:  "Top RIGHT (left finger →)",
-          6:  "Left DOWN (left bar home)",
-          7:  "Top LEFT — still 3 bad, run Round 2!",
-          8:  "Round 2: Right UP (same hold!)",
-          9:  "Top RIGHT (left finger →)",
-          10: "Left UP (left bar up)",
-          11: "Top LEFT (right finger ←)",
-          12: "Right DOWN (right bar home)",
-          13: "Top RIGHT (left finger →)",
-          14: "Left DOWN (left bar home)",
-          15: "Top LEFT → All 4 Good Corners!"
-        },
-        customSub: {
-          0:  "Lock your ✓ GOOD corner on Front-Left and do Right ↑, Left ↑, Right ↓, Left ↓",
-          7:  "Don't rotate the cube! Keep the same Good Corner on Front-Left for Round 2",
-          8:  "Same exact rhythm: Right ↑ · Left ↑ · Right ↓ · Left ↓ (top alternates → ← → ←)",
-          15: "All 4 corners now match their 3 walls — ready for Step 8!"
-        }
+        ]
       },
       {
-        label: "0 Good (Full)", mask: "full",
-        overrideHold: "0 Good: Hold ANY way",
+        label: "0 good", cues: {"8": "Bring the new good corner to front-left.", "9": "Repeat Niklas."}, mask: "full",
+        overrideHold: "Yellow on top",
         moves: [
           "R","U'","L'","U","R'","U'","L","U",
           "y",
           "R","U'","L'","U","R'","U'","L","U"
-        ],
-        customTitle: {
-          0:  "Round 1: Hold ANY way → Right UP",
-          1:  "Top RIGHT (left finger →)",
-          2:  "Left UP",
-          3:  "Top LEFT (right finger ←)",
-          4:  "Right DOWN (right bar home)",
-          5:  "Top RIGHT (left finger →)",
-          6:  "Left DOWN (left bar home)",
-          7:  "Top LEFT → 1 Good Corner created!",
-          8:  "Turn cube so your 1 Good Corner sits Front-Left!",
-          9:  "Round 2: Right UP (Good Corner on Front-Left)",
-          10: "Top RIGHT (left finger →)",
-          11: "Left UP",
-          12: "Top LEFT (right finger ←)",
-          13: "Right DOWN (right bar home)",
-          14: "Top RIGHT (left finger →)",
-          15: "Left DOWN (left bar home)",
-          16: "Top LEFT → All 4 Good Corners!"
-        },
-        customSub: {
-          0:  "With 0 good corners, hold any side in front (Yellow on top) and run Niklas once",
-          7:  "Look at the front-right corner — it is now a Good Corner!",
-          8:  "Rotate the whole cube left so that 1 Good Corner moves into FRONT-LEFT",
-          9:  "Now run Niklas again: Right ↑ · Left ↑ · Right ↓ · Left ↓",
-          16: "All 4 corners now match their 3 walls — ready for Step 8!"
-        }
+        ]
       }
     ]
   },
   {
-    id: 8, pill: "8. Solve", title: "Solve the Cube",
-    goal: "<strong>Flip White on top.</strong> Repeat all 4 Righty Moves until yellow faces down, then turn <strong>only the bottom</strong>.",
-    hold: "Flip: White on top", holdWarn: true, ytStart: 1078, ytEnd: 1266,
-    tip: "<strong>Top looks totally scrambled mid-way?</strong> DO NOT STOP! Keep spinning <strong>ONLY the bottom</strong> to the next yellow corner — it snaps back solved on the final corner!",
+    id: 8, pill: "8. Finish", title: "Finish the yellow corners",
+    goal: "Repeat Righty at the <strong>bottom front-right</strong> until yellow faces down. Turn <strong>only the bottom</strong> between corners.",
+    check: "All six faces should be one color each.",
+    hold: "White on top", holdWarn: true, ytStart: 1078, ytEnd: 1266,
     cases: [
       {
-        label: "2 Corners", mask: "full_white_top",
+        label: "2 corners", cues: {"0": "Finish all four turns before checking yellow.", "8": "Bring the next twisted corner to front-right.", "9": "Keep going even if the top looks mixed.", "25": "Line up the bottom row."}, mask: "full_white_top",
         moves: [
           "R","U","R'","U'","R","U","R'","U'",
           "D",
           "R","U","R'","U'","R","U","R'","U'","R","U","R'","U'","R","U","R'","U'",
           "D'"
-        ],
-        customTitle: {
-          0:  "Corner 1 (1st Righty): Right up",
-          4:  "Corner 1 (2nd Righty): Right up",
-          8:  "Turn ONLY the bottom layer!",
-          9:  "Corner 2 (4× Righty): Right up",
-          25: "Align bottom → Cube Solved!"
-        },
-        customSub: {
-          8:  "Corner 1 yellow is DOWN! Keep top still — slide next unsolved yellow corner to bottom-right",
-          9:  "Top looks messy — totally normal! Repeat all 4 moves of Righty 4 times",
-          25: "Spin just the bottom layer to line up the colors — solved!"
-        }
+        ]
       },
       {
-        label: "3 Corners", mask: "full_white_top",
+        label: "3 corners", cues: {"0": "Finish all four turns before checking yellow.", "8": "Bring the second corner to front-right.", "17": "Bring the third corner to front-right.", "26": "Line up the bottom row.", "27": "Match each side to its center."}, mask: "full_white_top",
         moves: [
           "R","U","R'","U'","R","U","R'","U'",
           "D",
@@ -1337,33 +1152,16 @@ const STEPS = [
           "D",
           "R","U","R'","U'","R","U","R'","U'",
           "D","D"
-        ],
-        customTitle: {
-          0:  "Corner 1 (2× Righty): Right up",
-          8:  "Corner 1 down → Turn ONLY bottom!",
-          9:  "Corner 2 (2× Righty): Right up",
-          17: "Corner 2 down → Turn ONLY bottom!",
-          18: "Corner 3 (2× Righty): Right up",
-          26: "Align bottom layer (1/2)",
-          27: "Align bottom layer → Solved!"
-        },
-        customSub: {
-          8:  "Never rotate the whole cube — spin ONLY the bottom to slide Corner 2 into bottom-right",
-          17: "Top still looks scrambled — totally normal! Slide Corner 3 into bottom-right",
-          18: "Watch the top magically snap back solved as Corner 3 locks in!",
-          26: "All 4 yellow corners are down — spin bottom to match the side colors"
-        }
+        ]
       },
       {
-        label: "Bottom Off?", mask: "full_white_top",
-        overrideHold: "All yellow down — spin bottom",
-        moves: ["D"],
-        customTitle: { 0: "Spin ONLY the bottom layer to align!" },
-        customSub:   { 0: "All 4 yellow corners already face down — just turn the bottom layer 1 or 2 clicks until colors match!" }
+        label: "Align base", cues: {"0": "Match each side to its center."}, mask: "full_white_top",
+        overrideHold: "White on top",
+        moves: ["D"]
       },
       {
-        label: "1 Twisted?", mask: "full_white_top",
-        overrideHold: "Physical Corner Twist",
+        label: "1 twisted", mask: "full_white_top",
+        overrideHold: "White on top",
         infoOnly: true,
         setup(st) {
           const dfr = st.find(c => c.pos[0] === 1 && c.pos[1] === -1 && c.pos[2] === 1);
@@ -1375,127 +1173,62 @@ const STEPS = [
           }
         },
         moves: [],
-        infoTitle: "1 single twisted corner is physically impossible to solve with moves",
-        infoSub: "If every other piece is solved except ONE single corner, it was accidentally twisted by hand. Hold the cube steady and gently twist just that 1 corner back until yellow faces down!"
+        infoTitle: "Check the other pieces first.",
+        infoSub: "If everything else is solved, a single twist needs an assembly check. Don’t force the corner."
       }
     ]
   }
 ];
 
-/* ── Complete Every-Way-You-Can-Get-Stuck Rescue Library ─ */
-const STUCK_GUIDES = {
-  1: [
-    { q: "Pushing my white edge up kicks out another white petal!", a: "Turn <strong>ONLY the top layer</strong> until an empty space sits directly above the white piece you want to bring up — then push it up.", demo: 3 },
-    { q: "The white edge is already at the top, but white faces the FRONT (upside down)!", a: "Turn the <strong>front face once</strong> so that white piece moves to the left or right side, make a free space on top, then push that side straight up.", demo: 1 },
-    { q: "I can't find the 4th white edge anywhere!", a: "Check all 3 hiding spots: <strong>(1) turn the cube around</strong> to check the back sides, <strong>(2) tilt underneath</strong> to check the bottom face (swing it up 2×), or <strong>(3) top-front</strong> facing outward.", demo: 2 },
-    { q: "There are extra white corners around the yellow center — is that bad?", a: "<strong>Not at all!</strong> Completely ignore white corners. Even if you see 6 or 7 white stickers on top, all that matters is the <strong>4 middle edges</strong> around yellow." }
-  ],
-  2: [
-    { q: "The side color matches the center, but it's NOT white on top!", a: "Don't flip it! Keep turning the top layer past it until the piece above the center matches the color <strong>AND has white on top</strong>.", demo: 1 },
-    { q: "I can't find the matching white petal on top anymore!", a: "You probably already flipped it down! Tilt the cube and check the <strong>bottom (white center)</strong> — if all 4 white edges match their side centers, Step 2 is done!" },
-    { q: "One white edge on the bottom doesn't match its side center!", a: "Face that wrong edge, flip the <strong>front face 2× UP</strong> back to the Daisy, turn the top to match its real center color, then flip it <strong>2× DOWN</strong>." },
-    { q: "Flipping a petal down messed up my other petals!", a: "Make sure you ONLY turn the <strong>front face 180° (2 clicks)</strong> — turning the front 2× never touches the other 3 white cross petals." }
-  ],
-  3: [
-    { q: "No white corners left on top, but the white layer isn't finished!", a: "Your white corner is <strong>stuck on the bottom</strong> (twisted or in the wrong slot). Hold that wrong bottom corner on your <strong>front-right</strong> and do <strong>1 Righty Move</strong> to pop it up to the top, then sandwich &amp; solve.", demo: 2 },
-    { q: "The whole white face is white, but the bottom row side colors don't match!", a: "That's a 'White Side', not a 'White Layer'. Hold one mismatched bottom corner at <strong>front-right</strong>, do <strong>1 Righty Move</strong> to pop it up, check its other 2 colors, sandwich it between those 2 centers, and repeat Righty Move.", demo: 2 },
-    { q: "I did Righty Move 3 times and the white corner still isn't in!", a: "Totally normal! Depending on which way white faces, a corner takes <strong>1, 3, or 5 Righty Moves</strong>. Keep repeating all 4 moves until white lands cleanly on the bottom.", demo: 1 },
-    { q: "I did Righty Move 6+ times and it just keeps looping!", a: "Make sure you <strong>sandwiched</strong> the corner between its 2 matching centers first (at front-right), and always finish the <strong>4th move (Top right)</strong> every time." },
-    { q: "My White Cross broke!", a: "You probably paused halfway through a Righty Move or turned the left side by mistake. Quickly restore the White Cross in Step 2 — it only takes seconds!" }
-  ],
-  4: [
-    { q: "The piece I need is still stuck in the 2nd layer (flipped or in the wrong spot)!", a: "Keep Yellow on top, hold that stuck 2nd-layer piece on your <strong>RIGHT</strong>, ignore what's on top, and run <strong>Going Right</strong> once. That kicks it right out onto the top layer!", demo: 2 },
-    { q: "ALL 4 top edges have yellow, so nothing works!", a: "That means the piece you need is hiding in the 2nd layer! Hold the unsolved 2nd-layer spot on your <strong>RIGHT</strong> and run <strong>Going Right</strong> once with any yellow top edge to pop it out.", demo: 2 },
-    { q: "My edge went into the 2nd layer backwards / flipped!", a: "Hold that flipped edge on your <strong>RIGHT</strong>, run <strong>Stuck in 2nd</strong> to kick it back out to top, match its front color to the center, re-check if its top color goes Right or Left, and insert it again.", demo: 2 },
-    { q: "My white layer broke while doing Step 4!", a: "Check the cube turn in the middle: for <strong>Going Right</strong>, turn whole cube <strong>left</strong> then do <strong>Lefty Move</strong>; for <strong>Going Left</strong>, turn whole cube <strong>right</strong> then do <strong>Righty Move</strong>. Never do Righty twice in a row!" }
-  ],
-  5: [
-    { q: "I already have a Yellow Cross!", a: "Awesome — you can skip Step 5 completely and jump straight to <strong>Step 6</strong>!" },
-    { q: "Extra yellow corners make it look like a fish, square, or T — which shape is it?!", a: "<strong>Ignore all 4 corners!</strong> Look ONLY at the yellow center and the 4 middle edges next to it (Dot, L, Line, or Cross)." },
-    { q: "My L-shape went back to a Dot, or my Line didn't become a Cross!", a: "Check how you held the cube: <strong>L-Shape</strong> MUST sit in the <strong>TOP-LEFT corner</strong> (back + left edges), and <strong>Line</strong> MUST be held <strong>FLAT left-to-right</strong> (never pointing toward you!).", demo: 1 },
-    { q: "I only have 1 yellow edge or 3 yellow edges facing up!", a: "That is mathematically impossible on a normal cube (only 0, 2, or 4 edges can face up). One edge piece previously popped out and was put back in flipped — gently pop that edge out, flip it, and snap it back in." }
-  ],
-  6: [
-    { q: "Only 1 edge matches my 2nd-layer center — whatever I do!", a: "<strong>First, peek at the BACK of the cube!</strong> Most people miss that the Back edge also matches (that's Opposite: Front &amp; Back). If still only 1 matches, turn <strong>ONLY the top layer</strong> 1, 2, or 3 clicks and check all 4 sides — it is mathematically guaranteed that at least 2 (or all 4!) will match.", demo: 2 },
-    { q: "I ran Sune on Opposite (Front & Back) and now NOTHING matches!", a: "Totally normal! After Sune #1, you MUST <strong>turn the top layer</strong> (1–3 clicks) to line up your new 2 matched edges next to each other, put them on <strong>Back &amp; Right</strong>, and run Sune a 2nd time. Tap below to watch the full 2-round fix!", demo: 1 },
-    { q: "All 4 yellow cross edges already match!", a: "Skip straight to <strong>Step 7</strong>!" },
-    { q: "My edges keep swapping the wrong way or never line up!", a: "Double-check you held the 2 <strong>SOLVED</strong> edges in the <strong>BACK and RIGHT</strong> (not front &amp; right, not front &amp; left), and always finish the <strong>8th move (Top left)</strong> at the end!", demo: 0 }
-  ],
-  7: [
-    { q: "How do I tell if a corner is GOOD or BAD?", a: "Check the <strong>3 big colored walls</strong> around that corner! If the corner's 3 colors match those 3 walls in <strong>any order</strong> (even if twisted sideways!), it's <strong>GOOD</strong>. Tap below to inspect Good vs Bad in 3D!", demo: 0 },
-    { q: "I have 1 Good Corner, I keep running Niklas, and it STILL won't solve!", a: "Check 3 traps: <strong>(1)</strong> Is your 1 Good Corner on <strong>TOP FRONT-LEFT</strong> (NOT Front-Right!)? <strong>(2)</strong> Check all 4 corners — maybe all 4 are ALREADY Good (just twisted sideways — <strong>Niklas does NOT make the top all yellow</strong>; Step 8 does!). <strong>(3)</strong> Run Niklas <strong>2× in a row</strong> without turning the cube!", demo: 2 },
-    { q: "My Yellow Cross or white bottom broke during Niklas!", a: "One of the 8 turns went the wrong direction (notice top ALWAYS alternates: <strong>Right → Left → Right → Left</strong>, and never skip move 8!). Turn on <strong>0.5×</strong> + <strong>🔊 Voice</strong> and tap <strong>⏭</strong> one move at a time.", demo: 1 },
-    { q: "I have 0 Good Corners!", a: "Hold the cube <strong>any way</strong> (Yellow on top) → run <strong>Niklas</strong> once → rotate whole cube so your new 1 Good Corner sits on <strong>Front-Left</strong> → run Niklas again! Tap below to watch the full 2-round fix.", demo: 3 },
-    { q: "All 4 corners are already Good Corners (just twisted)!", a: "You're DONE with Step 7! Good corners do NOT need yellow facing up yet — go straight to <strong>Step 8</strong>!" },
-    { q: "I think I have 2 or 3 Good Corners!", a: "First check that all 4 <strong>Yellow Cross edges</strong> still match their side centers. Remember a corner is 'Good' as long as its 3 colors match the 3 surrounding walls (even if twisted). Only 0, 1, or 4 is legally possible — if truly 2 are swapped, two pieces were reassembled in the wrong spots." }
-  ],
-  8: [
-    { q: "The top of my cube looks completely scrambled mid-way — DID I RUIN IT?!", a: "<strong>NO! Don't stop!</strong> The top ALWAYS looks scrambled between corners. Keep holding the same front face, spin <strong>ONLY the bottom layer</strong> to the next unsolved yellow corner, and repeat Righty Moves — watch it magically fix itself on the last corner!", demo: 1 },
-    { q: "I have 3 (or 4) unsolved yellow corners left!", a: "Exact same loop! Do 2× or 4× Righty Moves until Corner 1 faces down → spin <strong>ONLY the bottom layer</strong> → repeat for Corner 2, Corner 3, etc. Watch the full 3-corner solve in 3D!", demo: 1 },
-    { q: "All 4 yellow corners face down, but the bottom row colors don't line up!", a: "Just spin the <strong>bottom layer</strong> 1 or 2 turns until the bottom colors match the sides — <strong>your cube is solved!</strong>", demo: 2 },
-    { q: "Every piece is solved EXCEPT 1 single twisted corner!", a: "That's a physical <strong>corner twist</strong> (impossible to solve with normal moves). Hold the cube firmly and gently twist just that <strong>1 corner</strong> back with your fingers until yellow faces down.", demo: 3 },
-    { q: "My whole cube really did get scrambled on Step 8!", a: "Two common causes: (1) stopping on move 3 of Righty and skipping the <strong>4th move (Top right)</strong>, or (2) rotating the whole cube instead of turning <strong>ONLY the bottom layer</strong>. Take a breath and restart from Step 1 — you'll fly back here!" }
-  ]
-};
-
-/* ── Visual Explainer Cards (Merged Slide + Stuck? Guide) */
 const STEP_VISUALS = {
   1: {
     slideNum: 2,
     html: `<div class="gv-photos"><img src="assets/step1_daisy.jpg" alt="Daisy"/></div>
-           <div class="gv-title">Make a Flower: Yellow Center + 4 White Petals</div>
-           <div class="gv-text">Hold <strong>Yellow on top</strong>. Look ONLY for the <strong>4 white middle edges</strong> (ignore corners). Before pushing any white piece up, turn the top layer to an <strong>empty space</strong>.</div>`
+           <div class="gv-text">An <strong>edge</strong> has two stickers. A corner has three. Lift white edges into free spots around yellow.</div>`
   },
   2: {
     slideNum: 3,
     html: `<div class="gv-photos"><img src="assets/s2_match.jpg" alt="Match"/><span class="gv-arr">→</span><img src="assets/step2_white_cross.jpg" alt="White Cross"/></div>
-           <div class="gv-title">Match Color + White on Top → Flip Down Twice</div>
-           <div class="gv-text">Turn ONLY the top until a white petal's side color matches the front center <em>(and has white on top)</em>, then flip the front face <strong>twice (1, 2)</strong> down. Repeat for all 4 sides.</div>`
+           <div class="gv-text">Keep yellow on top. Turn the top until a petal matches its side center. Face that side and turn it <strong>halfway</strong>. Repeat for all four petals.</div>`
   },
   3: {
     slideNum: 4,
     html: `<div class="gv-photos"><img src="assets/s3_sandwich.jpg" alt="Sandwich"/><span class="gv-arr">→</span><img src="assets/step3_white_layer.jpg" alt="White Layer"/></div>
-           <div class="gv-title">Sandwich White Corner → Repeat Righty Move</div>
-           <div class="gv-text">Find a white corner on top, check its <strong>other 2 colors</strong>, turn top until it sits <strong>between</strong> those 2 matching walls (front-right), and repeat <strong>Righty Move</strong> (1, 3, or 5×) until white lands on the bottom!</div>`
+           <div class="gv-text">Put the white corner above its two side colors at the <strong>front-right</strong>. Repeat until white faces down.<br><strong>Righty</strong> · Right ↑ · Top ← · Right ↓ · Top →</div>`
   },
   4: {
     slideNum: 5,
     html: `<div class="gv-photos"><img src="assets/s4_match.jpg" alt="Match edge"/><span class="gv-arr">→</span><img src="assets/step4_second_layer.jpg" alt="2nd Layer"/></div>
-           <div class="gv-title">Push Away → White Out → Turn Cube → White In</div>
-           <div class="gv-text">Find a top edge with <strong>NO yellow</strong>, match its front color to the center, and check its top color:<br/>• <strong>Going Right:</strong> Top ← · Righty · Turn cube left · Lefty<br/>• <strong>Going Left:</strong> Top → · Lefty · Turn cube right · Righty</div>`
+           <div class="gv-text">Match the edge’s front color to its center. Check the top color.<br><strong>Right</strong> · Top ← · Righty · Cube ← · Lefty<br><strong>Left</strong> · Top → · Lefty · Cube → · Righty</div>`
   },
   5: {
     slideNum: 6,
     html: `<div class="gv-photos"><img src="assets/s5_L.jpg" alt="L top-left"/><span class="gv-arr">→</span><img src="assets/step5_yellow_cross.jpg" alt="Yellow Cross"/></div>
-           <div class="gv-title">Just 3 Parts: Open Front → 1 Righty Move → Close Front</div>
-           <div class="gv-text"><strong>Ignore all 4 corners!</strong> Each run upgrades your top: <strong>Dot</strong> (any way) → <strong>L</strong> (put in Top-Left) → <strong>Line</strong> (hold Flat left-to-right) → <strong>Yellow Cross!</strong></div>`
+           <div class="gv-text">Ignore corners. Hold the <strong>L</strong> at back and left, or the <strong>line</strong> across. Do Front ↻ · Righty · Front ↺. Check the shape after each round.</div>`
   },
   6: {
     slideNum: 7,
     html: `<div class="gv-photos"><img src="assets/s6_adj.jpg" alt="Back and Right"/><span class="gv-arr">→</span><img src="assets/step6_sune_aligned.jpg" alt="Aligned Cross"/></div>
-           <div class="gv-title">Match 2 Sides (Check the Back!) → Sune</div>
-           <div class="gv-text">Turn ONLY top until 2 cross edges match:<br/>• <strong>Next to each other:</strong> hold on <strong>Back &amp; Right</strong> → Sune → all 4 match!<br/>• <strong>Opposite (Front &amp; Back):</strong> Sune → turn top to find 2 next to each other → Back &amp; Right → Sune!</div>`
+           <div class="gv-text"><strong>Neighbors</strong> · Put the matches at back and right. Do Sune once.<br><strong>Opposite</strong> · Put them at front and back. Do Sune, turn the top to find two neighbors, then follow the first case.</div>`
   },
   7: {
     slideNum: 8,
-    html: `<div class="gv-title">Ignore Yellow! Just Check the Other 2 Colors vs 2 Walls</div>
-           <div class="gv-pair">
+    html: `<div class="gv-pair">
              <div class="gv-mini ok">
                <svg viewBox="0 0 220 155"><polygon points="110,16 168,45 110,74 52,45" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><polygon points="52,45 110,74 110,136 52,107" fill="#ef4444" stroke="#0f172a" stroke-width="2"/><polygon points="110,74 168,45 168,107 110,136" fill="#22c55e" stroke="#0f172a" stroke-width="2"/><polygon points="110,54 134,66 110,78 86,66" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/><polygon points="86,66 110,78 110,104 86,92" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/><polygon points="110,78 134,66 134,92 110,104" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><circle cx="110" cy="79" r="30" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="5 3"/></svg>
-               <strong>✓ GOOD</strong><br/>Red &amp; Green on Red &amp; Green walls <em>(even twisted!)</em>
+               <strong>✓ Good</strong><br/>Red and green fit here.
              </div>
              <div class="gv-mini no">
                <svg viewBox="0 0 220 155"><polygon points="110,16 168,45 110,74 52,45" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><polygon points="52,45 110,74 110,136 52,107" fill="#22c55e" stroke="#0f172a" stroke-width="2"/><polygon points="110,74 168,45 168,107 110,136" fill="#f97316" stroke="#0f172a" stroke-width="2"/><polygon points="110,54 134,66 110,78 86,66" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/><polygon points="86,66 110,78 110,104 86,92" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/><polygon points="110,78 134,66 134,92 110,104" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/><circle cx="110" cy="79" r="30" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="5 3"/></svg>
-               <strong>✕ BAD</strong><br/>Has Blue on Green &amp; Orange walls <em>(wrong color!)</em>
+               <strong>✕ Wrong spot</strong><br/>Blue belongs elsewhere.
              </div>
            </div>
-           <div class="gv-text">Lock <strong>1 Good Corner on Front-Left</strong> → chant <strong>Right ↑ · Left ↑ · Right ↓ · Left ↓</strong> (top alternates → ← → ←).</div>`
+           <div class="gv-text"><strong>Ignore yellow.</strong> The other two colors must match the two side centers in either order.<br><strong>0 good</strong> · Do Niklas once from any side.<br><strong>1 good</strong> · Hold it at the top front-left. Do Niklas and check again.<br><strong>4 good</strong> · Go to Step 8.</div>`
   },
   8: {
     slideNum: 11,
     html: `<div class="gv-photos"><img src="assets/step8_flip_white_up.jpg" alt="Flip White Up"/><span class="gv-arr">→</span><img src="assets/step8_cube_solved.jpg" alt="Solved"/></div>
-           <div class="gv-title">Flip WHITE on Top → Righty Move → Spin ONLY Bottom</div>
-           <div class="gv-text">Hold an unsolved yellow corner at <strong>Bottom-Right</strong>. Repeat <strong>ALL 4 moves of Righty</strong> until yellow faces down, then spin <strong>ONLY the bottom layer</strong> (never rotate the cube!) for the next corner!</div>`
+           <div class="gv-text">With <strong>white on top</strong>, repeat all four Righty turns until the bottom front-right corner shows yellow underneath. Turn <strong>only the bottom</strong> to bring the next corner there.</div>`
   }
 };
 
@@ -1504,20 +1237,21 @@ function openStuckSheet() {
   const st = STEPS[curStep];
   const vis = STEP_VISUALS[st.id];
   const items = STUCK_GUIDES[st.id] || [];
-  document.getElementById('sheetTitle').textContent = `Step ${st.id} Guide & Fixes`;
-  document.getElementById('sheetSub').textContent = `${st.title} — visual guide + ${items.length} stuck fixes`;
+  document.getElementById('sheetTitle').textContent = `${st.id}. ${st.title}`;
   document.getElementById('sheetBody').innerHTML = `
     <div class="guide-visual">${vis ? vis.html : ''}</div>
-    <div class="sheet-sec-lbl">If you're stuck — tap a fix</div>
+    <a class="all-slides-link" href="slides.html#${vis.slideNum}">View slides →</a>
+    <div class="sheet-sec-lbl">Troubleshooting</div>
     ${items.map(item => `
-      <div class="fix-card">
-        <div class="fix-q">${item.q}</div>
+      <details class="fix-card">
+        <summary class="fix-q">${item.q}</summary>
         <div class="fix-a">${item.a}</div>
         ${item.demo !== undefined ? `<button type="button" class="fix-demo-btn" onclick="launchFixDemo(${item.demo})">▶ Show in 3D</button>` : ''}
-      </div>
+      </details>
     `).join('')}
-    <a class="all-slides-link" href="slides.html#${vis ? vis.slideNum : 1}">Swipe All 12 Visual Slides →</a>
+
   `;
+  document.getElementById('sheetBody').scrollTop = 0;
   document.getElementById('stuckBackdrop').classList.add('open');
 }
 
@@ -1681,7 +1415,7 @@ function updatePlayButton() {
   } else if (moveIndex >= total) {
     b.innerHTML = `${SVG_REPLAY}<span>Replay</span>`;
   } else {
-    b.innerHTML = `${SVG_PLAY}<span>Play Animation</span>`;
+    b.innerHTML = `${SVG_PLAY}<span>Play</span>`;
   }
 }
 
@@ -1711,14 +1445,34 @@ function renderCases() {
   ).join('');
 }
 
+function checkpoint() {
+  if (curStep === 6 && curCase === 2) return "All four fit? Go to Step 8. Otherwise, check the side colors in Step 6.";
+  if (curStep === 3 && curCase === 2) return "Find the lifted edge on top. Match its side color and insert it left or right.";
+  if (curStep === 5 && curCase === 2) return "Two matches? Choose Neighbors or Opposite. Four? Go to Step 7.";
+  if (curStep === 4) return [
+    "Turn the whole cube until the L points back and left. Choose L shape.",
+    "Hold the line left to right. Choose Line.",
+    "All four yellow edges face up. Now match their side colors."
+  ][curCase];
+  return STEPS[curStep].check;
+}
+
 function renderDeck() {
   const cObj = getActiveCase();
   const total = cObj.moves.length;
+  if (curStep === 5 && curCase === 1) {
+    document.getElementById('holdText').textContent = moveIndex >= 10 ? 'Matches at back and right' : moveIndex >= 8 ? 'Yellow on top' : cObj.overrideHold;
+  }
+  if (curStep === 6 && curCase === 3) {
+    document.getElementById('holdText').textContent = moveIndex >= 9 ? 'Yellow on top' : cObj.overrideHold;
+  }
+  document.getElementById('voiceBtn').hidden = !!cObj.infoOnly;
+  document.getElementById('slowBtn').hidden = !!cObj.infoOnly;
   const controlsEl = document.querySelector('.controls');
   const strip = document.getElementById('seqStrip');
 
   if (cObj.infoOnly || total === 0) {
-    document.getElementById('moveIdx').textContent = cObj.infoBadge || 'Troubleshooting';
+    document.getElementById('moveIdx').textContent = '';
     document.getElementById('moveTitle').textContent = cObj.infoTitle || 'Quick fix';
     document.getElementById('moveSub').textContent = cObj.infoSub || '';
     document.getElementById('moveGlyph').innerHTML = cObj.infoGlyph === 'goodbad'
@@ -1729,21 +1483,22 @@ function renderDeck() {
     return;
   }
 
-  strip.style.display = 'flex';
+  strip.style.display = total > 1 ? 'flex' : 'none';
+  controlsEl.classList.toggle('single', total === 1);
   controlsEl.style.display = 'flex';
   const idx = anim ? (anim.dir === 1 ? moveIndex : moveIndex - 1) : (moveIndex < total ? moveIndex : total - 1);
   const tok = cObj.moves[idx];
   const def = MOVE_DEFS[tok];
 
   if (moveIndex >= total && !anim) {
-    document.getElementById('moveIdx').textContent = `Completed · ${total} of ${total}`;
-    document.getElementById('moveTitle').textContent = curStep === 7 ? 'Cube solved!' : 'Step complete';
-    document.getElementById('moveSub').textContent = curStep === 7 ? 'Tap Replay to watch again or return to Step 1.' : 'Continue to the next step below, or replay.';
+    document.getElementById('moveIdx').textContent = '';
+    document.getElementById('moveTitle').textContent = curStep === 7 ? 'Check all six faces' : 'Check your cube';
+    document.getElementById('moveSub').textContent = checkpoint();
     document.getElementById('moveGlyph').innerHTML = makeMoveGlyph(null);
   } else {
-    document.getElementById('moveIdx').textContent = `Move ${idx + 1} of ${total}`;
-    document.getElementById('moveTitle').textContent = (cObj.customTitle && cObj.customTitle[idx]) || def.title;
-    document.getElementById('moveSub').textContent = (cObj.customSub && cObj.customSub[idx]) || def.sub;
+    document.getElementById('moveIdx').textContent = total === 1 ? '' : `Move ${idx + 1} of ${total}`;
+    document.getElementById('moveTitle').textContent = def.title;
+    document.getElementById('moveSub').textContent = cObj.cues?.[idx] || def.sub;
     document.getElementById('moveGlyph').innerHTML = makeMoveGlyph(tok);
   }
 
@@ -1770,21 +1525,15 @@ function selectStep(idx) {
   curCase = 0;
 
   const st = STEPS[curStep];
-  const slideMap = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 11 };
-  const sLink = document.getElementById('slidesLink');
-  if (sLink) sLink.href = 'slides.html#' + (slideMap[st.id] || 1);
-  document.getElementById('stepMeta').textContent = `Step ${st.id} of 8`;
   document.getElementById('stepTitle').textContent = st.title;
-  document.getElementById('stepGoal').innerHTML = st.goal;
-  document.getElementById('tipText').innerHTML = st.tip;
 
   document.getElementById('btnPrevStep').disabled = (curStep === 0);
   const nextBtn = document.getElementById('btnNextStep');
   if (curStep === STEPS.length - 1) {
-    nextBtn.textContent = 'Start Over (Step 1)';
+    nextBtn.textContent = 'Start over';
     nextBtn.onclick = () => selectStep(0);
   } else {
-    nextBtn.textContent = `Next: ${STEPS[curStep + 1].title} →`;
+    nextBtn.textContent = `${STEPS[curStep + 1].pill} →`;
     nextBtn.onclick = () => selectStep(curStep + 1);
   }
 
@@ -1802,11 +1551,22 @@ function selectCase(idx) {
   const st = STEPS[curStep];
   const cObj = getActiveCase();
 
+  const caseGoals = {
+    3: [null, null, 'Hold the misplaced white corner at the <strong>bottom front-right</strong>. Do Righty once to lift it out.'],
+    4: [null, null, 'Do <strong>Going right</strong> once to bring the stuck middle edge up to the top.'],
+    6: [null, 'Do Sune once. Turn the top to find two neighboring matches, then repeat Sune with them at <strong>back and right</strong>.',
+        'Turn the top a quarter turn at a time until two or four sides match.'],
+    7: [null, 'Hold the good corner at the <strong>top front-left</strong>. Do Niklas once, then check all four corners.',
+        'Start with one good corner at the <strong>top front-left</strong>. Repeat only if one still fits after round one.',
+        'Do Niklas once with yellow on top. Bring the new good corner to the <strong>top front-left</strong> and repeat.'],
+    8: [null, null, 'Once yellow faces down, turn <strong>only the bottom</strong> until the sides match.',
+        'A single twisted corner cannot be fixed with normal turns.']
+  };
+  document.getElementById('stepGoal').innerHTML = caseGoals[st.id]?.[idx] || st.goal;
   const tag = document.getElementById('holdTag');
   document.getElementById('holdText').textContent = cObj.overrideHold || st.hold;
   tag.classList.toggle('warn', !!st.holdWarn);
 
-  document.getElementById('doneToast').classList.remove('show');
   cubies = buildStartState(cObj);
   moveIndex = 0;
   resetCamera();
@@ -1826,7 +1586,6 @@ function jumpToMove(targetIdx) {
   cubies = buildStartState(cObj);
   for (let i = 0; i < targetIdx; i++) applyMoveInstant(cubies, cObj.moves[i]);
   moveIndex = targetIdx;
-  document.getElementById('doneToast').classList.remove('show');
   renderDeck();
 }
 
@@ -1851,12 +1610,8 @@ function stepForward(auto = false) {
 
     if (moveIndex >= cObj.moves.length) {
       stopPlayback();
-      const toast = document.getElementById('doneToast');
-      toast.textContent = curStep === 7 ? 'Cube solved!' : 'Step complete';
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2100);
       if (curStep === 7) spawnConfetti();
-      if (voiceOn) speakText(curStep === 7 ? 'Cube solved!' : 'Step complete');
+      if (voiceOn) speakText(checkpoint());
     } else if (auto && isPlaying) {
       const pause = voiceOn ? (slowMode ? 900 : 620) : (slowMode ? 480 : 230);
       playTimer = setTimeout(() => stepForward(true), pause);
@@ -1867,7 +1622,6 @@ function stepForward(auto = false) {
 function stepBackward() {
   if (anim || moveIndex <= 0) return;
   stopPlayback();
-  document.getElementById('doneToast').classList.remove('show');
   const tok = getActiveCase().moves[moveIndex - 1];
   const inv = invertToken(tok);
   startMoveAnim(inv, -1, () => {
@@ -1884,7 +1638,6 @@ function togglePlay() {
   if (moveIndex >= cObj.moves.length) {
     cubies = buildStartState(cObj);
     moveIndex = 0;
-    document.getElementById('doneToast').classList.remove('show');
     renderDeck();
   }
   isPlaying = true;
@@ -2176,7 +1929,7 @@ function draw3DMoveArrow(now, w, h) {
 
 function draw3DCornerBadges(now, w, h) {
   const cObj = getActiveCase();
-  if (!cObj || !cObj.cornerBadges || anim) return;
+  if (!cObj || !cObj.cornerBadges || anim || moveIndex % 8 !== 0) return;
   const pulse = 1 + 0.045 * Math.sin(now * 0.005);
 
   for (const b of cObj.cornerBadges) {
@@ -2227,6 +1980,8 @@ function draw3DCornerBadges(now, w, h) {
 
 const urlStep = parseInt(new URLSearchParams(location.search).get('step') || '1', 10);
 selectStep(Math.max(0, Math.min(STEPS.length - 1, (isNaN(urlStep) ? 1 : urlStep) - 1)));
+const demo = Number(new URLSearchParams(location.search).get('demo'));
+if (Number.isInteger(demo) && demo > 0 && STEPS[curStep].cases[demo]) selectCase(demo);
 requestAnimationFrame(renderFrame);
 </script>
 </body>
