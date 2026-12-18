@@ -1112,22 +1112,55 @@ const STEPS = [
   },
   {
     id: 7, pill: "7. Niklas", title: "Make All Good Corners",
-    goal: "A <strong>Good Corner</strong> sits between its 3 matching centers (even if twisted). You can only have <strong>0, 1, or all 4</strong>.",
+    goal: "A <strong>Good Corner</strong> sits between its 3 matching centers (even if twisted). Tap what you have:",
     hold: "Good corner: Front-Left", ytStart: 972, ytEnd: 1078,
-    tip: "<strong>Think you have 2 or 3 good corners?</strong> Make sure the yellow cross edges still match their centers first — it's mathematically only 0, 1, or all 4!",
+    tip: "<strong>Think you have 2 or 3 good corners?</strong> Check that the yellow cross edges still match their centers — legally you can ONLY have 0, 1, or all 4!",
     cases: [
-      { label: "1 Good Corner", mask: "full", moves: ["R","U'","L'","U","R'","U'","L","U"] },
       {
-        label: "0 Good Corners", mask: "full",
-        overrideHold: "Hold ANY way (Yellow top)",
-        setup(st) {
-          // Exact 0-good-corners state (verified mathematically: running Niklas once yields 1 good corner!)
-          const nik = ["R","U'","L'","U","R'","U'","L","U"];
-          for (const t of [...nik, "y", ...nik]) applyMoveInstant(st, t);
+        label: "1 Good (1×)", mask: "full",
+        moves: ["R","U'","L'","U","R'","U'","L","U"]
+      },
+      {
+        label: "1 Good (2×)", mask: "full",
+        moves: [
+          "R","U'","L'","U","R'","U'","L","U",
+          "R","U'","L'","U","R'","U'","L","U"
+        ],
+        customTitle: {
+          0:  "Round 1 Niklas (1/8): Right up",
+          7:  "Round 1 done — still 3 bad, go again!",
+          8:  "Round 2 Niklas (1/8): Right up",
+          15: "Final Top left → All 4 Good Corners!"
         },
-        moves: ["R","U'","L'","U","R'","U'","L","U"],
-        customTitle: { 0: "Hold any way → run Niklas once", 7: "Now you have 1 Good Corner!" },
-        customSub:   { 0: "Don't worry about which side faces you when you have 0 good corners", 7: "Find your 1 Good Corner, put it on Front-Left, and run 1 Good Corner!" }
+        customSub: {
+          0:  "Keep your 1 Good Corner on Front-Left and run Niklas once",
+          7:  "Still only 1 good corner? Totally normal — keep holding the same spot!",
+          8:  "Run Niklas a 2nd time from the exact same hold",
+          15: "All 4 corners now sit between their 3 matching centers!"
+        }
+      },
+      {
+        label: "0 Good (Full Fix)", mask: "full",
+        overrideHold: "0 Good: Hold ANY way",
+        moves: [
+          "R","U'","L'","U","R'","U'","L","U",
+          "y",
+          "R","U'","L'","U","R'","U'","L","U"
+        ],
+        customTitle: {
+          0:  "Round 1 Niklas (1/8): Hold ANY way",
+          7:  "Round 1 done → 1 Good Corner created!",
+          8:  "Turn cube so your 1 Good Corner sits Front-Left!",
+          9:  "Round 2 Niklas (1/8): Right up",
+          16: "Final Top left → All 4 Good Corners!"
+        },
+        customSub: {
+          0:  "With 0 good corners, hold any side in front (Yellow on top) and run Niklas once",
+          7:  "Look at the front-right corner — it is now a Good Corner!",
+          8:  "Rotate the whole cube left so that 1 Good Corner moves into the FRONT-LEFT spot",
+          9:  "Now run Niklas again with your Good Corner locked on Front-Left",
+          16: "All 4 corners are now in their right spots — ready for Step 8!"
+        }
       }
     ]
   },
@@ -1135,25 +1168,67 @@ const STEPS = [
     id: 8, pill: "8. Solve", title: "Solve the Cube",
     goal: "<strong>Flip White on top.</strong> Repeat all 4 Righty Moves until yellow faces down, then turn <strong>only the bottom</strong>.",
     hold: "Flip: White on top", holdWarn: true, ytStart: 1078, ytEnd: 1266,
-    tip: "<strong>Cube got scrambled on Step 8?</strong> That happens if you skipped the 4th move of Righty or rotated the whole cube instead of turning ONLY the bottom. Just restart calmly from Step 1!",
+    tip: "<strong>Top looks totally scrambled mid-way?</strong> DO NOT STOP! Keep spinning <strong>ONLY the bottom</strong> to the next yellow corner — it snaps back solved on the final corner!",
     cases: [
       {
-        label: "Full Final Solve", mask: "full_white_top",
-        moves: ["R","U","R'","U'","R","U","R'","U'","D","R","U","R'","U'","R","U","R'","U'","R","U","R'","U'","R","U","R'","U'","D'"],
+        label: "2 Corners", mask: "full_white_top",
+        moves: [
+          "R","U","R'","U'","R","U","R'","U'",
+          "D",
+          "R","U","R'","U'","R","U","R'","U'","R","U","R'","U'","R","U","R'","U'",
+          "D'"
+        ],
         customTitle: {
-          0: "Corner 1: Right hand up (1st Righty)",
-          4: "Corner 1: Right hand up (2nd Righty)",
-          8: "Turn only the bottom layer",
-          9: "Corner 2: Right hand up",
-          24: "Final bottom turn — solved"
+          0:  "Corner 1 (1st Righty): Right up",
+          4:  "Corner 1 (2nd Righty): Right up",
+          8:  "Turn ONLY the bottom layer!",
+          9:  "Corner 2 (4× Righty): Right up",
+          25: "Align bottom → Cube Solved!"
+        },
+        customSub: {
+          8:  "Corner 1 yellow is DOWN! Keep top still — slide next unsolved yellow corner to bottom-right",
+          9:  "Top looks messy — totally normal! Repeat all 4 moves of Righty 4 times",
+          25: "Spin just the bottom layer to line up the colors — solved!"
         }
       },
       {
-        label: "Stuck? 1 Corner Left", mask: "full_white_top",
+        label: "3 Corners", mask: "full_white_top",
+        moves: [
+          "R","U","R'","U'","R","U","R'","U'",
+          "D",
+          "R","U","R'","U'","R","U","R'","U'",
+          "D",
+          "R","U","R'","U'","R","U","R'","U'",
+          "D","D"
+        ],
+        customTitle: {
+          0:  "Corner 1 (2× Righty): Right up",
+          8:  "Corner 1 down → Turn ONLY bottom!",
+          9:  "Corner 2 (2× Righty): Right up",
+          17: "Corner 2 down → Turn ONLY bottom!",
+          18: "Corner 3 (2× Righty): Right up",
+          26: "Align bottom layer (1/2)",
+          27: "Align bottom layer → Solved!"
+        },
+        customSub: {
+          8:  "Never rotate the whole cube — spin ONLY the bottom to slide Corner 2 into bottom-right",
+          17: "Top still looks scrambled — totally normal! Slide Corner 3 into bottom-right",
+          18: "Watch the top magically snap back solved as Corner 3 locks in!",
+          26: "All 4 yellow corners are down — spin bottom to match the side colors"
+        }
+      },
+      {
+        label: "Bottom Off?", mask: "full_white_top",
+        overrideHold: "All yellow down — spin bottom",
+        moves: ["D"],
+        customTitle: { 0: "Spin ONLY the bottom layer to align!" },
+        customSub:   { 0: "All 4 yellow corners already face down — just turn the bottom layer 1 or 2 clicks until colors match!" }
+      },
+      {
+        label: "1 Twisted?", mask: "full_white_top",
         overrideHold: "Physical Corner Twist",
         infoOnly: true,
         setup(st) {
-          // Twist ONLY the single front-right-bottom corner visually to show an impossible corner twist!
           const dfr = st.find(c => c.pos[0] === 1 && c.pos[1] === -1 && c.pos[2] === 1);
           if (dfr && dfr.faces.length === 3) {
             const c0 = dfr.faces[0].c;
@@ -1164,7 +1239,7 @@ const STEPS = [
         },
         moves: [],
         infoTitle: "1 single twisted corner is physically impossible to solve with moves",
-        infoSub: "If every other piece is solved except ONE single corner, it was accidentally twisted by hand. Gently hold the cube and twist just that 1 corner back so yellow faces down!"
+        infoSub: "If every other piece is solved except ONE single corner, it was accidentally twisted by hand. Hold the cube steady and gently twist just that 1 corner back until yellow faces down!"
       }
     ]
   }
@@ -1210,15 +1285,16 @@ const STUCK_GUIDES = {
     { q: "My edges keep swapping the wrong way or never line up!", a: "Double-check you held the 2 <strong>SOLVED</strong> edges in the <strong>BACK and RIGHT</strong> (not front &amp; right, not front &amp; left), and always finish the <strong>8th move (Top left)</strong> at the end!", demo: 0 }
   ],
   7: [
-    { q: "I have 0 Good Corners!", a: "Hold the cube <strong>any way</strong> (Yellow on top) and run <strong>Niklas</strong> once. Check all 4 corners again — you will now have <strong>1 Good Corner</strong> to place on your Front-Left!", demo: 1 },
-    { q: "I ran Niklas with 1 Good Corner on Front-Left and the other 3 are STILL bad!", a: "Totally normal! Sometimes corners need <strong>2 runs</strong> of Niklas. Keep that same Good Corner on <strong>Front-Left</strong> and run Niklas one more time.", demo: 0 },
+    { q: "I have 0 Good Corners!", a: "Hold the cube <strong>any way</strong> (Yellow on top) → run <strong>Niklas</strong> once → rotate whole cube so your new 1 Good Corner sits on <strong>Front-Left</strong> → run Niklas again! Tap below to watch the full 2-round fix.", demo: 2 },
+    { q: "I ran Niklas with 1 Good Corner on Front-Left and the other 3 are STILL bad!", a: "Totally normal! Sometimes corners need <strong>2 runs</strong> of Niklas. Keep that exact same Good Corner on <strong>Front-Left</strong> and run Niklas a 2nd time!", demo: 1 },
     { q: "All 4 corners are already Good Corners (just twisted)!", a: "You're done with Step 7! Good corners do NOT need yellow facing up yet — go straight to <strong>Step 8</strong>!" },
     { q: "I think I have 2 or 3 Good Corners!", a: "First check that all 4 <strong>Yellow Cross edges</strong> still match their side centers. Remember a corner is 'Good' as long as its 3 colors match the 3 surrounding centers (even if twisted). Only 0, 1, or 4 is legally possible — if truly 2 are swapped, two pieces were reassembled in the wrong spots." }
   ],
   8: [
-    { q: "The top of my cube looks completely scrambled — DID I RUIN IT?!", a: "<strong>NO! Don't stop!</strong> The top ALWAYS looks scrambled between corners. Keep holding the same front face, spin <strong>ONLY the bottom layer</strong> to the next unsolved yellow corner, and repeat Righty Moves — it magically fixes itself on the last corner!", demo: 0 },
-    { q: "All 4 yellow corners face down, but the bottom row colors don't line up!", a: "Just spin the <strong>bottom layer</strong> 1 or 2 turns until the bottom colors match the sides — <strong>your cube is solved!</strong>" },
-    { q: "Every piece is solved EXCEPT 1 single twisted corner!", a: "That's a physical <strong>corner twist</strong> (impossible to solve with normal moves). Hold the cube firmly and gently twist just that <strong>1 corner</strong> back with your fingers until yellow faces down.", demo: 1 },
+    { q: "The top of my cube looks completely scrambled mid-way — DID I RUIN IT?!", a: "<strong>NO! Don't stop!</strong> The top ALWAYS looks scrambled between corners. Keep holding the same front face, spin <strong>ONLY the bottom layer</strong> to the next unsolved yellow corner, and repeat Righty Moves — watch it magically fix itself on the last corner!", demo: 1 },
+    { q: "I have 3 (or 4) unsolved yellow corners left!", a: "Exact same loop! Do 2× or 4× Righty Moves until Corner 1 faces down → spin <strong>ONLY the bottom layer</strong> → repeat for Corner 2, Corner 3, etc. Watch the full 3-corner solve in 3D!", demo: 1 },
+    { q: "All 4 yellow corners face down, but the bottom row colors don't line up!", a: "Just spin the <strong>bottom layer</strong> 1 or 2 turns until the bottom colors match the sides — <strong>your cube is solved!</strong>", demo: 2 },
+    { q: "Every piece is solved EXCEPT 1 single twisted corner!", a: "That's a physical <strong>corner twist</strong> (impossible to solve with normal moves). Hold the cube firmly and gently twist just that <strong>1 corner</strong> back with your fingers until yellow faces down.", demo: 3 },
     { q: "My whole cube really did get scrambled on Step 8!", a: "Two common causes: (1) stopping on move 3 of Righty and skipping the <strong>4th move (Top right)</strong>, or (2) rotating the whole cube instead of turning <strong>ONLY the bottom layer</strong>. Take a breath and restart from Step 1 — you'll fly back here!" }
   ]
 };
