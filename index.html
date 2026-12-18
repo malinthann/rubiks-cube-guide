@@ -3,192 +3,223 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>3D Rubik's Cube Tutor — Easy Step-by-Step Guide</title>
+<title>Cube Guide — Interactive 3D Rubik's Cube Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #090e1a;
-    --panel: #111827;
-    --panel2: #1a2336;
-    --border: rgba(148, 163, 184, 0.18);
-    --ink: #f8fafc;
-    --muted: #94a3b8;
-    --green: #22c55e;
-    --green-glow: rgba(34, 197, 94, 0.25);
-    --yellow: #fde047;
-    --blue: #3b82f6;
-    --red: #ef4444;
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #eef1f5;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #94a3b8;
+    --hairline: rgba(15, 23, 42, 0.08);
+    --accent: #16a34a;
+    --accent-soft: #dcfce7;
+    --accent-ink: #14532d;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
   html, body {
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.4;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     min-height: 100dvh;
   }
 
-  /* Top Bar */
+  /* ── Top Navigation ─────────────────────────────────── */
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: rgba(9, 14, 26, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 12px 9px 12px;
+    z-index: 40;
+    background: rgba(245, 246, 248, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--hairline);
+    padding: 10px 16px 10px 16px;
   }
   .top-inner {
-    max-width: 560px;
+    max-width: 520px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
   .top-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-weight: 900;
-    font-size: 1.02rem;
-    letter-spacing: -0.3px;
+    gap: 9px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
   }
-  .brand-cube {
-    width: 22px;
-    height: 22px;
+  .brand-mark {
+    width: 24px;
+    height: 24px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5px;
-    background: #020617;
-    padding: 2px;
-    border-radius: 5px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    padding: 3px;
+    background: var(--ink);
+    border-radius: 7px;
   }
-  .brand-cube i { border-radius: 1px; display: block; }
-  .brand span { color: var(--yellow); }
+  .brand-mark i { border-radius: 2px; display: block; }
 
-  .pdf-link {
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .icon-pill {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: rgba(34, 197, 94, 0.16);
-    border: 1px solid rgba(34, 197, 94, 0.45);
-    color: #86efac;
-    font-size: 0.78rem;
-    font-weight: 800;
-    padding: 5px 11px;
+    height: 32px;
+    padding: 0 11px;
     border-radius: 99px;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 600;
     text-decoration: none;
-    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: background 0.15s, transform 0.1s;
+  }
+  .icon-pill:active { transform: scale(0.96); }
+  .icon-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .icon-pill.active-vid {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
   }
 
-  .step-strip {
+  /* Sleek Step Progress Tabs */
+  .step-tabs {
     display: flex;
-    gap: 6px;
+    gap: 4px;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
-  .step-strip::-webkit-scrollbar { display: none; }
-  .spill {
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 6px 11px;
+  .step-tabs::-webkit-scrollbar { display: none; }
+  .stab {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 6px 10px;
     border-radius: 99px;
     white-space: nowrap;
     cursor: pointer;
     font-family: inherit;
     transition: all 0.15s;
   }
-  .spill.active {
-    background: var(--yellow);
-    color: #090e1a;
-    border-color: var(--yellow);
-    font-weight: 900;
+  .stab:hover { color: var(--ink); background: rgba(15, 23, 42, 0.04); }
+  .stab.active {
+    background: var(--ink);
+    color: #ffffff;
+    font-weight: 700;
   }
 
-  /* Main App Column */
+  /* ── Main Content Column ────────────────────────────── */
   .app {
-    max-width: 560px;
+    max-width: 520px;
     margin: 0 auto;
-    padding: 12px 12px 92px 12px;
+    padding: 16px 16px 96px 16px;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 14px;
   }
 
-  /* Step Title & Goal */
-  .step-hdr {
+  /* Clean Header Typography */
+  .step-header {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
   }
-  .step-kicker {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: var(--green);
+  .step-meta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    color: var(--accent);
   }
-  .step-hdr h1 {
-    font-size: 1.32rem;
-    font-weight: 900;
-    letter-spacing: -0.3px;
+  .step-header h1 {
+    font-size: 1.42rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1.2;
   }
   .step-goal {
     font-size: 0.9rem;
-    color: var(--muted);
+    color: var(--ink-2);
+    font-weight: 400;
   }
-  .step-goal strong { color: var(--ink); }
+  .step-goal strong { color: var(--ink); font-weight: 600; }
 
-  /* Case Switcher Pills */
-  .case-bar {
+  /* Apple-Style Segmented Case Control */
+  .seg-wrap {
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 13px;
     display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
+    gap: 4px;
   }
-  .cbtn {
+  .seg-btn {
     flex: 1;
-    min-width: 90px;
-    border: 1.5px solid var(--border);
-    background: var(--panel);
-    color: #cbd5e1;
-    border-radius: 11px;
-    padding: 8px 10px;
-    font-size: 0.82rem;
-    font-weight: 800;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 8px 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-family: inherit;
-    text-align: center;
-    transition: all 0.15s;
+    transition: all 0.18s ease;
+    line-height: 1.25;
   }
-  .cbtn.active {
-    background: rgba(34, 197, 94, 0.15);
-    border-color: var(--green);
-    color: #ffffff;
-    box-shadow: 0 0 0 2px var(--green-glow);
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
   }
 
-  /* 3D Cube Stage */
-  .stage-card {
+  /* ── Hero 3D Studio Stage ───────────────────────────── */
+  .stage {
     position: relative;
-    background: radial-gradient(circle at 50% 42%, #1e293b 0%, #0f172a 65%, #090e1a 100%);
-    border: 1.5px solid var(--border);
-    border-radius: 20px;
+    height: 300px;
+    border-radius: var(--radius-lg);
+    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef2f7 68%, #e4e9f0 100%);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-md);
     overflow: hidden;
-    height: 295px;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
@@ -201,145 +232,171 @@
   }
   #cubeCanvas:active { cursor: grabbing; }
 
-  .stage-pill {
+  .hold-tag {
     position: absolute;
-    top: 10px;
-    left: 10px;
-    background: rgba(9, 14, 26, 0.78);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: #f8fafc;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
     font-size: 0.74rem;
-    font-weight: 800;
-    padding: 5px 10px;
+    font-weight: 700;
+    padding: 5px 11px;
     border-radius: 99px;
     pointer-events: none;
   }
-  .stage-pill.warn {
-    background: rgba(220, 38, 38, 0.88);
-    border-color: #fca5a5;
+  .hold-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #facc15;
+    border: 1px solid rgba(15, 23, 42, 0.25);
   }
+  .hold-tag.warn {
+    background: var(--danger);
+    color: #ffffff;
+    border-color: var(--danger);
+  }
+  .hold-tag.warn .hold-dot {
+    background: #ffffff;
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
   .stage-tools {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 12px;
+    right: 12px;
     display: flex;
-    gap: 5px;
+    gap: 6px;
   }
-  .stool {
-    border: 1px solid rgba(255,255,255,0.15);
-    background: rgba(9, 14, 26, 0.75);
-    color: #e2e8f0;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 5px 9px;
+  .tool-btn {
+    height: 30px;
+    padding: 0 10px;
     border-radius: 99px;
+    border: 1px solid var(--hairline);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--ink-2);
+    font-size: 0.72rem;
+    font-weight: 700;
     cursor: pointer;
     font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
   }
-  .stool.on {
-    background: rgba(250, 204, 21, 0.22);
-    border-color: var(--yellow);
-    color: var(--yellow);
+  .tool-btn.on {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
   }
-  .drag-hint {
+  .tool-btn svg { width: 13px; height: 13px; }
+
+  .drag-cue {
     position: absolute;
-    bottom: 8px;
+    bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 0.71rem;
-    font-weight: 700;
-    color: rgba(148, 163, 184, 0.75);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ink-3);
     pointer-events: none;
     white-space: nowrap;
   }
-  .solved-toast {
+
+  .done-toast {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) scale(0.85);
-    background: rgba(22, 163, 74, 0.94);
-    color: #fff;
-    font-weight: 900;
-    font-size: 1rem;
-    padding: 9px 18px;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 10px 18px;
     border-radius: 99px;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
     opacity: 0;
     pointer-events: none;
-    transition: all 0.25s ease;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     white-space: nowrap;
   }
-  .solved-toast.show {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
+  .done-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-  /* Current Active Move Card (SoupTimmy Icon + Plain Hand Cue) */
-  .move-card {
-    background: var(--panel);
-    border: 1.5px solid rgba(34, 197, 94, 0.45);
-    border-radius: 16px;
-    padding: 12px 13px;
+  /* ── Unified Move & Playback Deck ───────────────────── */
+  .deck {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-md);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
   }
-  .mc-main {
+
+  .move-now {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
-  .mc-icon {
-    flex-shrink: 0;
-    background: #0b1220;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    padding: 6px 8px;
+  .move-glyph {
+    width: 74px;
+    height: 54px;
+    border-radius: 13px;
+    background: var(--bg);
+    border: 1px solid var(--hairline);
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 78px;
-    min-height: 52px;
+    flex-shrink: 0;
   }
-  .mc-txt {
+  .move-copy {
     flex: 1;
     min-width: 0;
   }
-  .mc-count {
+  .move-idx {
     font-size: 0.72rem;
-    font-weight: 800;
-    color: var(--green);
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.03em;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
   }
-  .mc-title {
-    font-size: 1.08rem;
-    font-weight: 900;
-    color: #ffffff;
+  .move-title {
+    font-size: 1.06rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
     margin-top: 1px;
   }
-  .mc-sub {
-    font-size: 0.83rem;
-    color: var(--muted);
-    margin-top: 1px;
+  .move-sub {
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    margin-top: 2px;
   }
 
-  /* Move Sequence Dots / Chips */
-  .seq-row {
+  /* Clean Move Sequence Strip */
+  .seq-strip {
     display: flex;
     gap: 5px;
     overflow-x: auto;
     scrollbar-width: none;
-    padding-bottom: 1px;
+    padding: 1px 0;
   }
-  .seq-row::-webkit-scrollbar { display: none; }
-  .seq-chip {
-    border: 1px solid var(--border);
-    background: var(--panel2);
-    color: var(--muted);
-    font-size: 0.74rem;
-    font-weight: 800;
+  .seq-strip::-webkit-scrollbar { display: none; }
+  .mchip {
+    border: 1px solid transparent;
+    background: var(--bg);
+    color: var(--ink-2);
+    font-size: 0.73rem;
+    font-weight: 600;
     padding: 5px 9px;
     border-radius: 8px;
     white-space: nowrap;
@@ -347,117 +404,143 @@
     font-family: inherit;
     transition: all 0.15s;
   }
-  .seq-chip.done {
-    background: rgba(34, 197, 94, 0.14);
-    border-color: rgba(34, 197, 94, 0.35);
-    color: #86efac;
+  .mchip.done {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
   }
-  .seq-chip.now {
-    background: var(--green);
-    border-color: var(--green);
-    color: #052e16;
-    font-weight: 900;
+  .mchip.now {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
   }
 
-  /* Playback Controls */
+  /* Clean Media Controls */
   .controls {
-    display: grid;
-    grid-template-columns: 52px 1fr 58px 52px;
+    display: flex;
+    align-items: center;
     gap: 8px;
   }
-  .ctrl {
-    border: 1.5px solid var(--border);
-    background: var(--panel);
-    color: #f8fafc;
+  .c-icon {
+    width: 46px;
+    height: 46px;
     border-radius: 13px;
-    height: 48px;
-    font-size: 1.05rem;
-    font-weight: 900;
-    cursor: pointer;
-    font-family: inherit;
+    border: 1px solid var(--hairline);
+    background: var(--bg);
+    color: var(--ink);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .c-icon:active { transform: scale(0.95); }
+  .c-icon:disabled { opacity: 0.3; cursor: default; }
+  .c-icon svg { width: 18px; height: 18px; }
+
+  .c-play {
+    flex: 1;
+    height: 46px;
+    border-radius: 13px;
+    border: 0;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.94rem;
+    font-weight: 700;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
     transition: transform 0.1s, background 0.15s;
   }
-  .ctrl:active { transform: scale(0.96); }
-  .ctrl.play {
-    background: var(--green);
-    border-color: var(--green);
-    color: #052e16;
-    font-size: 0.98rem;
+  .c-play:active { transform: scale(0.98); }
+  .c-play.playing {
+    background: var(--ink);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
   }
-  .ctrl.play.playing {
-    background: var(--yellow);
-    border-color: var(--yellow);
-    color: #090e1a;
-  }
-  .ctrl:disabled { opacity: 0.35; cursor: default; }
+  .c-play svg { width: 17px; height: 17px; }
 
-  /* Quick Tip & Video Box */
-  .tip-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-left: 3.5px solid var(--yellow);
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 0.85rem;
-    color: #cbd5e1;
+  /* Subtle Tip Row */
+  .tip-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    font-size: 0.83rem;
+    color: var(--ink-2);
   }
-  .tip-card strong { color: #ffffff; }
+  .tip-row svg {
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .tip-row strong { color: var(--ink); font-weight: 600; }
 
-  .vid-btn {
-    width: 100%;
-    border: 1px solid rgba(59, 130, 246, 0.45);
-    background: rgba(59, 130, 246, 0.13);
-    color: #93c5fd;
-    font-size: 0.88rem;
-    font-weight: 800;
-    padding: 11px 14px;
-    border-radius: 13px;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .vid-box {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 14px;
+  /* Expandable Inline Video Drawer */
+  .vid-drawer {
+    display: none;
+    border-radius: var(--radius-md);
     overflow: hidden;
-    border: 1px solid var(--border);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-md);
     background: #000;
+    aspect-ratio: 16 / 9;
   }
-  .vid-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .vid-drawer.open { display: block; }
+  .vid-drawer iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-  /* Sticky Bottom Step Nav */
+  /* ── Bottom Step Navigation ─────────────────────────── */
   .botbar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
     z-index: 40;
-    background: rgba(9, 14, 26, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border);
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--hairline);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   }
   .bot-inner {
-    max-width: 560px;
+    max-width: 520px;
     margin: 0 auto;
     display: flex;
-    gap: 9px;
+    gap: 10px;
   }
   .bnav {
-    border: 0;
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 0.92rem;
-    font-weight: 900;
+    height: 46px;
+    border-radius: 13px;
+    font-size: 0.9rem;
+    font-weight: 700;
     cursor: pointer;
     font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s;
   }
-  .bnav.prev { flex: 0.55; background: var(--panel2); color: #e2e8f0; }
-  .bnav.next { flex: 1; background: #2563eb; color: #fff; }
-  .bnav:disabled { opacity: 0.35; }
+  .bnav:active { transform: scale(0.98); }
+  .bnav.prev {
+    flex: 0.45;
+    border: 1px solid var(--hairline);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .bnav.next {
+    flex: 1;
+    border: 0;
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .bnav:disabled { opacity: 0.3; cursor: default; }
 </style>
 </head>
 <body>
@@ -466,115 +549,128 @@
   <div class="top-inner">
     <div class="top-row">
       <div class="brand">
-        <div class="brand-cube">
-          <i style="background:#fde047"></i><i style="background:#ef4444"></i><i style="background:#3b82f6"></i>
-          <i style="background:#22c55e"></i><i style="background:#f8fafc"></i><i style="background:#f97316"></i>
-          <i style="background:#f97316"></i><i style="background:#fde047"></i><i style="background:#22c55e"></i>
-        </div>
-        3D Cube <span>Tutor</span>
+        <span class="brand-mark">
+          <i style="background:#fde047"></i><i style="background:#22c55e"></i>
+          <i style="background:#3b82f6"></i><i style="background:#ef4444"></i>
+        </span>
+        Cube Guide
       </div>
-      <a class="pdf-link" href="Rubiks_Cube_Easy_Formulas_Guide.pdf" target="_blank">📄 2-Page PDF</a>
+      <div class="top-actions">
+        <button type="button" class="icon-pill" id="vidToggleBtn" onclick="toggleVideo()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Video
+        </button>
+        <a class="icon-pill" href="Rubiks_Cube_Easy_Formulas_Guide.pdf" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          PDF
+        </a>
+      </div>
     </div>
-    <nav class="step-strip" id="stepStrip"></nav>
+    <nav class="step-tabs" id="stepTabs"></nav>
   </div>
 </header>
 
 <main class="app">
-  <div class="step-hdr">
-    <div class="step-kicker">
-      <span id="kickerText">Step 1 of 8</span>
-      <span id="caseCountText"></span>
-    </div>
+  <div class="step-header">
+    <div class="step-meta" id="stepMeta">Step 1 of 8</div>
     <h1 id="stepTitle">Make the Daisy</h1>
     <p class="step-goal" id="stepGoal"></p>
   </div>
 
-  <div class="case-bar" id="caseBar"></div>
+  <!-- Optional inline video drawer (toggled from top bar) -->
+  <div class="vid-drawer" id="vidDrawer"></div>
 
-  <!-- Interactive 3D Animated Rubik's Cube -->
-  <div class="stage-card">
+  <!-- Segmented case switcher -->
+  <div class="seg-wrap" id="caseBar"></div>
+
+  <!-- 3D Studio Stage -->
+  <div class="stage">
     <canvas id="cubeCanvas"></canvas>
-    <div class="stage-pill" id="holdPill">Hold: Yellow on TOP</div>
-    <div class="stage-tools">
-      <button type="button" class="stool" id="slowBtn" onclick="toggleSlow()">🐢 Slow</button>
-      <button type="button" class="stool" onclick="resetCamera()">Reset View</button>
+    <div class="hold-tag" id="holdTag">
+      <span class="hold-dot"></span>
+      <span id="holdText">Yellow on top</span>
     </div>
-    <div class="drag-hint">☝️ Drag cube to spin &amp; peek around</div>
-    <div class="solved-toast" id="solvedToast">✅ Step Complete!</div>
+    <div class="stage-tools">
+      <button type="button" class="tool-btn" id="slowBtn" onclick="toggleSlow()">0.5×</button>
+      <button type="button" class="tool-btn" onclick="resetCamera()" title="Reset camera angle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+    <div class="drag-cue">Drag cube to inspect any side</div>
+    <div class="done-toast" id="doneToast">Step complete</div>
   </div>
 
-  <!-- Current Active Move Card -->
-  <div class="move-card">
-    <div class="mc-main">
-      <div class="mc-icon" id="mcIcon"></div>
-      <div class="mc-txt">
-        <div class="mc-count" id="mcCount">Ready</div>
-        <div class="mc-title" id="mcTitle">Tap Play to watch in 3D</div>
-        <div class="mc-sub" id="mcSub">Or tap ⏭ to go one move at a time with your hands</div>
+  <!-- Unified Move & Playback Card -->
+  <section class="deck">
+    <div class="move-now">
+      <div class="move-glyph" id="moveGlyph"></div>
+      <div class="move-copy">
+        <div class="move-idx" id="moveIdx">Move 1 of 1</div>
+        <div class="move-title" id="moveTitle">Right hand up</div>
+        <div class="move-sub" id="moveSub">Push the right side away from you</div>
       </div>
     </div>
-    <div class="seq-row" id="seqRow"></div>
+
+    <div class="seq-strip" id="seqStrip"></div>
+
+    <div class="controls">
+      <button type="button" class="c-icon" id="btnPrevMove" onclick="stepBackward()" aria-label="Previous move">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+      </button>
+      <button type="button" class="c-play" id="btnPlay" onclick="togglePlay()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>Play Animation</span>
+      </button>
+      <button type="button" class="c-icon" id="btnNextMove" onclick="stepForward()" aria-label="Next move">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+      <button type="button" class="c-icon" onclick="replayCase()" aria-label="Replay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Quiet Coaching Tip -->
+  <div class="tip-row">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <div id="tipText"></div>
   </div>
-
-  <!-- Playback Controls -->
-  <div class="controls">
-    <button type="button" class="ctrl" id="btnPrevMove" onclick="stepBackward()" title="Undo 1 move">⏮</button>
-    <button type="button" class="ctrl play" id="btnPlay" onclick="togglePlay()">▶ Play 3D</button>
-    <button type="button" class="ctrl" id="btnNextMove" onclick="stepForward()" title="Next move">⏭</button>
-    <button type="button" class="ctrl" id="btnReplay" onclick="replayCase()" title="Replay from start">↺</button>
-  </div>
-
-  <div class="tip-card" id="tipCard"></div>
-
-  <div id="videoArea"></div>
 </main>
 
-<div class="botbar">
+<nav class="botbar">
   <div class="bot-inner">
     <button type="button" class="bnav prev" id="btnPrevStep" onclick="selectStep(curStep - 1)">← Back</button>
-    <button type="button" class="bnav next" id="btnNextStep" onclick="selectStep(curStep + 1)">Next Step →</button>
+    <button type="button" class="bnav next" id="btnNextStep" onclick="selectStep(curStep + 1)">Next: White Cross →</button>
   </div>
-</div>
+</nav>
 
 <script>
-/* =========================================================
-   1. PURE 60FPS 3D RUBIK'S CUBE ENGINE (27 CUBIES, ZERO CDN)
-   ========================================================= */
+/* ── 1. Stickerless Speedcube Palette (Sunlit Studio) ──── */
 const STICKER_HEX = {
-  W: '#f8fafc', // White
-  Y: '#fde047', // Yellow
-  G: '#22c55e', // Green
-  B: '#2563eb', // Blue
-  R: '#ef4444', // Red
-  O: '#f97316', // Orange
-  X: '#283449', // Ignored / dimmed piece
+  W: '#ffffff',
+  Y: '#fde047',
+  G: '#22c55e',
+  B: '#2563eb',
+  R: '#ef4444',
+  O: '#f97316',
+  X: '#94a3b8', // Clean cool slate so pure white daisy/cross stickers pop clearly
 };
 
-// Move definitions in right-handed 3D space (+X Right, +Y Up, +Z Front)
-// Verified mathematically:
-//   R: x=+1, axis 'x', -90 deg (F -> U)
-//   L: x=-1, axis 'x', +90 deg (U -> F)
-//   U: y=+1, axis 'y', -90 deg (F -> L, "Push top LEFT")
-//   D: y=-1, axis 'y', +90 deg (F -> R)
-//   F: z=+1, axis 'z', -90 deg (U -> R, clockwise)
-//   y: all,  axis 'y', -90 deg (Turn whole cube LEFT, R face becomes Front)
-//   x2: all, axis 'x', +180 deg (Flip cube upside down!)
 const MOVE_DEFS = {
-  "R":  { axis: 'x', layer:  1, angle: -Math.PI / 2, short: "Right ↑",    title: "Right hand UP",               sub: "Push the right side away from you" },
-  "R'": { axis: 'x', layer:  1, angle:  Math.PI / 2, short: "Right ↓",    title: "Right hand DOWN",             sub: "Pull the right side back toward you" },
-  "L'": { axis: 'x', layer: -1, angle: -Math.PI / 2, short: "Left ↑",     title: "Left hand UP",                sub: "Push the left side away from you" },
-  "L":  { axis: 'x', layer: -1, angle:  Math.PI / 2, short: "Left ↓",     title: "Left hand DOWN",              sub: "Pull the left side back toward you" },
-  "U":  { axis: 'y', layer:  1, angle: -Math.PI / 2, short: "Top ←",      title: "Push top LEFT",               sub: "Flick top layer left with your right finger" },
-  "U'": { axis: 'y', layer:  1, angle:  Math.PI / 2, short: "Top →",      title: "Push top RIGHT",              sub: "Flick top layer right with your left finger" },
-  "U2": { axis: 'y', layer:  1, angle: -Math.PI,     short: "Top ← 2×",   title: "Push top LEFT TWICE (1, 2)",  sub: "Flick the top layer left two times" },
-  "D":  { axis: 'y', layer: -1, angle:  Math.PI / 2, short: "Bottom →",   title: "Turn ONLY the BOTTOM layer",  sub: "Keep top still! Slide next yellow corner to bottom-right" },
-  "D'": { axis: 'y', layer: -1, angle: -Math.PI / 2, short: "Bottom ←",   title: "Align the BOTTOM layer",      sub: "One last bottom turn to match the colors!" },
-  "F":  { axis: 'z', layer:  1, angle: -Math.PI / 2, short: "Front ↻",    title: "Turn FRONT clockwise",        sub: "Right side of the front face goes down" },
-  "F'": { axis: 'z', layer:  1, angle:  Math.PI / 2, short: "Front ↺",    title: "Turn FRONT back up",          sub: "Right side of the front face goes back up" },
-  "F2": { axis: 'z', layer:  1, angle: -Math.PI,     short: "Front 2×",   title: "Flip FRONT TWICE (1, 2)",     sub: "Turn the front face 180° all the way around" },
-  "y":  { axis: 'y', layer:  0, angle: -Math.PI / 2, short: "Turn Cube ←",title: "Turn WHOLE CUBE Left",        sub: "The right side now faces you (white corner on front-left)" },
-  "y'": { axis: 'y', layer:  0, angle:  Math.PI / 2, short: "Turn Cube →",title: "Turn WHOLE CUBE Right",       sub: "The left side now faces you (white corner on front-right)" },
-  "x2": { axis: 'x', layer:  0, angle:  Math.PI,     short: "Flip Cube",  title: "FLIP CUBE UPSIDE DOWN!",      sub: "Put WHITE on TOP and YELLOW on the BOTTOM" },
+  "R":  { axis: 'x', layer:  1, angle: -Math.PI / 2, short: "Right ↑",   title: "Right hand up",              sub: "Push the right column away from you" },
+  "R'": { axis: 'x', layer:  1, angle:  Math.PI / 2, short: "Right ↓",   title: "Right hand down",            sub: "Pull the right column back toward you" },
+  "L'": { axis: 'x', layer: -1, angle: -Math.PI / 2, short: "Left ↑",    title: "Left hand up",               sub: "Push the left column away from you" },
+  "L":  { axis: 'x', layer: -1, angle:  Math.PI / 2, short: "Left ↓",    title: "Left hand down",             sub: "Pull the left column back toward you" },
+  "U":  { axis: 'y', layer:  1, angle: -Math.PI / 2, short: "Top ←",     title: "Push top left",              sub: "Flick the top layer left with your right index finger" },
+  "U'": { axis: 'y', layer:  1, angle:  Math.PI / 2, short: "Top →",     title: "Push top right",             sub: "Flick the top layer right with your left index finger" },
+  "U2": { axis: 'y', layer:  1, angle: -Math.PI,     short: "Top ← 2×",  title: "Push top left twice",        sub: "Flick the top layer left two times (1, 2)" },
+  "D":  { axis: 'y', layer: -1, angle:  Math.PI / 2, short: "Bottom →",  title: "Turn only the bottom layer", sub: "Keep the top still — slide the next corner to bottom-right" },
+  "D'": { axis: 'y', layer: -1, angle: -Math.PI / 2, short: "Bottom ←",  title: "Align the bottom layer",     sub: "One last turn of the bottom layer to finish" },
+  "F":  { axis: 'z', layer:  1, angle: -Math.PI / 2, short: "Front ↻",   title: "Turn front clockwise",       sub: "Rotate the front face so its right side goes down" },
+  "F'": { axis: 'z', layer:  1, angle:  Math.PI / 2, short: "Front ↺",   title: "Turn front back up",         sub: "Rotate the front face counter-clockwise" },
+  "F2": { axis: 'z', layer:  1, angle: -Math.PI,     short: "Front 2×",  title: "Flip front twice (1, 2)",    sub: "Turn the front face 180° all the way around" },
+  "y":  { axis: 'y', layer:  0, angle: -Math.PI / 2, short: "Turn ←",    title: "Rotate whole cube left",     sub: "Turn the cube so the right side now faces you" },
+  "y'": { axis: 'y', layer:  0, angle:  Math.PI / 2, short: "Turn →",    title: "Rotate whole cube right",    sub: "Turn the cube so the left side now faces you" },
 };
 
 function invertToken(tok) {
@@ -591,7 +687,6 @@ function rotVec(v, axis, ang) {
   return [x * c - y * s, x * s + y * c, z];
 }
 
-// Each face of a cubie has a normal vector and color key
 const BASE_FACES = [
   { n: [ 0,  1,  0], u: [ 1, 0, 0], v: [0, 0, -1], key: 'U' },
   { n: [ 0, -1,  0], u: [ 1, 0, 0], v: [0, 0,  1], key: 'D' },
@@ -601,7 +696,6 @@ const BASE_FACES = [
   { n: [-1,  0,  0], u: [ 0, 0, 1], v: [0, 1,  0], key: 'L' },
 ];
 
-// Create a 27-cubie cube with Yellow on TOP (U=Y, D=W, F=G, R=O, B=B, L=R) and custom masking
 function createTargetCube(maskMode) {
   const cubies = [];
   for (let x = -1; x <= 1; x++) {
@@ -611,7 +705,6 @@ function createTargetCube(maskMode) {
         const isEdge   = (Math.abs(x) + Math.abs(y) + Math.abs(z)) === 2;
         const isCorner = (Math.abs(x) + Math.abs(y) + Math.abs(z)) === 3;
 
-        // Determine standard solved colors (Yellow on Top, White on Bottom, Green Front, Orange Right, Blue Back, Red Left)
         let col = {
           U: y ===  1 ? 'Y' : null,
           D: y === -1 ? 'W' : null,
@@ -621,9 +714,7 @@ function createTargetCube(maskMode) {
           L: x === -1 ? 'R' : null,
         };
 
-        // Masking so beginner ONLY sees what matters in that step!
         if (maskMode === 'daisy') {
-          // Yellow center + 4 white edges on TOP! Everything else dimmed gray!
           col = {
             U: (x === 0 && y === 1 && z === 0) ? 'Y' : ((y === 1 && isEdge) ? 'W' : (y === 1 ? 'X' : null)),
             D: y === -1 ? 'X' : null,
@@ -633,39 +724,17 @@ function createTargetCube(maskMode) {
             L: x === -1 ? 'X' : null,
           };
         } else if (maskMode === 'white_cross') {
-          // Centers + bottom white cross edges visible; corners & top/mid edges dimmed
-          const keep = isCenter || (y === -1 && isEdge);
-          if (!keep) {
-            for (const k in col) if (col[k]) col[k] = 'X';
-          }
+          if (!(isCenter || (y === -1 && isEdge))) for (const k in col) if (col[k]) col[k] = 'X';
         } else if (maskMode === 'white_layer') {
-          // Centers + entire bottom layer (y === -1) visible; middle & top edges/corners dimmed
-          const keep = isCenter || y === -1;
-          if (!keep) {
-            for (const k in col) if (col[k]) col[k] = 'X';
-          }
+          if (!(isCenter || y === -1)) for (const k in col) if (col[k]) col[k] = 'X';
         } else if (maskMode === 'second_layer') {
-          // Bottom 2 layers + Yellow center visible; top layer edges/corners dimmed
-          const keep = isCenter || y <= 0;
-          if (!keep) {
-            for (const k in col) if (col[k]) col[k] = 'X';
-          }
+          if (!(isCenter || y <= 0)) for (const k in col) if (col[k]) col[k] = 'X';
         } else if (maskMode === 'yellow_cross') {
-          // Bottom 2 layers + yellow cross top stickers visible; top corners dimmed
-          if (y === 1 && isCorner) {
-            for (const k in col) if (col[k]) col[k] = 'X';
-          } else if (y === 1 && isEdge) {
-            // Only show yellow top of cross edges so user focuses on the cross shape
-            for (const k in col) if (k !== 'U' && col[k]) col[k] = 'X';
-          }
+          if (y === 1 && isCorner) for (const k in col) if (col[k]) col[k] = 'X';
+          else if (y === 1 && isEdge) for (const k in col) if (k !== 'U' && col[k]) col[k] = 'X';
         } else if (maskMode === 'align_cross') {
-          // Bottom 2 layers + yellow cross edges (with side colors!) visible; top corners dimmed
-          if (y === 1 && isCorner) {
-            for (const k in col) if (col[k]) col[k] = 'X';
-          }
+          if (y === 1 && isCorner) for (const k in col) if (col[k]) col[k] = 'X';
         } else if (maskMode === 'full_white_top') {
-          // Full solved cube with WHITE on TOP (for Step 8 before flipping / at finish)
-          // Standard orientation after x2 from Yellow-top: U=W, D=Y, F=G, R=R, B=B, L=O
           col = {
             U: y ===  1 ? 'W' : null,
             D: y === -1 ? 'Y' : null,
@@ -678,14 +747,7 @@ function createTargetCube(maskMode) {
 
         const faces = [];
         for (const bf of BASE_FACES) {
-          if (col[bf.key]) {
-            faces.push({
-              n: bf.n.slice(),
-              u: bf.u.slice(),
-              v: bf.v.slice(),
-              c: col[bf.key],
-            });
-          }
+          if (col[bf.key]) faces.push({ n: bf.n.slice(), u: bf.u.slice(), v: bf.v.slice(), c: col[bf.key] });
         }
         cubies.push({ pos: [x, y, z], faces });
       }
@@ -709,222 +771,125 @@ function applyMoveInstant(cubies, tok) {
   }
 }
 
-/* =========================================================
-   2. SOUPTIMMY 8-STEP CURRICULUM (EXACT VIDEO CASES)
-   ========================================================= */
+/* ── 2. Exact 8-Step Curriculum (SoupTimmy 2026) ───────── */
 const STEPS = [
   {
-    id: 1,
-    pill: "1. Daisy",
-    title: "Make the Daisy",
-    goal: "Put <strong>Yellow on TOP</strong> and move <strong>4 white edges</strong> around it (ignore corners).",
-    hold: "Hold: Yellow on TOP",
-    ytStart: 0, ytEnd: 191, ytLabel: "0:00 – 3:11",
-    tip: "⭐ <strong>Golden Rule:</strong> Always turn the TOP layer to an empty space first so you don't kick out another white petal!",
+    id: 1, pill: "1. Daisy", title: "Make the Daisy",
+    goal: "Put <strong>Yellow on top</strong> and bring <strong>4 white edges</strong> around it.",
+    hold: "Yellow on top", ytStart: 0, ytEnd: 191,
+    tip: "<strong>Golden rule:</strong> Always turn the top layer to an empty space first so you don't knock out another white petal.",
+    cases: [
+      { label: "On Side",   mask: "daisy", moves: ["R"],      customSub: { 0: "Push the side white edge straight up onto the top" } },
+      { label: "On Front",  mask: "daisy", moves: ["F", "R"], customSub: { 0: "Turn the front face once to move white to the side", 1: "Now push that side straight up onto the top" } },
+      { label: "On Bottom", mask: "daisy", moves: ["F2"],     customSub: { 0: "Swing the bottom white edge 180° straight up to the top" } }
+    ]
+  },
+  {
+    id: 2, pill: "2. Cross", title: "Make the White Cross",
+    goal: "Match each white petal's side color to its center, then flip down <strong>twice</strong>.",
+    hold: "Yellow on top", ytStart: 191, ytEnd: 281,
+    tip: "Make sure the matched edge has <strong>white on top</strong> before flipping it down 1, 2. Repeat for all 4 sides.",
     cases: [
       {
-        label: "White on Side",
-        mask: "daisy",
-        moves: ["R"],
-        customSub: { 0: "Push the white edge on the side straight UP to the top!" }
-      },
-      {
-        label: "White on Front",
-        mask: "daisy",
-        moves: ["F", "R"],
-        customSub: { 0: "Turn front once to move white to the side", 1: "Now push that side straight UP!" }
-      },
-      {
-        label: "White on Bottom",
-        mask: "daisy",
-        moves: ["F2"],
-        customSub: { 0: "Swing the bottom white piece all the way UP (1, 2)!" }
+        label: "Match & Flip", mask: "white_cross", moves: ["U", "F2"],
+        customTitle: { 0: "Match color to front center", 1: "Flip front down twice" },
+        customSub:   { 0: "Turn top until Green lines up with the Green center", 1: "White petal flips cleanly onto the bottom cross" }
       }
     ]
   },
   {
-    id: 2,
-    pill: "2. White Cross",
-    title: "Make the White Cross",
-    goal: "Keep <strong>Yellow on TOP</strong>. Match each white petal's side color to its center, then flip down <strong>2×</strong>.",
-    hold: "Hold: Yellow on TOP",
-    ytStart: 191, ytEnd: 281, ytLabel: "3:11 – 4:41",
-    tip: "💡 Make sure the matched piece actually has <strong>white on top</strong> before flipping it down 1, 2! Repeat for all 4 sides.",
+    id: 3, pill: "3. White", title: "Solve the White Layer",
+    goal: "Sandwich a white top corner between its <strong>2 matching centers</strong>, then repeat the <strong>Righty Move</strong>.",
+    hold: "Yellow on top", ytStart: 281, ytEnd: 530,
+    tip: "A corner may need <strong>1, 3, or 5 Righty Moves</strong> to drop in. Stuck on the bottom? Hold it front-right and do 1 Righty Move to pop it up.",
+    cases: [
+      { label: "1× Righty", mask: "white_layer", moves: ["R","U","R'","U'"] },
+      { label: "3× Righty", mask: "white_layer", moves: ["R","U","R'","U'","R","U","R'","U'","R","U","R'","U'"] },
+      { label: "Stuck Bottom", mask: "white_layer", moves: ["R","U","R'","U'","R","U","R'","U'"],
+        customTitle: { 0: "Pop it out: Right hand up", 4: "Lock it in: Right hand up" } }
+    ]
+  },
+  {
+    id: 4, pill: "4. 2nd Layer", title: "Solve the 2nd Layer",
+    goal: "Match a <strong>non-yellow top edge</strong> to its center. Check if its top color goes <strong>Right</strong> or <strong>Left</strong>.",
+    hold: "Yellow on top", ytStart: 530, ytEnd: 761,
+    tip: "<strong>Easy rhythm:</strong> Push away, take the white corner out, turn the cube, put white back in. Stuck edge? Hold it on your right and run Going Right once.",
     cases: [
       {
-        label: "Match → Flip Down 2×",
-        mask: "white_cross",
-        preMoves: ["U'"], // Put green-white edge 1 turn off so user sees U match then F2!
-        moves: ["U", "F2"],
-        customTitle: { 0: "Match side color to front center", 1: "Flip FRONT down TWICE (1, 2)" },
-        customSub: { 0: "Turn top until Green matches Green center (with white on top)", 1: "White petal drops straight onto the bottom White Cross!" }
+        label: "Going Right", mask: "second_layer",
+        moves: ["U","R","U","R'","U'","y","L'","U'","L","U"],
+        customTitle: { 0: "Push edge away (top left)", 5: "Rotate whole cube left" },
+        customSub:   { 0: "Top color is Green (on your right) — push it away to the left", 5: "Now the white corner faces you on the front-left" }
+      },
+      {
+        label: "Going Left", mask: "second_layer",
+        moves: ["U'","L'","U'","L","U","y'","R","U","R'","U'"],
+        customTitle: { 0: "Push edge away (top right)", 5: "Rotate whole cube right" },
+        customSub:   { 0: "Top color is Green (on your left) — push it away to the right", 5: "Now the white corner faces you on the front-right" }
       }
     ]
   },
   {
-    id: 3,
-    pill: "3. White Layer",
-    title: "Solve the White Layer",
-    goal: "Sandwich a white top corner between its <strong>2 matching centers</strong> (front-right), then repeat the <strong>Righty Move</strong>.",
-    hold: "Hold: Yellow on TOP",
-    ytStart: 281, ytEnd: 530, ytLabel: "4:41 – 8:50",
-    tip: "💡 Your corner might need <strong>1, 3, or 5 Righty Moves</strong> to drop in cleanly. Just keep repeating all 4 moves until white sits on the bottom!",
+    id: 5, pill: "5. Y-Cross", title: "Make the Yellow Cross",
+    goal: "Ignore the corners. Run the same 6 moves: <strong>Dot → L (top-left) → Line (flat) → Cross</strong>.",
+    hold: "Yellow on top", ytStart: 761, ytEnd: 860,
+    tip: "<strong>How to hold it:</strong> Dot any way, L-shape in the <strong>top-left corner</strong>, and Line held <strong>horizontally</strong> like train tracks.",
     cases: [
-      {
-        label: "1× Righty (Quick)",
-        mask: "white_layer",
-        moves: ["R", "U", "R'", "U'"]
-      },
-      {
-        label: "3× Righty (Common)",
-        mask: "white_layer",
-        moves: ["R", "U", "R'", "U'", "R", "U", "R'", "U'", "R", "U", "R'", "U'"]
-      },
-      {
-        label: "Stuck on Bottom",
-        mask: "white_layer",
-        moves: ["R", "U", "R'", "U'", "R", "U", "R'", "U'"],
-        customTitle: { 0: "Pop it out: Right hand UP", 4: "Now put it in: Right hand UP" }
-      }
+      { label: "Line → Cross", mask: "yellow_cross", moves: ["F","R","U","R'","U'","F'"] },
+      { label: "L → Line",     mask: "yellow_cross", extraUndo: ["F","R","U","R'","U'","F'"], moves: ["F","R","U","R'","U'","F'"] },
+      { label: "Dot → L",      mask: "yellow_cross", extraUndo: ["F","R","U","R'","U'","F'","F","R","U","R'","U'","F'"], moves: ["F","R","U","R'","U'","F'"] }
     ]
   },
   {
-    id: 4,
-    pill: "4. 2nd Layer",
-    title: "Solve the 2nd Layer",
-    goal: "Match a <strong>non-yellow top edge</strong> to its front center. Look at its top color — does it go <strong>RIGHT</strong> or <strong>LEFT</strong>?",
-    hold: "Hold: Yellow on TOP",
-    ytStart: 530, ytEnd: 761, ytLabel: "8:50 – 12:41",
-    tip: "🧠 <strong>Easy pattern:</strong> Push away → take white out → turn the cube → put white back in! (Stuck edge? Hold it on your right and run <strong>Going RIGHT</strong> once.)",
+    id: 6, pill: "6. Sune", title: "Match Yellow Cross",
+    goal: "Turn top to match 2 edges. Hold solved edges on <strong>Back &amp; Right</strong> (or Front &amp; Back if opposite).",
+    hold: "Matched: Back & Right", ytStart: 860, ytEnd: 972,
+    tip: "<strong>SoupTimmy's trick:</strong> Track the white bar on the right — up, push away, down, push further, up, flick twice to restore, and down.",
     cases: [
-      {
-        label: "Going RIGHT ➡",
-        mask: "second_layer",
-        moves: ["U", "R", "U", "R'", "U'", "y", "L'", "U'", "L", "U"],
-        customTitle: { 0: "Push edge AWAY (Top ←)", 5: "Turn WHOLE CUBE Left" },
-        customSub: { 0: "Top color is Green (matches RIGHT center) — push it away to the left!", 5: "Watch the cube turn left — now the white corner is on front-left!" }
-      },
-      {
-        label: "⬅ Going LEFT",
-        mask: "second_layer",
-        moves: ["U'", "L'", "U'", "L", "U", "y'", "R", "U", "R'", "U'"],
-        customTitle: { 0: "Push edge AWAY (Top →)", 5: "Turn WHOLE CUBE Right" },
-        customSub: { 0: "Top color is Green (matches LEFT center) — push it away to the right!", 5: "Watch the cube turn right — now the white corner is on front-right!" }
-      }
+      { label: "Back & Right",  mask: "align_cross", moves: ["R","U","R'","U","R","U2","R'","U"] },
+      { label: "Front & Back",  mask: "align_cross", extraUndo: ["U","R","U","R'","U","R","U2","R'","U"], moves: ["R","U","R'","U","R","U2","R'","U"], overrideHold: "Matched: Front & Back" }
     ]
   },
   {
-    id: 5,
-    pill: "5. Yellow Cross",
-    title: "Make the Yellow Cross",
-    goal: "Ignore the corners! Run the same 6 moves: <strong>Dot → L (Top-Left) → Line (Flat) → Cross!</strong>",
-    hold: "Hold: Yellow on TOP",
-    ytStart: 761, ytEnd: 860, ytLabel: "12:41 – 14:20",
-    tip: "👀 <strong>Watch how to hold it:</strong> Dot = any way • L-Shape = <strong>TOP-LEFT corner</strong> • Line = <strong>FLAT horizontal</strong> like train tracks!",
+    id: 7, pill: "7. Niklas", title: "Make All Good Corners",
+    goal: "A <strong>Good Corner</strong> sits between its 3 matching centers. Hold <strong>1 Good Corner on Front-Left</strong>.",
+    hold: "Good corner: Front-Left", ytStart: 972, ytEnd: 1078,
+    tip: "Have <strong>0 Good Corners</strong>? Run Niklas once from anywhere — you'll get 1 Good Corner to place on your Front-Left.",
     cases: [
-      {
-        label: "3. Flat Line → Cross",
-        mask: "yellow_cross",
-        moves: ["F", "R", "U", "R'", "U'", "F'"]
-      },
-      {
-        label: "2. L-Shape → Line",
-        mask: "yellow_cross",
-        extraUndo: ["F", "R", "U", "R'", "U'", "F'"],
-        moves: ["F", "R", "U", "R'", "U'", "F'"]
-      },
-      {
-        label: "1. Dot → L-Shape",
-        mask: "yellow_cross",
-        extraUndo: ["F", "R", "U", "R'", "U'", "F'", "F", "R", "U", "R'", "U'", "F'"],
-        moves: ["F", "R", "U", "R'", "U'", "F'"]
-      }
+      { label: "Front-Left Good Corner", mask: "full", moves: ["R","U'","L'","U","R'","U'","L","U"] }
     ]
   },
   {
-    id: 6,
-    pill: "6. Sune",
-    title: "Match Yellow Cross (Sune)",
-    goal: "Turn top to match 2 cross edges. Hold matched edges on <strong>BACK &amp; RIGHT</strong> (or Front &amp; Back if opposite).",
-    hold: "Hold: Matched on BACK & RIGHT",
-    ytStart: 860, ytEnd: 972, ytLabel: "14:20 – 16:12",
-    tip: "🧠 <strong>SoupTimmy's White-Bar Trick:</strong> Watch the white bar on the right go UP, push away, go DOWN, push further, come UP, flick <strong>2×</strong> to bring it home, then go DOWN!",
+    id: 8, pill: "8. Solve", title: "Solve the Cube",
+    goal: "<strong>Flip White on top.</strong> Repeat all 4 Righty Moves until yellow faces down, then turn <strong>only the bottom</strong>.",
+    hold: "Flip: White on top", holdWarn: true, ytStart: 1078, ytEnd: 1266,
+    tip: "<strong>Never rotate the whole cube</strong> between corners — only spin the bottom layer. The top will look messy until the final corner locks in.",
     cases: [
       {
-        label: "Next to Each Other (Back & Right)",
-        mask: "align_cross",
-        moves: ["R", "U", "R'", "U", "R", "U2", "R'", "U"]
-      },
-      {
-        label: "Opposite (Front & Back)",
-        mask: "align_cross",
-        extraUndo: ["U", "R", "U", "R'", "U", "R", "U2", "R'", "U"],
-        moves: ["R", "U", "R'", "U", "R", "U2", "R'", "U"],
-        overrideHold: "Hold: Matched on FRONT & BACK"
-      }
-    ]
-  },
-  {
-    id: 7,
-    pill: "7. Niklas",
-    title: "All Good Corners (Niklas)",
-    goal: "A <strong>Good Corner</strong> sits between its 3 matching centers. Put <strong>1 Good Corner on FRONT-LEFT</strong> and run Niklas!",
-    hold: "Hold: Good Corner on FRONT-LEFT",
-    ytStart: 972, ytEnd: 1078, ytLabel: "16:12 – 17:58",
-    tip: "💡 Have <strong>0 Good Corners</strong>? Run Niklas once from anywhere — then you'll have 1 Good Corner to put on your Front-Left!",
-    cases: [
-      {
-        label: "1 Good Corner (Front-Left)",
-        mask: "full",
-        moves: ["R", "U'", "L'", "U", "R'", "U'", "L", "U"]
-      }
-    ]
-  },
-  {
-    id: 8,
-    pill: "8. Solve!",
-    title: "Solve the Cube! 🎉",
-    goal: "<strong>FLIP WHITE ON TOP!</strong> Repeat all 4 Righty Moves until yellow faces down, then turn <strong>ONLY the bottom layer</strong>!",
-    hold: "⚠️ FLIP CUBE: WHITE ON TOP!",
-    holdWarn: true,
-    ytStart: 1078, ytEnd: 1266, ytLabel: "17:58 – End",
-    tip: "⚠️ <strong>DO NOT rotate the whole cube</strong> between corners — only spin the bottom! Don't panic when the top looks messy — watch it snap back solved on the final corner!",
-    cases: [
-      {
-        label: "Watch Full Final Solve 🎉",
-        mask: "full_white_top",
-        moves: [
-          "R", "U", "R'", "U'",
-          "R", "U", "R'", "U'",
-          "D",
-          "R", "U", "R'", "U'",
-          "R", "U", "R'", "U'",
-          "R", "U", "R'", "U'",
-          "R", "U", "R'", "U'",
-          "D'"
-        ],
+        label: "Full Final Solve", mask: "full_white_top",
+        moves: ["R","U","R'","U'","R","U","R'","U'","D","R","U","R'","U'","R","U","R'","U'","R","U","R'","U'","R","U","R'","U'","D'"],
         customTitle: {
-          0: "Corner 1: Right hand UP (1st Righty)",
-          4: "Corner 1: Right hand UP (2nd Righty)",
-          8: "⚠️ Turn ONLY the BOTTOM layer!",
-          9: "Corner 2: Right hand UP (1st Righty)",
-          24: "Final Bottom Turn → SOLVED! 🎉"
+          0: "Corner 1: Right hand up (1st Righty)",
+          4: "Corner 1: Right hand up (2nd Righty)",
+          8: "Turn only the bottom layer",
+          9: "Corner 2: Right hand up",
+          24: "Final bottom turn — solved"
         }
       }
     ]
   }
 ];
 
-/* =========================================================
-   3. SOUPTIMMY 3x3 VISUAL ICON GENERATOR
-   ========================================================= */
-function makeMoveIconSVG(code) {
+/* ── 3. SoupTimmy Crisp 3x3 Move Icon (Light Studio) ───── */
+function makeMoveGlyph(code) {
   if (!code) {
-    return '<svg width="54" height="36" viewBox="0 0 54 36"><circle cx="27" cy="18" r="14" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="2"/><polygon points="23,11 35,18 23,25" fill="#22c55e"/></svg>';
+    return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
   }
-  if (code === 'y' || code === "y'" || code === 'x2') {
-    const sym = code === 'y' ? '↶' : (code === "y'" ? '↷' : '🔄');
-    return `<div style="font-size:1.55rem;line-height:36px;color:#60a5fa;font-weight:900;">${sym}</div>`;
+  if (code === 'y' || code === "y'") {
+    const path = code === 'y'
+      ? '<path d="M19 12a7 7 0 1 0-2 5"/><polyline points="6 8 4 13 9 14"/>'
+      : '<path d="M5 12a7 7 0 1 1 2 5"/><polyline points="18 8 20 13 15 14"/>';
+    return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
   }
   const specs = {
     "R":   [[2,5,8], "up",    ""],
@@ -945,176 +910,171 @@ function makeMoveIconSVG(code) {
   for (let i = 0; i < 9; i++) {
     const r = Math.floor(i / 3), c = i % 3;
     const on = cells.includes(i);
-    rects += `<rect x="${2+c*10.5}" y="${2+r*10.5}" width="9" height="9" rx="1.6" fill="${on?'#22c55e':'#334155'}" stroke="${on?'#86efac':'#475569'}" stroke-width="0.9"/>`;
+    rects += `<rect x="${2+c*10}" y="${2+r*10}" width="8.5" height="8.5" rx="1.8" fill="${on?'#22c55e':'#dbe2ea'}" stroke="${on?'#15803d':'#94a3b8'}" stroke-width="0.9"/>`;
   }
   const arrows = {
-    up:    '<path d="M46 29 V8 M40 14 L46 7 L52 14" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
-    down:  '<path d="M46 7 V28 M40 22 L46 29 L52 22" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
-    left:  '<path d="M55 18 H39 M45 12 L38 18 L45 24" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
-    right: '<path d="M38 18 H54 M48 12 L55 18 L48 24" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
-    cw:    '<path d="M41 13 A8 8 0 1 1 42 24" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round"/><polygon points="41,27 38,20 45,22" fill="#4ade80"/>',
-    ccw:   '<path d="M52 13 A8 8 0 1 0 51 24" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round"/><polygon points="52,27 55,20 48,22" fill="#4ade80"/>',
+    up:    '<path d="M44 27 V7 M38.5 12.5 L44 6.5 L49.5 12.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    down:  '<path d="M44 7 V27 M38.5 21.5 L44 27.5 L49.5 21.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    left:  '<path d="M52 17 H37 M42.5 11.5 L36.5 17 L42.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    right: '<path d="M36 17 H51 M45.5 11.5 L51.5 17 L45.5 22.5" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    cw:    '<path d="M39 12 A7.5 7.5 0 1 1 40 22.5" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><polygon points="39,25.5 36.5,19 43,21" fill="#16a34a"/>',
+    ccw:   '<path d="M49 12 A7.5 7.5 0 1 0 48 22.5" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><polygon points="49,25.5 51.5,19 45,21" fill="#16a34a"/>',
   };
-  const w = mult ? 72 : 59;
-  const mtxt = mult ? `<text x="64" y="22.5" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fde047" font-family="system-ui">${mult}</text>` : '';
-  return `<svg width="${w}" height="36" viewBox="0 0 ${w} 36">${rects}${arrows[dir]}${mtxt}</svg>`;
+  const w = mult ? 68 : 56;
+  const mtxt = mult ? `<text x="60.5" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d" font-family="Inter, sans-serif">${mult}</text>` : '';
+  return `<svg width="${w}" height="34" viewBox="0 0 ${w} 34">${rects}${arrows[dir]}${mtxt}</svg>`;
 }
 
-/* =========================================================
-   4. INTERACTIVE APP STATE & 3D RENDER LOOP
-   ========================================================= */
-let curStep = 0;
-let curCase = 0;
-let cubies = [];
-let moveIndex = 0;       // how many moves have been completed (0..moves.length)
-let isPlaying = false;
-let slowMode = false;
-let anim = null;         // { tok, startTime, duration, dir: 1|-1, onDone }
-let playTimer = null;
-
-// Camera angles (radians) — crisp classic 3/4 view showing Top, Front, Right
-let camYaw = -0.58;
-let camPitch = 0.44;
-let confetti = [];
+/* ── 4. State & Controls ───────────────────────────────── */
+let curStep = 0, curCase = 0, cubies = [], moveIndex = 0;
+let isPlaying = false, slowMode = false, anim = null, playTimer = null, vidOpen = false;
+let camYaw = -0.58, camPitch = 0.44, confetti = [];
 
 const canvas = document.getElementById('cubeCanvas');
 const ctx = canvas.getContext('2d');
 
+const SVG_PLAY  = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+const SVG_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>';
+const SVG_REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+
+function getActiveCase() { return STEPS[curStep].cases[curCase]; }
+
 function resetCamera() {
   camYaw = -0.58;
-  camPitch = (STEPS[curStep].id === 8) ? 0.36 : 0.44;
+  camPitch = STEPS[curStep].id === 8 ? 0.36 : 0.44;
 }
 
 function toggleSlow() {
   slowMode = !slowMode;
   const b = document.getElementById('slowBtn');
   b.classList.toggle('on', slowMode);
-  b.textContent = slowMode ? '🐢 0.5×' : '🐢 Slow';
 }
 
-function getActiveCase() {
-  return STEPS[curStep].cases[curCase];
+function closeVideo() {
+  vidOpen = false;
+  const d = document.getElementById('vidDrawer');
+  d.classList.remove('open');
+  d.innerHTML = '';
+  document.getElementById('vidToggleBtn').classList.remove('active-vid');
+}
+
+function toggleVideo() {
+  if (vidOpen) { closeVideo(); return; }
+  vidOpen = true;
+  const st = STEPS[curStep];
+  const d = document.getElementById('vidDrawer');
+  d.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/iAa7_mDgjTw?start=${st.ytStart}&end=${st.ytEnd}&autoplay=1&playsinline=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  d.classList.add('open');
+  document.getElementById('vidToggleBtn').classList.add('active-vid');
 }
 
 function buildStartState(cObj) {
   const state = createTargetCube(cObj.mask);
-  // First undo extraUndo (if target is intermediate state like Dot/L/Opposite)
   if (cObj.extraUndo) {
-    for (let i = cObj.extraUndo.length - 1; i >= 0; i--) {
-      applyMoveInstant(state, invertToken(cObj.extraUndo[i]));
-    }
+    for (let i = cObj.extraUndo.length - 1; i >= 0; i--) applyMoveInstant(state, invertToken(cObj.extraUndo[i]));
   }
-  // Undo the case's moves in reverse so playing cObj.moves solves it!
-  for (let i = cObj.moves.length - 1; i >= 0; i--) {
-    applyMoveInstant(state, invertToken(cObj.moves[i]));
-  }
+  for (let i = cObj.moves.length - 1; i >= 0; i--) applyMoveInstant(state, invertToken(cObj.moves[i]));
   return state;
+}
+
+function updatePlayButton() {
+  const b = document.getElementById('btnPlay');
+  const total = getActiveCase().moves.length;
+  b.classList.toggle('playing', isPlaying);
+  if (isPlaying) {
+    b.innerHTML = `${SVG_PAUSE}<span>Pause</span>`;
+  } else if (moveIndex >= total) {
+    b.innerHTML = `${SVG_REPLAY}<span>Replay</span>`;
+  } else {
+    b.innerHTML = `${SVG_PLAY}<span>Play Animation</span>`;
+  }
 }
 
 function stopPlayback() {
   isPlaying = false;
   clearTimeout(playTimer);
-  const b = document.getElementById('btnPlay');
-  b.classList.remove('playing');
-  b.textContent = moveIndex >= getActiveCase().moves.length ? '↺ Replay 3D' : '▶ Play 3D';
+  updatePlayButton();
 }
 
-function renderStepBar() {
-  const strip = document.getElementById('stepStrip');
-  strip.innerHTML = STEPS.map((s, idx) =>
-    `<button type="button" class="spill${idx===curStep?' active':''}" onclick="selectStep(${idx})">${s.pill}</button>`
+function renderTabs() {
+  const el = document.getElementById('stepTabs');
+  el.innerHTML = STEPS.map((s, i) =>
+    `<button type="button" class="stab${i===curStep?' active':''}" onclick="selectStep(${i})">${s.pill}</button>`
   ).join('');
-  const activeEl = strip.querySelector('.spill.active');
-  if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  const act = el.querySelector('.stab.active');
+  if (act) act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
 }
 
-function renderCaseBar() {
-  const st = STEPS[curStep];
+function renderCases() {
+  const cases = STEPS[curStep].cases;
   const bar = document.getElementById('caseBar');
-  if (st.cases.length <= 1) {
-    bar.style.display = 'none';
-    document.getElementById('caseCountText').textContent = '';
-    return;
-  }
+  if (cases.length <= 1) { bar.style.display = 'none'; return; }
   bar.style.display = 'flex';
-  document.getElementById('caseCountText').textContent = 'Tap your case below';
-  bar.innerHTML = st.cases.map((c, idx) =>
-    `<button type="button" class="cbtn${idx===curCase?' active':''}" onclick="selectCase(${idx})">${c.label}</button>`
+  bar.innerHTML = cases.map((c, i) =>
+    `<button type="button" class="seg-btn${i===curCase?' active':''}" onclick="selectCase(${i})">${c.label}</button>`
   ).join('');
 }
 
-function renderMoveCard() {
+function renderDeck() {
   const cObj = getActiveCase();
   const total = cObj.moves.length;
-  const activeIdx = anim ? (anim.dir === 1 ? moveIndex : moveIndex - 1) : (moveIndex < total ? moveIndex : total - 1);
-  const tok = cObj.moves[activeIdx];
+  const idx = anim ? (anim.dir === 1 ? moveIndex : moveIndex - 1) : (moveIndex < total ? moveIndex : total - 1);
+  const tok = cObj.moves[idx];
   const def = MOVE_DEFS[tok];
 
-  const countEl = document.getElementById('mcCount');
-  const titleEl = document.getElementById('mcTitle');
-  const subEl = document.getElementById('mcSub');
-  const iconEl = document.getElementById('mcIcon');
-
   if (moveIndex >= total && !anim) {
-    countEl.textContent = `Done! (${total} of ${total} moves)`;
-    titleEl.textContent = curStep === 7 ? '🎉 Cube Solved!' : '✅ Step Complete!';
-    subEl.textContent = curStep === 7 ? 'Tap ↺ to watch again or go back to Step 1!' : 'Tap "Next Step" below or ↺ to replay!';
-    iconEl.innerHTML = '<div style="font-size:1.7rem;">✅</div>';
+    document.getElementById('moveIdx').textContent = `Completed · ${total} of ${total}`;
+    document.getElementById('moveTitle').textContent = curStep === 7 ? 'Cube solved!' : 'Step complete';
+    document.getElementById('moveSub').textContent = curStep === 7 ? 'Tap Replay to watch again or return to Step 1.' : 'Continue to the next step below, or replay.';
+    document.getElementById('moveGlyph').innerHTML = makeMoveGlyph(null);
   } else {
-    countEl.textContent = `Move ${activeIdx + 1} of ${total}`;
-    titleEl.textContent = (cObj.customTitle && cObj.customTitle[activeIdx]) || def.title;
-    subEl.textContent = (cObj.customSub && cObj.customSub[activeIdx]) || def.sub;
-    iconEl.innerHTML = makeMoveIconSVG(tok);
+    document.getElementById('moveIdx').textContent = `Move ${idx + 1} of ${total}`;
+    document.getElementById('moveTitle').textContent = (cObj.customTitle && cObj.customTitle[idx]) || def.title;
+    document.getElementById('moveSub').textContent = (cObj.customSub && cObj.customSub[idx]) || def.sub;
+    document.getElementById('moveGlyph').innerHTML = makeMoveGlyph(tok);
   }
 
-  // Render clickable move chips
-  const seqRow = document.getElementById('seqRow');
-  seqRow.innerHTML = cObj.moves.map((t, i) => {
-    let cls = 'seq-chip';
+  const strip = document.getElementById('seqStrip');
+  strip.innerHTML = cObj.moves.map((t, i) => {
+    let cls = 'mchip';
     if (i < moveIndex) cls += ' done';
     else if (i === moveIndex && moveIndex < total) cls += ' now';
     return `<button type="button" class="${cls}" onclick="jumpToMove(${i})">${i+1}. ${MOVE_DEFS[t].short}</button>`;
   }).join('');
-  const nowChip = seqRow.querySelector('.seq-chip.now');
+  const nowChip = strip.querySelector('.mchip.now');
   if (nowChip) nowChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
 
   document.getElementById('btnPrevMove').disabled = (moveIndex === 0 && !anim);
   document.getElementById('btnNextMove').disabled = (moveIndex >= total && !anim);
-  const playBtn = document.getElementById('btnPlay');
-  if (!isPlaying) {
-    playBtn.textContent = moveIndex >= total ? '↺ Replay 3D' : '▶ Play 3D';
-  }
+  updatePlayButton();
 }
 
 function selectStep(idx) {
   if (idx < 0 || idx >= STEPS.length) return;
   stopPlayback();
+  closeVideo();
   anim = null;
   curStep = idx;
   curCase = 0;
+
   const st = STEPS[curStep];
-  document.getElementById('kickerText').textContent = `Step ${st.id} of 8`;
+  document.getElementById('stepMeta').textContent = `Step ${st.id} of 8`;
   document.getElementById('stepTitle').textContent = st.title;
   document.getElementById('stepGoal').innerHTML = st.goal;
-  document.getElementById('tipCard').innerHTML = st.tip;
+  document.getElementById('tipText').innerHTML = st.tip;
 
-  // Video button
-  document.getElementById('videoArea').innerHTML =
-    `<button type="button" class="vid-btn" onclick="openStepVideo(${st.ytStart}, ${st.ytEnd})">🎬 Watch SoupTimmy Video (${st.ytLabel})</button>`;
-
-  // Bottom nav
   document.getElementById('btnPrevStep').disabled = (curStep === 0);
   const nextBtn = document.getElementById('btnNextStep');
   if (curStep === STEPS.length - 1) {
-    nextBtn.textContent = '↺ Start Over (Step 1)';
+    nextBtn.textContent = 'Start Over (Step 1)';
     nextBtn.onclick = () => selectStep(0);
   } else {
-    nextBtn.textContent = `Next: ${STEPS[curStep + 1].pill} →`;
+    nextBtn.textContent = `Next: ${STEPS[curStep + 1].title} →`;
     nextBtn.onclick = () => selectStep(curStep + 1);
   }
 
-  renderStepBar();
-  renderCaseBar();
+  renderTabs();
+  renderCases();
   selectCase(0);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1127,21 +1087,21 @@ function selectCase(idx) {
   const st = STEPS[curStep];
   const cObj = getActiveCase();
 
-  const pill = document.getElementById('holdPill');
-  pill.textContent = cObj.overrideHold || st.hold;
-  pill.classList.toggle('warn', !!st.holdWarn);
+  const tag = document.getElementById('holdTag');
+  document.getElementById('holdText').textContent = cObj.overrideHold || st.hold;
+  tag.classList.toggle('warn', !!st.holdWarn);
 
-  document.getElementById('solvedToast').classList.remove('show');
+  document.getElementById('doneToast').classList.remove('show');
   cubies = buildStartState(cObj);
   moveIndex = 0;
   resetCamera();
-  renderCaseBar();
-  renderMoveCard();
+  renderCases();
+  renderDeck();
 }
 
 function replayCase() {
   selectCase(curCase);
-  setTimeout(() => togglePlay(), 150);
+  setTimeout(() => togglePlay(), 140);
 }
 
 function jumpToMove(targetIdx) {
@@ -1151,47 +1111,37 @@ function jumpToMove(targetIdx) {
   cubies = buildStartState(cObj);
   for (let i = 0; i < targetIdx; i++) applyMoveInstant(cubies, cObj.moves[i]);
   moveIndex = targetIdx;
-  document.getElementById('solvedToast').classList.remove('show');
-  renderMoveCard();
+  document.getElementById('doneToast').classList.remove('show');
+  renderDeck();
 }
 
 function startMoveAnim(tok, dir, onDone) {
   const m = MOVE_DEFS[tok];
-  const baseDur = Math.abs(m.angle) > 2 ? 560 : 410;
-  anim = {
-    tok,
-    dir,
-    startTime: performance.now(),
-    duration: slowMode ? baseDur * 1.85 : baseDur,
-    onDone
-  };
-  renderMoveCard();
+  const baseDur = Math.abs(m.angle) > 2 ? 540 : 400;
+  anim = { tok, dir, startTime: performance.now(), duration: slowMode ? baseDur * 1.85 : baseDur, onDone };
+  renderDeck();
 }
 
-function stepForward(autoContinue = false) {
+function stepForward(auto = false) {
   if (anim) return;
   const cObj = getActiveCase();
-  if (moveIndex >= cObj.moves.length) {
-    stopPlayback();
-    return;
-  }
+  if (moveIndex >= cObj.moves.length) { stopPlayback(); return; }
   const tok = cObj.moves[moveIndex];
   startMoveAnim(tok, 1, () => {
     applyMoveInstant(cubies, tok);
     moveIndex++;
     anim = null;
-    renderMoveCard();
+    renderDeck();
 
     if (moveIndex >= cObj.moves.length) {
       stopPlayback();
-      const toast = document.getElementById('solvedToast');
-      toast.textContent = curStep === 7 ? '🎉 CUBE SOLVED!' : '✅ Step Complete!';
+      const toast = document.getElementById('doneToast');
+      toast.textContent = curStep === 7 ? 'Cube solved!' : 'Step complete';
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
+      setTimeout(() => toast.classList.remove('show'), 2100);
       if (curStep === 7) spawnConfetti();
-    } else if (autoContinue && isPlaying) {
-      const pause = slowMode ? 480 : 240;
-      playTimer = setTimeout(() => stepForward(true), pause);
+    } else if (auto && isPlaying) {
+      playTimer = setTimeout(() => stepForward(true), slowMode ? 480 : 230);
     }
   });
 }
@@ -1199,97 +1149,66 @@ function stepForward(autoContinue = false) {
 function stepBackward() {
   if (anim || moveIndex <= 0) return;
   stopPlayback();
-  document.getElementById('solvedToast').classList.remove('show');
-  const cObj = getActiveCase();
-  const tok = cObj.moves[moveIndex - 1];
+  document.getElementById('doneToast').classList.remove('show');
+  const tok = getActiveCase().moves[moveIndex - 1];
   const inv = invertToken(tok);
   startMoveAnim(inv, -1, () => {
     applyMoveInstant(cubies, inv);
     moveIndex--;
     anim = null;
-    renderMoveCard();
+    renderDeck();
   });
 }
 
 function togglePlay() {
+  if (isPlaying) { stopPlayback(); return; }
   const cObj = getActiveCase();
-  if (isPlaying) {
-    stopPlayback();
-    return;
-  }
   if (moveIndex >= cObj.moves.length) {
     cubies = buildStartState(cObj);
     moveIndex = 0;
-    document.getElementById('solvedToast').classList.remove('show');
-    renderMoveCard();
+    document.getElementById('doneToast').classList.remove('show');
+    renderDeck();
   }
   isPlaying = true;
-  const b = document.getElementById('btnPlay');
-  b.classList.add('playing');
-  b.textContent = '⏸ Pause';
+  updatePlayButton();
   stepForward(true);
 }
 
-function openStepVideo(start, end) {
-  document.getElementById('videoArea').innerHTML =
-    `<div class="vid-box"><iframe src="https://www.youtube-nocookie.com/embed/iAa7_mDgjTw?start=${start}&end=${end}&autoplay=1&playsinline=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-}
-
 function spawnConfetti() {
-  const cols = ['#fde047', '#22c55e', '#3b82f6', '#ef4444', '#f97316', '#ffffff'];
-  confetti = Array.from({ length: 70 }, () => ({
-    x: canvas.clientWidth / 2,
-    y: canvas.clientHeight / 2,
-    vx: (Math.random() - 0.5) * 9,
-    vy: (Math.random() - 0.85) * 9,
-    size: 4 + Math.random() * 5,
-    color: cols[Math.floor(Math.random() * cols.length)],
-    life: 1.0,
-    rot: Math.random() * 6
+  const cols = ['#fde047', '#22c55e', '#3b82f6', '#ef4444', '#f97316'];
+  confetti = Array.from({ length: 65 }, () => ({
+    x: canvas.clientWidth / 2, y: canvas.clientHeight / 2,
+    vx: (Math.random() - 0.5) * 9, vy: (Math.random() - 0.85) * 9,
+    size: 4 + Math.random() * 5, color: cols[Math.floor(Math.random() * cols.length)],
+    life: 1.0, rot: Math.random() * 6
   }));
 }
 
-/* =========================================================
-   5. TOUCH / MOUSE 3D ORBIT CONTROLS
-   ========================================================= */
+/* ── 5. Touch / Pointer 3D Orbit ───────────────────────── */
 let dragging = false, lastX = 0, lastY = 0;
 canvas.addEventListener('pointerdown', e => {
-  dragging = true;
-  lastX = e.clientX;
-  lastY = e.clientY;
+  dragging = true; lastX = e.clientX; lastY = e.clientY;
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove', e => {
   if (!dragging) return;
-  const dx = e.clientX - lastX;
-  const dy = e.clientY - lastY;
-  lastX = e.clientX;
-  lastY = e.clientY;
-  camYaw += dx * 0.011;
-  camPitch = Math.max(-1.25, Math.min(1.25, camPitch + dy * 0.011));
+  camYaw += (e.clientX - lastX) * 0.011;
+  camPitch = Math.max(-1.25, Math.min(1.25, camPitch + (e.clientY - lastY) * 0.011));
+  lastX = e.clientX; lastY = e.clientY;
 });
 canvas.addEventListener('pointerup', () => { dragging = false; });
 canvas.addEventListener('pointercancel', () => { dragging = false; });
 
-/* =========================================================
-   6. 3D CANVAS PROJECTION + GLOSSY STICKERLESS RENDERER
-   ========================================================= */
-function easeInOutCubic(t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
+/* ── 6. Studio 3D Renderer ─────────────────────────────── */
+function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
 function projectPoint(p, w, h) {
-  // Apply camera yaw (around Y) then pitch (around X)
   let q = rotVec(p, 'y', camYaw);
   q = rotVec(q, 'x', camPitch);
-  const dist = 7.4;
-  const fov = Math.min(w, h) * 1.18;
+  const dist = 7.6;
+  const fov = Math.min(w, h) * 1.2;
   const scale = fov / (dist - q[2]);
-  return {
-    x: w / 2 + q[0] * scale,
-    y: h / 2 - q[1] * scale + 4,
-    z: q[2]
-  };
+  return { x: w / 2 + q[0] * scale, y: h / 2 - q[1] * scale - 6, z: q[2] };
 }
 
 function shadeHex(hex, factor) {
@@ -1300,35 +1219,25 @@ function shadeHex(hex, factor) {
   return `rgb(${r},${g},${b})`;
 }
 
-function drawRoundedQuad(pts, fill, stroke, lineW) {
+function drawRoundedQuad(pts, fill, stroke, lw) {
   ctx.beginPath();
   for (let i = 0; i < 4; i++) {
-    const p0 = pts[i];
-    const p1 = pts[(i + 1) % 4];
-    const pPrev = pts[(i + 3) % 4];
-    const r = 0.14;
-    const ax = p0.x + (pPrev.x - p0.x) * r;
-    const ay = p0.y + (pPrev.y - p0.y) * r;
-    const bx = p0.x + (p1.x - p0.x) * r;
-    const by = p0.y + (p1.y - p0.y) * r;
-    if (i === 0) ctx.moveTo(ax, ay);
-    else ctx.lineTo(ax, ay);
+    const p0 = pts[i], p1 = pts[(i + 1) % 4], pPrev = pts[(i + 3) % 4];
+    const r = 0.15;
+    const ax = p0.x + (pPrev.x - p0.x) * r, ay = p0.y + (pPrev.y - p0.y) * r;
+    const bx = p0.x + (p1.x - p0.x) * r,    by = p0.y + (p1.y - p0.y) * r;
+    if (i === 0) ctx.moveTo(ax, ay); else ctx.lineTo(ax, ay);
     ctx.quadraticCurveTo(p0.x, p0.y, bx, by);
   }
   ctx.closePath();
   ctx.fillStyle = fill;
   ctx.fill();
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = lineW;
-    ctx.stroke();
-  }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
 }
 
 function renderFrame(now) {
   const dpr = window.devicePixelRatio || 1;
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
   if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -1336,34 +1245,27 @@ function renderFrame(now) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
 
-  // Soft floor shadow under cube
-  const grad = ctx.createRadialGradient(w / 2, h * 0.84, 8, w / 2, h * 0.84, 105);
-  grad.addColorStop(0, 'rgba(0,0,0,0.52)');
-  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  // Soft studio desk contact shadow
+  const grad = ctx.createRadialGradient(w / 2, h * 0.82, 6, w / 2, h * 0.82, 108);
+  grad.addColorStop(0, 'rgba(15, 23, 42, 0.16)');
+  grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
   ctx.fillStyle = grad;
   ctx.beginPath();
-  ctx.ellipse(w / 2, h * 0.84, 105, 22, 0, 0, Math.PI * 2);
+  ctx.ellipse(w / 2, h * 0.82, 108, 20, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Compute animation progress
   let animAxis = null, animLayer = 0, animAngle = 0;
   if (anim) {
     const t = Math.min(1, (now - anim.startTime) / anim.duration);
     const m = MOVE_DEFS[anim.tok];
-    animAxis = m.axis;
-    animLayer = m.layer;
+    animAxis = m.axis; animLayer = m.layer;
     animAngle = m.angle * easeInOutCubic(t);
-    if (t >= 1) {
-      const doneCb = anim.onDone;
-      doneCb();
-    }
+    if (t >= 1) anim.onDone();
   }
 
-  // Collect all visible quads (dark cubie body faces + glossy colored stickers)
   const quads = [];
-  const half = 0.475;
-  const sHalf = 0.415;
-  const lightDir = [0.35, 0.85, 0.55];
+  const half = 0.48, sHalf = 0.42;
+  const lightDir = [0.35, 0.9, 0.55];
   const lLen = Math.hypot(...lightDir);
 
   for (const cubie of cubies) {
@@ -1371,94 +1273,66 @@ function renderFrame(now) {
     const turning = animAxis && (animLayer === 0 || Math.round(cubie.pos[ai]) === animLayer);
     const pos = turning ? rotVec(cubie.pos, animAxis, animAngle) : cubie.pos;
 
-    // Render all 6 body faces of each cubie (so gaps while rotating look solid!)
     for (const bf of BASE_FACES) {
       const n0 = turning ? rotVec(bf.n, animAxis, animAngle) : bf.n;
       const u0 = turning ? rotVec(bf.u, animAxis, animAngle) : bf.u;
       const v0 = turning ? rotVec(bf.v, animAxis, animAngle) : bf.v;
-
-      // View-space normal for backface culling
-      let nv = rotVec(n0, 'y', camYaw);
-      nv = rotVec(nv, 'x', camPitch);
+      let nv = rotVec(rotVec(n0, 'y', camYaw), 'x', camPitch);
       if (nv[2] < -0.08) continue;
 
-      const corners = [
-        [-half, -half], [half, -half], [half, half], [-half, half]
-      ].map(([du, dv]) => projectPoint([
-        pos[0] + n0[0] * half + u0[0] * du + v0[0] * dv,
-        pos[1] + n0[1] * half + u0[1] * du + v0[1] * dv,
-        pos[2] + n0[2] * half + u0[2] * du + v0[2] * dv,
+      const corners = [[-half,-half],[half,-half],[half,half],[-half,half]].map(([du,dv]) => projectPoint([
+        pos[0] + n0[0]*half + u0[0]*du + v0[0]*dv,
+        pos[1] + n0[1]*half + u0[1]*du + v0[1]*dv,
+        pos[2] + n0[2]*half + u0[2]*du + v0[2]*dv,
       ], w, h));
-      const avgZ = (corners[0].z + corners[1].z + corners[2].z + corners[3].z) / 4;
       quads.push({
-        z: avgZ - 0.002,
-        pts: corners,
-        fill: '#0a0f1d',
-        stroke: turning ? 'rgba(74,222,128,0.22)' : 'rgba(15,23,42,0.8)',
-        lw: 1
+        z: (corners[0].z+corners[1].z+corners[2].z+corners[3].z)/4 - 0.002,
+        pts: corners, fill: '#1e293b', stroke: '#0f172a', lw: 0.9
       });
     }
 
-    // Render colored stickers
     for (const f of cubie.faces) {
       const n0 = turning ? rotVec(f.n, animAxis, animAngle) : f.n;
       const u0 = turning ? rotVec(f.u, animAxis, animAngle) : f.u;
       const v0 = turning ? rotVec(f.v, animAxis, animAngle) : f.v;
-
-      let nv = rotVec(n0, 'y', camYaw);
-      nv = rotVec(nv, 'x', camPitch);
+      let nv = rotVec(rotVec(n0, 'y', camYaw), 'x', camPitch);
       if (nv[2] < -0.05) continue;
 
-      // Directional lighting
-      const dot = (nv[0] * lightDir[0] + nv[1] * lightDir[1] + nv[2] * lightDir[2]) / lLen;
-      const shade = 0.78 + Math.max(0, dot) * 0.28;
-      const baseHex = STICKER_HEX[f.c] || '#334155';
+      const dot = (nv[0]*lightDir[0] + nv[1]*lightDir[1] + nv[2]*lightDir[2]) / lLen;
+      const shade = 0.84 + Math.max(0, dot) * 0.2;
+      const hex = STICKER_HEX[f.c] || '#cbd5e1';
 
-      const corners = [
-        [-sHalf, -sHalf], [sHalf, -sHalf], [sHalf, sHalf], [-sHalf, sHalf]
-      ].map(([du, dv]) => projectPoint([
-        pos[0] + n0[0] * (half + 0.008) + u0[0] * du + v0[0] * dv,
-        pos[1] + n0[1] * (half + 0.008) + u0[1] * du + v0[1] * dv,
-        pos[2] + n0[2] * (half + 0.008) + u0[2] * du + v0[2] * dv,
+      const corners = [[-sHalf,-sHalf],[sHalf,-sHalf],[sHalf,sHalf],[-sHalf,sHalf]].map(([du,dv]) => projectPoint([
+        pos[0] + n0[0]*(half+0.008) + u0[0]*du + v0[0]*dv,
+        pos[1] + n0[1]*(half+0.008) + u0[1]*du + v0[1]*dv,
+        pos[2] + n0[2]*(half+0.008) + u0[2]*du + v0[2]*dv,
       ], w, h));
-      const avgZ = (corners[0].z + corners[1].z + corners[2].z + corners[3].z) / 4;
       quads.push({
-        z: avgZ + 0.004,
+        z: (corners[0].z+corners[1].z+corners[2].z+corners[3].z)/4 + 0.004,
         pts: corners,
-        fill: shadeHex(baseHex, shade),
-        stroke: turning ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.12)',
-        lw: turning ? 1.5 : 0.8
+        fill: shadeHex(hex, shade),
+        stroke: turning ? 'rgba(22,163,74,0.55)' : 'rgba(15,23,42,0.14)',
+        lw: turning ? 1.6 : 0.8
       });
     }
   }
 
-  // Painter's algorithm (back to front)
   quads.sort((a, b) => a.z - b.z);
-  for (const q of quads) {
-    drawRoundedQuad(q.pts, q.fill, q.stroke, q.lw);
-  }
+  for (const q of quads) drawRoundedQuad(q.pts, q.fill, q.stroke, q.lw);
 
-  // Confetti overlay on final solve!
   if (confetti.length) {
     for (const p of confetti) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.22;
-      p.rot += 0.14;
-      p.life -= 0.012;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.rot += 0.14; p.life -= 0.012;
       if (p.life > 0) {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life);
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
+        ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
         ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
         ctx.restore();
       }
     }
     confetti = confetti.filter(p => p.life > 0);
   }
-
   requestAnimationFrame(renderFrame);
 }
 
