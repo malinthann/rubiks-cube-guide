@@ -774,29 +774,44 @@ function applyMoveInstant(cubies, tok) {
   }
 }
 
-/* ── 2. Exact 8-Step Curriculum (SoupTimmy 2026) ───────── */
+/* ── 2. Exact 8-Step Curriculum + Every Stuck-Case Fix ─── */
 const STEPS = [
   {
     id: 1, pill: "1. Daisy", title: "Make the Daisy",
-    goal: "Put <strong>Yellow on top</strong> and bring <strong>4 white edges</strong> around it.",
+    goal: "Put <strong>Yellow on top</strong> and bring <strong>4 white edges</strong> around it (ignore corners).",
     hold: "Yellow on top", ytStart: 0, ytEnd: 191,
-    tip: "<strong>Golden rule:</strong> Always turn the top layer to an empty space first so you don't knock out another white petal.",
+    tip: "<strong>Golden rule:</strong> Before pushing ANY white edge up, check the spot above it — if a white petal is already there, turn the top layer to an empty space first!",
     cases: [
-      { label: "On Side",   mask: "daisy", moves: ["R"],      customSub: { 0: "Push the side white edge straight up onto the top" } },
-      { label: "On Front",  mask: "daisy", moves: ["F", "R"], customSub: { 0: "Turn the front face once to move white to the side", 1: "Now push that side straight up onto the top" } },
-      { label: "On Bottom", mask: "daisy", moves: ["F2"],     customSub: { 0: "Swing the bottom white edge 180° straight up to the top" } }
+      { label: "On Side",    mask: "daisy", moves: ["R"],      customSub: { 0: "Push the side white edge straight up onto the top" } },
+      { label: "On Front",   mask: "daisy", moves: ["F", "R"], customSub: { 0: "Turn front once so white moves to the side", 1: "Now push that side straight up onto the top" } },
+      { label: "On Bottom",  mask: "daisy", moves: ["F2"],     customSub: { 0: "Swing the bottom white edge 180° straight up to the top" } },
+      { label: "Spot Taken", mask: "daisy",
+        setup(st) {
+          // Put white edge on front-right (waiting to go up) while top-right ALREADY has a white petal!
+          applyMoveInstant(st, "R'");
+          applyMoveInstant(st, "U'");
+        },
+        moves: ["U", "R"],
+        customTitle: { 0: "Make a free space first (top left)", 1: "Now push right side up!" },
+        customSub:   { 0: "A white petal is blocking the top-right — move the top to an empty spot first", 1: "Now bring the white edge up without kicking anything out" }
+      }
     ]
   },
   {
     id: 2, pill: "2. Cross", title: "Make the White Cross",
     goal: "Match each white petal's side color to its center, then flip down <strong>twice</strong>.",
     hold: "Yellow on top", ytStart: 191, ytEnd: 281,
-    tip: "Make sure the matched edge has <strong>white on top</strong> before flipping it down 1, 2. Repeat for all 4 sides.",
+    tip: "<strong>Watch out:</strong> Don't get tricked by a matching side color that doesn't have <strong>white on top</strong> — keep turning the top until both match!",
     cases: [
       {
         label: "Match & Flip", mask: "white_cross", moves: ["U", "F2"],
         customTitle: { 0: "Match color to front center", 1: "Flip front down twice" },
-        customSub:   { 0: "Turn top until Green lines up with the Green center", 1: "White petal flips cleanly onto the bottom cross" }
+        customSub:   { 0: "Turn top until Green matches Green center (with white on top)", 1: "White petal flips cleanly onto the bottom cross" }
+      },
+      {
+        label: "No White on Top?", mask: "white_cross", moves: ["U", "U", "F2"],
+        customTitle: { 0: "Skip non-white edges (keep turning top)", 1: "Keep turning until color + white match", 2: "Now flip front down twice" },
+        customSub:   { 0: "Only flip an edge if it actually has WHITE on top!", 1: "Green matches Green center AND white is on top", 2: "Flip 180° down onto the white bottom cross" }
       }
     ]
   },
@@ -804,19 +819,21 @@ const STEPS = [
     id: 3, pill: "3. White", title: "Solve the White Layer",
     goal: "Sandwich a white top corner between its <strong>2 matching centers</strong>, then repeat the <strong>Righty Move</strong>.",
     hold: "Yellow on top", ytStart: 281, ytEnd: 530,
-    tip: "A corner may need <strong>1, 3, or 5 Righty Moves</strong> to drop in. Stuck on the bottom? Hold it front-right and do 1 Righty Move to pop it up.",
+    tip: "<strong>No white corners on top?</strong> Tap <strong>Stuck Bottom</strong> above — hold the misplaced bottom corner at front-right and do 1 Righty Move to pop it up.",
     cases: [
       { label: "1× Righty", mask: "white_layer", moves: ["R","U","R'","U'"] },
       { label: "3× Righty", mask: "white_layer", moves: ["R","U","R'","U'","R","U","R'","U'","R","U","R'","U'"] },
       { label: "Stuck Bottom", mask: "white_layer", moves: ["R","U","R'","U'","R","U","R'","U'"],
-        customTitle: { 0: "Pop it out: Right hand up", 4: "Lock it in: Right hand up" } }
+        customTitle: { 0: "Pop stuck corner UP: Right hand up", 4: "Now it's on top — lock it in!" },
+        customSub:   { 0: "Hold the stuck/wrong bottom corner on your front-right and do 1 Righty Move", 4: "Sandwich it between its 2 matching centers and repeat Righty until white drops down" }
+      }
     ]
   },
   {
     id: 4, pill: "4. 2nd Layer", title: "Solve the 2nd Layer",
     goal: "Match a <strong>non-yellow top edge</strong> to its center. Check if its top color goes <strong>Right</strong> or <strong>Left</strong>.",
     hold: "Yellow on top", ytStart: 530, ytEnd: 761,
-    tip: "<strong>Easy rhythm:</strong> Push away, take the white corner out, turn the cube, put white back in. Stuck edge? Hold it on your right and run Going Right once.",
+    tip: "<strong>Piece still stuck in the 2nd layer?</strong> Tap <strong>Stuck in 2nd</strong> above — hold that stuck piece on your RIGHT and run Going Right once to kick it out to the top!",
     cases: [
       {
         label: "Going Right", mask: "second_layer",
@@ -829,6 +846,30 @@ const STEPS = [
         moves: ["U'","L'","U'","L","U","y'","R","U","R'","U'"],
         customTitle: { 0: "Push edge away (top right)", 5: "Rotate whole cube right" },
         customSub:   { 0: "Top color is Green (on your left) — push it away to the right", 5: "Now the white corner faces you on the front-right" }
+      },
+      {
+        label: "Stuck in 2nd", mask: "second_layer",
+        overrideHold: "Hold stuck piece on RIGHT",
+        setup(st) {
+          // Flip the Front-Right 2nd-layer edge in place so it's visibly stuck/backwards in the 2nd layer!
+          const fr = st.find(c => c.pos[0] === 1 && c.pos[1] === 0 && c.pos[2] === 1);
+          if (fr && fr.faces.length === 2) {
+            const tmp = fr.faces[0].c;
+            fr.faces[0].c = fr.faces[1].c;
+            fr.faces[1].c = tmp;
+          }
+        },
+        moves: ["U","R","U","R'","U'","y","L'","U'","L","U"],
+        customTitle: {
+          0: "Kick it out: run Going Right once!",
+          5: "Rotate whole cube left",
+          9: "Popped out to top! Now solve normally"
+        },
+        customSub: {
+          0: "Ignore what's on top — hold the stuck 2nd-layer piece on your RIGHT and push top left",
+          5: "Turn cube left, then do Lefty Move to put the white corner back",
+          9: "The stuck piece is now on the top layer! Match it and use Going Right or Left"
+        }
       }
     ]
   },
@@ -836,37 +877,52 @@ const STEPS = [
     id: 5, pill: "5. Y-Cross", title: "Make the Yellow Cross",
     goal: "Ignore the corners. Run the same 6 moves: <strong>Dot → L (top-left) → Line (flat) → Cross</strong>.",
     hold: "Yellow on top", ytStart: 761, ytEnd: 860,
-    tip: "<strong>How to hold it:</strong> Dot any way, L-shape in the <strong>top-left corner</strong>, and Line held <strong>horizontally</strong> like train tracks.",
+    tip: "<strong>Already have a Yellow Cross?</strong> Skip straight to Step 6! Only see 1 or 3 yellow edges? One edge popped out and was put back flipped.",
     cases: [
-      { label: "Line → Cross", mask: "yellow_cross", moves: ["F","R","U","R'","U'","F'"] },
-      { label: "L → Line",     mask: "yellow_cross", extraUndo: ["F","R","U","R'","U'","F'"], moves: ["F","R","U","R'","U'","F'"] },
-      { label: "Dot → L",      mask: "yellow_cross", extraUndo: ["F","R","U","R'","U'","F'","F","R","U","R'","U'","F'"], moves: ["F","R","U","R'","U'","F'"] }
+      { label: "1. Dot → L",    mask: "yellow_cross", extraUndo: ["F","R","U","R'","U'","F'","F","R","U","R'","U'","F'"], moves: ["F","R","U","R'","U'","F'"] },
+      { label: "2. L → Line",   mask: "yellow_cross", extraUndo: ["F","R","U","R'","U'","F'"], moves: ["F","R","U","R'","U'","F'"], overrideHold: "Hold L in TOP-LEFT" },
+      { label: "3. Line → Cross", mask: "yellow_cross", moves: ["F","R","U","R'","U'","F'"], overrideHold: "Hold Line FLAT (horizontal)" }
     ]
   },
   {
     id: 6, pill: "6. Sune", title: "Match Yellow Cross",
     goal: "Turn top to match 2 edges. Hold solved edges on <strong>Back &amp; Right</strong> (or Front &amp; Back if opposite).",
     hold: "Matched: Back & Right", ytStart: 860, ytEnd: 972,
-    tip: "<strong>SoupTimmy's trick:</strong> Track the white bar on the right — up, push away, down, push further, up, flick twice to restore, and down.",
+    tip: "<strong>Can't find 2 matched edges?</strong> Keep turning ONLY the top layer — you can always match at least 2 (or all 4 → skip to Step 7!).",
     cases: [
-      { label: "Back & Right",  mask: "align_cross", moves: ["R","U","R'","U","R","U2","R'","U"] },
-      { label: "Front & Back",  mask: "align_cross", extraUndo: ["U","R","U","R'","U","R","U2","R'","U"], moves: ["R","U","R'","U","R","U2","R'","U"], overrideHold: "Matched: Front & Back" }
+      { label: "Back & Right", mask: "align_cross", moves: ["R","U","R'","U","R","U2","R'","U"] },
+      { label: "Front & Back", mask: "align_cross", extraUndo: ["U","R","U","R'","U","R","U2","R'","U"], moves: ["R","U","R'","U","R","U2","R'","U"],
+        overrideHold: "Matched: Front & Back",
+        customSub: { 7: "Now turn top to find 2 matched next to each other, then run Back & Right!" }
+      }
     ]
   },
   {
     id: 7, pill: "7. Niklas", title: "Make All Good Corners",
-    goal: "A <strong>Good Corner</strong> sits between its 3 matching centers. Hold <strong>1 Good Corner on Front-Left</strong>.",
+    goal: "A <strong>Good Corner</strong> sits between its 3 matching centers (even if twisted). You can only have <strong>0, 1, or all 4</strong>.",
     hold: "Good corner: Front-Left", ytStart: 972, ytEnd: 1078,
-    tip: "Have <strong>0 Good Corners</strong>? Run Niklas once from anywhere — you'll get 1 Good Corner to place on your Front-Left.",
+    tip: "<strong>Think you have 2 or 3 good corners?</strong> Make sure the yellow cross edges still match their centers first — it's mathematically only 0, 1, or all 4!",
     cases: [
-      { label: "Front-Left Good Corner", mask: "full", moves: ["R","U'","L'","U","R'","U'","L","U"] }
+      { label: "1 Good Corner", mask: "full", moves: ["R","U'","L'","U","R'","U'","L","U"] },
+      {
+        label: "0 Good Corners", mask: "full",
+        overrideHold: "Hold ANY way (Yellow top)",
+        setup(st) {
+          // Exact 0-good-corners state (verified mathematically: running Niklas once yields 1 good corner!)
+          const nik = ["R","U'","L'","U","R'","U'","L","U"];
+          for (const t of [...nik, "y", ...nik]) applyMoveInstant(st, t);
+        },
+        moves: ["R","U'","L'","U","R'","U'","L","U"],
+        customTitle: { 0: "Hold any way → run Niklas once", 7: "Now you have 1 Good Corner!" },
+        customSub:   { 0: "Don't worry about which side faces you when you have 0 good corners", 7: "Find your 1 Good Corner, put it on Front-Left, and run 1 Good Corner!" }
+      }
     ]
   },
   {
     id: 8, pill: "8. Solve", title: "Solve the Cube",
     goal: "<strong>Flip White on top.</strong> Repeat all 4 Righty Moves until yellow faces down, then turn <strong>only the bottom</strong>.",
     hold: "Flip: White on top", holdWarn: true, ytStart: 1078, ytEnd: 1266,
-    tip: "<strong>Never rotate the whole cube</strong> between corners — only spin the bottom layer. The top will look messy until the final corner locks in.",
+    tip: "<strong>Cube got scrambled on Step 8?</strong> That happens if you skipped the 4th move of Righty or rotated the whole cube instead of turning ONLY the bottom. Just restart calmly from Step 1!",
     cases: [
       {
         label: "Full Final Solve", mask: "full_white_top",
@@ -878,6 +934,24 @@ const STEPS = [
           9: "Corner 2: Right hand up",
           24: "Final bottom turn — solved"
         }
+      },
+      {
+        label: "Stuck? 1 Corner Left", mask: "full_white_top",
+        overrideHold: "Physical Corner Twist",
+        infoOnly: true,
+        setup(st) {
+          // Twist ONLY the single front-right-bottom corner visually to show an impossible corner twist!
+          const dfr = st.find(c => c.pos[0] === 1 && c.pos[1] === -1 && c.pos[2] === 1);
+          if (dfr && dfr.faces.length === 3) {
+            const c0 = dfr.faces[0].c;
+            dfr.faces[0].c = dfr.faces[1].c;
+            dfr.faces[1].c = dfr.faces[2].c;
+            dfr.faces[2].c = c0;
+          }
+        },
+        moves: [],
+        infoTitle: "1 single twisted corner is physically impossible to solve with moves",
+        infoSub: "If every other piece is solved except ONE single corner, it was accidentally twisted by hand. Gently hold the cube and twist just that 1 corner back so yellow faces down!"
       }
     ]
   }
@@ -1003,6 +1077,10 @@ function toggleVideo() {
 
 function buildStartState(cObj) {
   const state = createTargetCube(cObj.mask);
+  if (cObj.setup) {
+    cObj.setup(state);
+    return state;
+  }
   if (cObj.extraUndo) {
     for (let i = cObj.extraUndo.length - 1; i >= 0; i--) applyMoveInstant(state, invertToken(cObj.extraUndo[i]));
   }
@@ -1052,6 +1130,21 @@ function renderCases() {
 function renderDeck() {
   const cObj = getActiveCase();
   const total = cObj.moves.length;
+  const controlsEl = document.querySelector('.controls');
+  const strip = document.getElementById('seqStrip');
+
+  if (cObj.infoOnly || total === 0) {
+    document.getElementById('moveIdx').textContent = 'Troubleshooting';
+    document.getElementById('moveTitle').textContent = cObj.infoTitle || 'Quick fix';
+    document.getElementById('moveSub').textContent = cObj.infoSub || '';
+    document.getElementById('moveGlyph').innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+    strip.style.display = 'none';
+    controlsEl.style.display = 'none';
+    return;
+  }
+
+  strip.style.display = 'flex';
+  controlsEl.style.display = 'flex';
   const idx = anim ? (anim.dir === 1 ? moveIndex : moveIndex - 1) : (moveIndex < total ? moveIndex : total - 1);
   const tok = cObj.moves[idx];
   const def = MOVE_DEFS[tok];
@@ -1068,7 +1161,6 @@ function renderDeck() {
     document.getElementById('moveGlyph').innerHTML = makeMoveGlyph(tok);
   }
 
-  const strip = document.getElementById('seqStrip');
   strip.innerHTML = cObj.moves.map((t, i) => {
     let cls = 'mchip';
     if (i < moveIndex) cls += ' done';
