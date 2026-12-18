@@ -1117,11 +1117,41 @@ const STEPS = [
     tip: "<strong>Think you have 2 or 3 good corners?</strong> Check that the yellow cross edges still match their centers — legally you can ONLY have 0, 1, or all 4!",
     cases: [
       {
+        label: "What is Good?", mask: "full",
+        overrideHold: "Compare Front-Left vs Front-Right",
+        infoOnly: true,
+        cornerBadges: [
+          { pos: [-1, 1, 1], text: "✓ GOOD", color: "#16a34a" },
+          { pos: [ 1, 1, 1], text: "✕ BAD",  color: "#dc2626" }
+        ],
+        setup(st) {
+          // Run inverse of Niklas so Front-Left (ULF) stays GOOD (and twist it sideways to prove twisted = GOOD!)
+          // while Front-Right (UFR) gets wrong colors (BAD)!
+          const invNik = ["U'","L'","U","R","U'","L","U","R'"];
+          for (const t of invNik) applyMoveInstant(st, t);
+          // Twist ULF corner visually so user clearly sees: twisted sideways STILL = GOOD!
+          const ulf = st.find(c => c.pos[0] === -1 && c.pos[1] === 1 && c.pos[2] === 1);
+          if (ulf && ulf.faces.length === 3) {
+            const tmp = ulf.faces[0].c;
+            ulf.faces[0].c = ulf.faces[1].c;
+            ulf.faces[1].c = ulf.faces[2].c;
+            ulf.faces[2].c = tmp;
+          }
+        },
+        moves: [],
+        infoBadge: "3-Walls Test",
+        infoGlyph: "goodbad",
+        infoTitle: "Ask: Do all 3 colors match the 3 walls around it?",
+        infoSub: "✓ Front-Left has Yellow, Green & Red on Yellow, Green & Red walls — GOOD (even twisted!). ✕ Front-Right has wrong colors for the Green & Orange walls — BAD! Drag the cube to peek around."
+      },
+      {
         label: "1 Good (1×)", mask: "full",
+        cornerBadges: [{ pos: [-1, 1, 1], text: "✓ GOOD", color: "#16a34a" }],
         moves: ["R","U'","L'","U","R'","U'","L","U"]
       },
       {
         label: "1 Good (2×)", mask: "full",
+        cornerBadges: [{ pos: [-1, 1, 1], text: "✓ GOOD", color: "#16a34a" }],
         moves: [
           "R","U'","L'","U","R'","U'","L","U",
           "R","U'","L'","U","R'","U'","L","U"
@@ -1140,7 +1170,7 @@ const STEPS = [
         }
       },
       {
-        label: "0 Good (Full Fix)", mask: "full",
+        label: "0 Good (Full)", mask: "full",
         overrideHold: "0 Good: Hold ANY way",
         moves: [
           "R","U'","L'","U","R'","U'","L","U",
@@ -1285,10 +1315,11 @@ const STUCK_GUIDES = {
     { q: "My edges keep swapping the wrong way or never line up!", a: "Double-check you held the 2 <strong>SOLVED</strong> edges in the <strong>BACK and RIGHT</strong> (not front &amp; right, not front &amp; left), and always finish the <strong>8th move (Top left)</strong> at the end!", demo: 0 }
   ],
   7: [
-    { q: "I have 0 Good Corners!", a: "Hold the cube <strong>any way</strong> (Yellow on top) → run <strong>Niklas</strong> once → rotate whole cube so your new 1 Good Corner sits on <strong>Front-Left</strong> → run Niklas again! Tap below to watch the full 2-round fix.", demo: 2 },
-    { q: "I ran Niklas with 1 Good Corner on Front-Left and the other 3 are STILL bad!", a: "Totally normal! Sometimes corners need <strong>2 runs</strong> of Niklas. Keep that exact same Good Corner on <strong>Front-Left</strong> and run Niklas a 2nd time!", demo: 1 },
+    { q: "How do I tell if a corner is GOOD or BAD?", a: "Check the <strong>3 big colored walls</strong> around that corner! If the corner's 3 colors match those 3 walls in <strong>any order</strong> (even if twisted sideways!), it's <strong>GOOD</strong>. Tap below to inspect Good vs Bad in 3D!", demo: 0 },
+    { q: "I have 0 Good Corners!", a: "Hold the cube <strong>any way</strong> (Yellow on top) → run <strong>Niklas</strong> once → rotate whole cube so your new 1 Good Corner sits on <strong>Front-Left</strong> → run Niklas again! Tap below to watch the full 2-round fix.", demo: 3 },
+    { q: "I ran Niklas with 1 Good Corner on Front-Left and the other 3 are STILL bad!", a: "Totally normal! Sometimes corners need <strong>2 runs</strong> of Niklas. Keep that exact same Good Corner on <strong>Front-Left</strong> and run Niklas a 2nd time!", demo: 2 },
     { q: "All 4 corners are already Good Corners (just twisted)!", a: "You're done with Step 7! Good corners do NOT need yellow facing up yet — go straight to <strong>Step 8</strong>!" },
-    { q: "I think I have 2 or 3 Good Corners!", a: "First check that all 4 <strong>Yellow Cross edges</strong> still match their side centers. Remember a corner is 'Good' as long as its 3 colors match the 3 surrounding centers (even if twisted). Only 0, 1, or 4 is legally possible — if truly 2 are swapped, two pieces were reassembled in the wrong spots." }
+    { q: "I think I have 2 or 3 Good Corners!", a: "First check that all 4 <strong>Yellow Cross edges</strong> still match their side centers. Remember a corner is 'Good' as long as its 3 colors match the 3 surrounding walls (even if twisted). Only 0, 1, or 4 is legally possible — if truly 2 are swapped, two pieces were reassembled in the wrong spots." }
   ],
   8: [
     { q: "The top of my cube looks completely scrambled mid-way — DID I RUIN IT?!", a: "<strong>NO! Don't stop!</strong> The top ALWAYS looks scrambled between corners. Keep holding the same front face, spin <strong>ONLY the bottom layer</strong> to the next unsolved yellow corner, and repeat Righty Moves — watch it magically fix itself on the last corner!", demo: 1 },
@@ -1417,8 +1448,15 @@ const SVG_REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 function getActiveCase() { return STEPS[curStep].cases[curCase]; }
 
 function resetCamera() {
-  camYaw = -0.58;
   const id = STEPS[curStep].id;
+  const cObj = getActiveCase();
+  // On Step 7 "What is Good?" explainer, show a straight front-top view so BOTH Front-Left (GOOD) and Front-Right (BAD) are crystal clear!
+  if (id === 7 && cObj && cObj.infoGlyph === 'goodbad') {
+    camYaw = 0.0;
+    camPitch = 0.48;
+    return;
+  }
+  camYaw = -0.58;
   camPitch = id === 5 ? 0.72 : (id === 8 ? 0.36 : 0.44);
 }
 
@@ -1505,10 +1543,12 @@ function renderDeck() {
   const strip = document.getElementById('seqStrip');
 
   if (cObj.infoOnly || total === 0) {
-    document.getElementById('moveIdx').textContent = 'Troubleshooting';
+    document.getElementById('moveIdx').textContent = cObj.infoBadge || 'Troubleshooting';
     document.getElementById('moveTitle').textContent = cObj.infoTitle || 'Quick fix';
     document.getElementById('moveSub').textContent = cObj.infoSub || '';
-    document.getElementById('moveGlyph').innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+    document.getElementById('moveGlyph').innerHTML = cObj.infoGlyph === 'goodbad'
+      ? '<svg width="34" height="34" viewBox="0 0 36 36"><circle cx="11" cy="18" r="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><path d="M7.5 18l2.5 2.5 4.5-5" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="18" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><path d="M22 15l6 6M28 15l-6 6" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/></svg>'
+      : '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
     strip.style.display = 'none';
     controlsEl.style.display = 'none';
     return;
@@ -1823,6 +1863,9 @@ function renderFrame(now) {
   // Glowing 3D directional arrow painted right over the active slice!
   draw3DMoveArrow(now, w, h);
 
+  // Floating 3D corner callout badges (e.g. ✓ GOOD vs ✕ BAD on Step 7!)
+  draw3DCornerBadges(now, w, h);
+
   if (confetti.length) {
     for (const p of confetti) {
       p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.rot += 0.14; p.life -= 0.012;
@@ -1951,6 +1994,57 @@ function draw3DMoveArrow(now, w, h) {
     ctx.fillText(badge, mid.x, mid.y - 14.5);
   }
   ctx.restore();
+}
+
+function draw3DCornerBadges(now, w, h) {
+  const cObj = getActiveCase();
+  if (!cObj || !cObj.cornerBadges || anim) return;
+  const pulse = 1 + 0.045 * Math.sin(now * 0.005);
+
+  for (const b of cObj.cornerBadges) {
+    const [x, y, z] = b.pos;
+    // Project corner center and slightly elevated label anchor
+    const cPt = projectPoint([x * 1.12, y * 1.12, z * 1.12], w, h);
+    const lPt = projectPoint([x * 1.55, y * 1.85, z * 1.35], w, h);
+
+    ctx.save();
+    // Dashed glowing target ring right over the corner cubie
+    ctx.beginPath();
+    ctx.arc(cPt.x, cPt.y, 26 * pulse, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+    ctx.lineWidth = 5.5;
+    ctx.stroke();
+    ctx.strokeStyle = b.color;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([5, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Connector stem
+    ctx.beginPath();
+    ctx.moveTo(cPt.x, cPt.y - 26 * pulse);
+    ctx.lineTo(lPt.x, lPt.y + 11);
+    ctx.strokeStyle = b.color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Crisp floating pill label
+    ctx.font = '800 11.5px Inter, -apple-system, sans-serif';
+    const tw = ctx.measureText(b.text).width;
+    const pw = tw + 18, ph = 24;
+    ctx.fillStyle = b.color;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.roundRect(lPt.x - pw / 2, lPt.y - ph / 2, pw, ph, 12);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(b.text, lPt.x, lPt.y + 0.5);
+    ctx.restore();
+  }
 }
 
 const urlStep = parseInt(new URLSearchParams(location.search).get('step') || '1', 10);
