@@ -485,12 +485,12 @@
   .tip-copy { flex: 1; min-width: 0; }
   .stuck-chip {
     flex-shrink: 0;
-    border: 1px solid rgba(220, 38, 38, 0.25);
-    background: #fef2f2;
-    color: #b91c1c;
+    border: 1px solid rgba(22, 163, 74, 0.3);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
     font-size: 0.74rem;
     font-weight: 700;
-    padding: 6px 10px;
+    padding: 6px 11px;
     border-radius: 99px;
     cursor: pointer;
     font-family: inherit;
@@ -498,6 +498,72 @@
     transition: transform 0.1s, background 0.15s;
   }
   .stuck-chip:active { transform: scale(0.96); }
+
+  /* Visual Explainer Card inside Unified Guide Sheet */
+  .guide-visual {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .gv-photos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .gv-photos img {
+    width: 46%;
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
+    display: block;
+  }
+  .gv-photos img:only-child { width: 64%; }
+  .gv-arr { font-size: 1.25rem; font-weight: 900; color: var(--accent); }
+  .gv-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .gv-mini {
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    font-size: 0.76rem;
+    line-height: 1.32;
+  }
+  .gv-mini.ok { background: #f0fdf4; border: 1.5px solid #86efac; color: #14532d; }
+  .gv-mini.no { background: #fef2f2; border: 1.5px solid #fca5a5; color: #7f1d1d; }
+  .gv-mini svg { width: 100%; max-width: 155px; height: auto; display: block; margin: 0 auto 4px auto; }
+  .gv-title { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+  .gv-text { font-size: 0.83rem; color: var(--ink-2); line-height: 1.45; }
+  .gv-text strong { color: var(--ink); }
+  .sheet-sec-lbl {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 4px;
+    padding-left: 2px;
+  }
+  .all-slides-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 12px;
+    margin-top: 4px;
+  }
 
   /* Apple-Style Slide-Up Rescue Sheet */
   .sheet-backdrop {
@@ -692,13 +758,9 @@
         Cube Guide
       </div>
       <div class="top-actions">
-        <a class="icon-pill" id="slidesLink" href="slides.html#1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
-          Slides
-        </a>
         <button type="button" class="icon-pill" onclick="openStuckSheet()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          Stuck?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Guide
         </button>
         <button type="button" class="icon-pill" id="vidToggleBtn" onclick="toggleVideo()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -777,11 +839,11 @@
     </div>
   </section>
 
-  <!-- Quiet Coaching Tip + One-Tap Stuck? Rescue -->
+  <!-- Quiet Coaching Tip + Unified Guide & Stuck Trigger -->
   <div class="tip-row">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
     <div class="tip-copy" id="tipText"></div>
-    <button type="button" class="stuck-chip" onclick="openStuckSheet()">Stuck?</button>
+    <button type="button" class="stuck-chip" onclick="openStuckSheet()">Guide &amp; Fixes</button>
   </div>
 </main>
 
@@ -1376,19 +1438,86 @@ const STUCK_GUIDES = {
   ]
 };
 
+/* ── Visual Explainer Cards (Merged Slide + Stuck? Guide) */
+const STEP_VISUALS = {
+  1: {
+    slideNum: 2,
+    html: `<div class="gv-photos"><img src="assets/step1_daisy.jpg" alt="Daisy"/></div>
+           <div class="gv-title">Make a Flower: Yellow Center + 4 White Petals</div>
+           <div class="gv-text">Hold <strong>Yellow on top</strong>. Look ONLY for the <strong>4 white middle edges</strong> (ignore corners). Before pushing any white piece up, turn the top layer to an <strong>empty space</strong>.</div>`
+  },
+  2: {
+    slideNum: 3,
+    html: `<div class="gv-photos"><img src="assets/s2_match.jpg" alt="Match"/><span class="gv-arr">→</span><img src="assets/step2_white_cross.jpg" alt="White Cross"/></div>
+           <div class="gv-title">Match Color + White on Top → Flip Down Twice</div>
+           <div class="gv-text">Turn ONLY the top until a white petal's side color matches the front center <em>(and has white on top)</em>, then flip the front face <strong>twice (1, 2)</strong> down. Repeat for all 4 sides.</div>`
+  },
+  3: {
+    slideNum: 4,
+    html: `<div class="gv-photos"><img src="assets/s3_sandwich.jpg" alt="Sandwich"/><span class="gv-arr">→</span><img src="assets/step3_white_layer.jpg" alt="White Layer"/></div>
+           <div class="gv-title">Sandwich White Corner → Repeat Righty Move</div>
+           <div class="gv-text">Find a white corner on top, check its <strong>other 2 colors</strong>, turn top until it sits <strong>between</strong> those 2 matching walls (front-right), and repeat <strong>Righty Move</strong> (1, 3, or 5×) until white lands on the bottom!</div>`
+  },
+  4: {
+    slideNum: 5,
+    html: `<div class="gv-photos"><img src="assets/s4_match.jpg" alt="Match edge"/><span class="gv-arr">→</span><img src="assets/step4_second_layer.jpg" alt="2nd Layer"/></div>
+           <div class="gv-title">Push Away → White Out → Turn Cube → White In</div>
+           <div class="gv-text">Find a top edge with <strong>NO yellow</strong>, match its front color to the center, and check its top color:<br/>• <strong>Going Right:</strong> Top ← · Righty · Turn cube left · Lefty<br/>• <strong>Going Left:</strong> Top → · Lefty · Turn cube right · Righty</div>`
+  },
+  5: {
+    slideNum: 6,
+    html: `<div class="gv-photos"><img src="assets/s5_L.jpg" alt="L top-left"/><span class="gv-arr">→</span><img src="assets/step5_yellow_cross.jpg" alt="Yellow Cross"/></div>
+           <div class="gv-title">Just 3 Parts: Open Front → 1 Righty Move → Close Front</div>
+           <div class="gv-text"><strong>Ignore all 4 corners!</strong> Each run upgrades your top: <strong>Dot</strong> (any way) → <strong>L</strong> (put in Top-Left) → <strong>Line</strong> (hold Flat left-to-right) → <strong>Yellow Cross!</strong></div>`
+  },
+  6: {
+    slideNum: 7,
+    html: `<div class="gv-photos"><img src="assets/s6_adj.jpg" alt="Back and Right"/><span class="gv-arr">→</span><img src="assets/step6_sune_aligned.jpg" alt="Aligned Cross"/></div>
+           <div class="gv-title">Match 2 Sides (Check the Back!) → Sune</div>
+           <div class="gv-text">Turn ONLY top until 2 cross edges match:<br/>• <strong>Next to each other:</strong> hold on <strong>Back &amp; Right</strong> → Sune → all 4 match!<br/>• <strong>Opposite (Front &amp; Back):</strong> Sune → turn top to find 2 next to each other → Back &amp; Right → Sune!</div>`
+  },
+  7: {
+    slideNum: 8,
+    html: `<div class="gv-title">Ignore Yellow! Just Check the Other 2 Colors vs 2 Walls</div>
+           <div class="gv-pair">
+             <div class="gv-mini ok">
+               <svg viewBox="0 0 220 155"><polygon points="110,16 168,45 110,74 52,45" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><polygon points="52,45 110,74 110,136 52,107" fill="#ef4444" stroke="#0f172a" stroke-width="2"/><polygon points="110,74 168,45 168,107 110,136" fill="#22c55e" stroke="#0f172a" stroke-width="2"/><polygon points="110,54 134,66 110,78 86,66" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/><polygon points="86,66 110,78 110,104 86,92" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/><polygon points="110,78 134,66 134,92 110,104" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><circle cx="110" cy="79" r="30" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="5 3"/></svg>
+               <strong>✓ GOOD</strong><br/>Red &amp; Green on Red &amp; Green walls <em>(even twisted!)</em>
+             </div>
+             <div class="gv-mini no">
+               <svg viewBox="0 0 220 155"><polygon points="110,16 168,45 110,74 52,45" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><polygon points="52,45 110,74 110,136 52,107" fill="#22c55e" stroke="#0f172a" stroke-width="2"/><polygon points="110,74 168,45 168,107 110,136" fill="#f97316" stroke="#0f172a" stroke-width="2"/><polygon points="110,54 134,66 110,78 86,66" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/><polygon points="86,66 110,78 110,104 86,92" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/><polygon points="110,78 134,66 134,92 110,104" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/><circle cx="110" cy="79" r="30" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="5 3"/></svg>
+               <strong>✕ BAD</strong><br/>Has Blue on Green &amp; Orange walls <em>(wrong color!)</em>
+             </div>
+           </div>
+           <div class="gv-text">Lock <strong>1 Good Corner on Front-Left</strong> → chant <strong>Right ↑ · Left ↑ · Right ↓ · Left ↓</strong> (top alternates → ← → ←).</div>`
+  },
+  8: {
+    slideNum: 11,
+    html: `<div class="gv-photos"><img src="assets/step8_flip_white_up.jpg" alt="Flip White Up"/><span class="gv-arr">→</span><img src="assets/step8_cube_solved.jpg" alt="Solved"/></div>
+           <div class="gv-title">Flip WHITE on Top → Righty Move → Spin ONLY Bottom</div>
+           <div class="gv-text">Hold an unsolved yellow corner at <strong>Bottom-Right</strong>. Repeat <strong>ALL 4 moves of Righty</strong> until yellow faces down, then spin <strong>ONLY the bottom layer</strong> (never rotate the cube!) for the next corner!</div>`
+  }
+};
+
 function openStuckSheet() {
   stopPlayback();
   const st = STEPS[curStep];
+  const vis = STEP_VISUALS[st.id];
   const items = STUCK_GUIDES[st.id] || [];
-  document.getElementById('sheetTitle').textContent = `Stuck on Step ${st.id}?`;
-  document.getElementById('sheetSub').textContent = `${st.title} — ${items.length} common fixes`;
-  document.getElementById('sheetBody').innerHTML = items.map(item => `
-    <div class="fix-card">
-      <div class="fix-q">${item.q}</div>
-      <div class="fix-a">${item.a}</div>
-      ${item.demo !== undefined ? `<button type="button" class="fix-demo-btn" onclick="launchFixDemo(${item.demo})">▶ Show in 3D</button>` : ''}
-    </div>
-  `).join('');
+  document.getElementById('sheetTitle').textContent = `Step ${st.id} Guide & Fixes`;
+  document.getElementById('sheetSub').textContent = `${st.title} — visual guide + ${items.length} stuck fixes`;
+  document.getElementById('sheetBody').innerHTML = `
+    <div class="guide-visual">${vis ? vis.html : ''}</div>
+    <div class="sheet-sec-lbl">If you're stuck — tap a fix</div>
+    ${items.map(item => `
+      <div class="fix-card">
+        <div class="fix-q">${item.q}</div>
+        <div class="fix-a">${item.a}</div>
+        ${item.demo !== undefined ? `<button type="button" class="fix-demo-btn" onclick="launchFixDemo(${item.demo})">▶ Show in 3D</button>` : ''}
+      </div>
+    `).join('')}
+    <a class="all-slides-link" href="slides.html#${vis ? vis.slideNum : 1}">Swipe All 12 Visual Slides →</a>
+  `;
   document.getElementById('stuckBackdrop').classList.add('open');
 }
 
