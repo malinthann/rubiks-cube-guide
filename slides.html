@@ -107,9 +107,9 @@
     margin: 0 auto;
     padding: 14px 14px 92px 14px;
   }
-  .slide { display: none; animation: fadeIn 0.2s ease; }
+  .slide { display: none; }
   .slide.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .pseg, .btn { touch-action: manipulation; }
 
   .card {
     background: var(--surface);
@@ -672,7 +672,7 @@ function go(idx) {
     next.onclick = () => go(cur + 1);
   }
   history.replaceState(null, '', '#' + (cur + 1));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 }
 
 // Swipe left/right support on phone!

@@ -15,4 +15,4 @@
 
 ## Updating the guide
 
-Edit the lessons and template in `_src/`, the animations in `steps.js` and `tutor.js`, or the troubleshooting text in `fixes.js`. Run `node _src/build.js` and commit the generated HTML and [sitemap](https://malinthann.github.io/rubiks-cube-guide/sitemap.xml) with your source changes. The slide content lives in `slides.html`. The build updates its metadata, image descriptions and lesson links.
+Edit the lessons and template in `_src/`, the animations in `steps.js` and `tutor.js`, or the troubleshooting text in `fixes.js`. Run `node _src/build.js` and commit the generated HTML, `routes.js` and [sitemap](https://malinthann.github.io/rubiks-cube-guide/sitemap.xml) with your source changes. The slide content lives in `slides.html`. The build updates its metadata, image descriptions and lesson links.

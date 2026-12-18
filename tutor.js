@@ -147,7 +147,7 @@ function launchFixDemo(caseIdx) {
   closeStuckSheet();
   selectCase(caseIdx);
   if (getActiveCase().moves.length > 0) {
-    setTimeout(() => togglePlay(), 220);
+    playTimer = setTimeout(togglePlay, 220);
   }
 }
 
@@ -242,6 +242,7 @@ const SVG_REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 function getActiveCase() { return STEPS[curStep].cases[curCase]; }
 
 function resetCamera() {
+  requestDraw();
   const id = STEPS[curStep].id;
   const cObj = getActiveCase();
   // On Step 7 "What is Good?" explainer, show a straight front-top view so BOTH Front-Left (GOOD) and Front-Right (BAD) are crystal clear!
@@ -305,11 +306,11 @@ function updatePlayButton() {
   }
 }
 
-function stopPlayback() {
+function stopPlayback(updateButton = true) {
   isPlaying = false;
   clearTimeout(playTimer);
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  updatePlayButton();
+  if (voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (updateButton) updatePlayButton();
 }
 
 function renderCases() {
@@ -317,9 +318,16 @@ function renderCases() {
   const bar = document.getElementById('caseBar');
   if (cases.length <= 1) { bar.style.display = 'none'; return; }
   bar.style.display = 'flex';
-  bar.innerHTML = cases.map((c, i) =>
-    `<button type="button" class="seg-btn${i===curCase?' active':''}" onclick="selectCase(${i})">${c.label}</button>`
-  ).join('');
+  if (bar.dataset.step !== String(curStep)) {
+    bar.dataset.step = curStep;
+    bar.innerHTML = cases.map((c, i) =>
+      `<button type="button" class="seg-btn" onclick="selectCase(${i})">${c.label}</button>`
+    ).join('');
+  }
+  for (const [i, button] of Array.from(bar.children).entries()) {
+    button.classList.toggle('active', i === curCase);
+    button.setAttribute('aria-pressed', i === curCase);
+  }
 }
 
 function checkpoint() {
@@ -338,7 +346,7 @@ function renderDeck() {
   const cObj = getActiveCase();
   const total = cObj.moves.length;
   if (curStep === 5 && curCase === 1) {
-    document.getElementById('holdText').textContent = moveIndex >= 10 ? 'Matches at back and right' : moveIndex >= 8 ? 'Yellow on top' : cObj.overrideHold;
+    document.getElementById('holdText').textContent = moveIndex >= 10 ? STEPS[curStep].hold : moveIndex >= 8 ? 'Yellow on top' : cObj.overrideHold;
   }
   if (curStep === 6 && curCase === 3) {
     document.getElementById('holdText').textContent = moveIndex >= 9 ? 'Yellow on top' : cObj.overrideHold;
@@ -349,6 +357,8 @@ function renderDeck() {
   const strip = document.getElementById('seqStrip');
 
   if (cObj.infoOnly || total === 0) {
+    strip.replaceChildren();
+    delete strip.dataset.case;
     document.getElementById('moveIdx').textContent = '';
     document.getElementById('moveTitle').textContent = cObj.infoTitle || 'Quick fix';
     document.getElementById('moveSub').textContent = cObj.infoSub || '';
@@ -379,14 +389,19 @@ function renderDeck() {
     document.getElementById('moveGlyph').innerHTML = makeMoveGlyph(tok);
   }
 
-  strip.innerHTML = cObj.moves.map((t, i) => {
-    let cls = 'mchip';
-    if (i < moveIndex) cls += ' done';
-    else if (i === moveIndex && moveIndex < total) cls += ' now';
-    return `<button type="button" class="${cls}" onclick="jumpToMove(${i})">${i+1}. ${MOVE_DEFS[t].short}</button>`;
-  }).join('');
-  const nowChip = strip.querySelector('.mchip.now');
-  if (nowChip) nowChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  if (strip.dataset.case !== `${curStep}-${curCase}`) {
+    strip.dataset.case = `${curStep}-${curCase}`;
+    strip.innerHTML = cObj.moves.map((t, i) =>
+      `<button type="button" class="mchip" onclick="jumpToMove(${i})">${i+1}. ${MOVE_DEFS[t].short}</button>`
+    ).join('');
+  }
+  for (let i = 0; i < total; i++) {
+    strip.children[i].classList.toggle('done', i < moveIndex);
+    strip.children[i].classList.toggle('now', i === moveIndex);
+  }
+  // Only move the horizontal strip. scrollIntoView also scrolls the entire page.
+  if (moveIndex === 0) strip.scrollLeft = 0;
+  else if (moveIndex < total) revealTab(strip.children[moveIndex]);
 
   document.getElementById('btnPrevMove').disabled = (moveIndex === 0 && !anim);
   document.getElementById('btnNextMove').disabled = (moveIndex >= total && !anim);
@@ -394,7 +409,7 @@ function renderDeck() {
 }
 
 function selectCase(idx) {
-  stopPlayback();
+  stopPlayback(false);
   anim = null;
   confetti = [];
   curCase = idx;
@@ -402,7 +417,10 @@ function selectCase(idx) {
     const url = new URL(location.href);
     if (idx) url.searchParams.set('demo', idx);
     else url.searchParams.delete('demo');
-    if (url.href !== location.href) history.replaceState(null, '', url);
+    if (url.href !== location.href) {
+      // Rapid taps can exceed the browser's history write limit. Keep the controls usable.
+      try { history.replaceState(null, '', url); } catch {}
+    }
   }
   const st = STEPS[curStep];
   const cObj = getActiveCase();
@@ -410,7 +428,7 @@ function selectCase(idx) {
   const caseGoals = {
     3: [null, null, 'Hold the misplaced white corner at the <strong>bottom front-right</strong>. Do Righty once to lift it out.'],
     4: [null, null, 'Do <strong>Going right</strong> once to bring the stuck middle edge up to the top.'],
-    6: [null, 'Do Sune once. Turn the top to find two neighboring matches, then repeat Sune with them at <strong>back and right</strong>.',
+    6: [null, 'Do Sune. Turn the top to find two neighbors. Put them at <strong>back and right</strong> and repeat Sune.',
         'Turn the top a quarter turn at a time until two or four sides match.'],
     7: [null, 'Hold the good corner at the <strong>top front-left</strong>. Do Niklas once, then check all four corners.',
         'Start with one good corner at the <strong>top front-left</strong>. Repeat only if one still fits after round one.',
@@ -432,7 +450,7 @@ function selectCase(idx) {
 
 function replayCase() {
   selectCase(curCase);
-  setTimeout(() => togglePlay(), 140);
+  togglePlay();
 }
 
 function jumpToMove(targetIdx) {
@@ -442,10 +460,12 @@ function jumpToMove(targetIdx) {
   cubies = buildStartState(cObj);
   for (let i = 0; i < targetIdx; i++) applyMoveInstant(cubies, cObj.moves[i]);
   moveIndex = targetIdx;
+  requestDraw();
   renderDeck();
 }
 
 function startMoveAnim(tok, dir, onDone) {
+  requestDraw();
   const m = MOVE_DEFS[tok];
   const baseDur = Math.abs(m.angle) > 2 ? 540 : 400;
   if (dir === 1 && voiceOn) speakText(m.speak);
@@ -489,6 +509,7 @@ function stepBackward() {
 }
 
 function togglePlay() {
+  clearTimeout(playTimer);
   if (isPlaying) { stopPlayback(); return; }
   const cObj = getActiveCase();
   if (moveIndex >= cObj.moves.length) {
@@ -522,6 +543,7 @@ canvas.addEventListener('pointermove', e => {
   camYaw += (e.clientX - lastX) * 0.011;
   camPitch = Math.max(-1.25, Math.min(1.25, camPitch + (e.clientY - lastY) * 0.011));
   lastX = e.clientX; lastY = e.clientY;
+  requestDraw();
 });
 canvas.addEventListener('pointerup', () => { dragging = false; });
 canvas.addEventListener('pointercancel', () => { dragging = false; });
@@ -562,7 +584,19 @@ function drawRoundedQuad(pts, fill, stroke, lw) {
   if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
 }
 
+// Coalesce input events into one paint. Nothing runs while the cube is still.
+let framePending = false;
+function requestDraw() {
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(renderFrame);
+}
+window.addEventListener('resize', requestDraw);
+window.addEventListener('pageshow', requestDraw);
+if ('ResizeObserver' in window) new ResizeObserver(requestDraw).observe(canvas);
+
 function renderFrame(now) {
+  framePending = false;
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -583,11 +617,15 @@ function renderFrame(now) {
 
   let animAxis = null, animLayer = 0, animAngle = 0;
   if (anim) {
-    const t = Math.min(1, (now - anim.startTime) / anim.duration);
-    const m = MOVE_DEFS[anim.tok];
-    animAxis = m.axis; animLayer = m.layer;
-    animAngle = m.angle * easeInOutCubic(t);
-    if (t >= 1) anim.onDone();
+    const t = Math.max(0, (now - anim.startTime) / anim.duration);
+    if (t >= 1) {
+      // onDone commits the turn. Drawing the transform again would flash a double turn.
+      anim.onDone();
+    } else {
+      const m = MOVE_DEFS[anim.tok];
+      animAxis = m.axis; animLayer = m.layer;
+      animAngle = m.angle * easeInOutCubic(t);
+    }
   }
 
   const quads = [];
@@ -648,10 +686,10 @@ function renderFrame(now) {
   for (const q of quads) drawRoundedQuad(q.pts, q.fill, q.stroke, q.lw);
 
   // Glowing 3D directional arrow painted right over the active slice!
-  draw3DMoveArrow(now, w, h);
+  draw3DMoveArrow(w, h);
 
   // Floating 3D corner callout badges (e.g. ✓ GOOD vs ✕ BAD on Step 7!)
-  draw3DCornerBadges(now, w, h);
+  draw3DCornerBadges(w, h);
 
   if (confetti.length) {
     for (const p of confetti) {
@@ -666,7 +704,7 @@ function renderFrame(now) {
     }
     confetti = confetti.filter(p => p.life > 0);
   }
-  requestAnimationFrame(renderFrame);
+  if (anim || confetti.length) requestDraw();
 }
 
 /* ── 7. Glowing 3D Move Arrow Directly on the Cube ─────── */
@@ -712,7 +750,7 @@ function get3DArrowPath(tok) {
   return { pts, badge, color };
 }
 
-function draw3DMoveArrow(now, w, h) {
+function draw3DMoveArrow(w, h) {
   const cObj = getActiveCase();
   if (!cObj) return;
   const tok = anim ? (anim.dir === 1 ? anim.tok : null) : (moveIndex < cObj.moves.length ? cObj.moves[moveIndex] : null);
@@ -722,10 +760,9 @@ function draw3DMoveArrow(now, w, h) {
   if (pts.length < 2) return;
 
   const proj = pts.map(p => projectPoint(p, w, h));
-  const pulse = anim ? 0.95 : (0.82 + 0.18 * Math.sin(now * 0.0055));
 
   ctx.save();
-  ctx.globalAlpha = pulse;
+  ctx.globalAlpha = 0.95;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
@@ -783,10 +820,9 @@ function draw3DMoveArrow(now, w, h) {
   ctx.restore();
 }
 
-function draw3DCornerBadges(now, w, h) {
+function draw3DCornerBadges(w, h) {
   const cObj = getActiveCase();
   if (!cObj || !cObj.cornerBadges || anim || moveIndex % 8 !== 0) return;
-  const pulse = 1 + 0.045 * Math.sin(now * 0.005);
 
   for (const b of cObj.cornerBadges) {
     const [x, y, z] = b.pos;
@@ -797,7 +833,7 @@ function draw3DCornerBadges(now, w, h) {
     ctx.save();
     // Dashed glowing target ring right over the corner cubie
     ctx.beginPath();
-    ctx.arc(cPt.x, cPt.y, 26 * pulse, 0, Math.PI * 2);
+    ctx.arc(cPt.x, cPt.y, 26, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(255,255,255,0.92)';
     ctx.lineWidth = 5.5;
     ctx.stroke();
@@ -809,7 +845,7 @@ function draw3DCornerBadges(now, w, h) {
 
     // Connector stem
     ctx.beginPath();
-    ctx.moveTo(cPt.x, cPt.y - 26 * pulse);
+    ctx.moveTo(cPt.x, cPt.y - 26);
     ctx.lineTo(lPt.x, lPt.y + 11);
     ctx.strokeStyle = b.color;
     ctx.lineWidth = 2;
@@ -848,19 +884,107 @@ try {
   if (saved?.slowMode) toggleSlow();
 } catch {}
 
-// Preserve previously shared ?step= and ?demo= links.
-const params = new URLSearchParams(location.search);
-const oldStep = Number(params.get('step'));
-const tabs = document.querySelectorAll('#stepTabs a');
+// Real links still work on a cold load, with scripts disabled, and in a new tab.
+const tabs = [...document.querySelectorAll('#stepTabs a')];
+const homeURL = new URL('./', location.href);
+const routes = new Map();
+if (location.protocol.startsWith('http') && typeof TUTOR_ROUTES !== 'undefined') {
+  for (const [path, route] of Object.entries(TUTOR_ROUTES)) {
+    routes.set(new URL(path, homeURL).pathname, route);
+  }
+  routes.set(new URL('index.html', homeURL).pathname, TUTOR_ROUTES['']);
+}
+
+function revealTab(tab) {
+  // Keep the row still under the user's finger. Only scroll a clipped tab into view.
+  const bar = tab.parentElement;
+  const bounds = bar.getBoundingClientRect();
+  const item = tab.getBoundingClientRect();
+  if (item.left < bounds.left || item.right > bounds.right) {
+    bar.scrollLeft += item.left - bounds.left + (item.width - bounds.width) / 2;
+  }
+}
+
+function updateMetadata({data, width, height, alt}) {
+  document.title = data.name;
+  document.querySelector('link[rel="canonical"]').href = data.url;
+  document.querySelector('meta[name="description"]').content = data.description;
+  const og = {title:data.name, description:data.description, url:data.url, image:data.image,
+    'image:width':width, 'image:height':height, 'image:alt':alt};
+  for (const [key, value] of Object.entries(og)) {
+    document.querySelector(`meta[property="og:${key}"]`).content = value;
+  }
+  document.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify(data);
+}
+
+function demoFromURL(url) {
+  const demo = Number(url.searchParams.get('demo'));
+  return Number.isInteger(demo) && STEPS[curStep].cases[demo] ? demo : 0;
+}
+
+function showRoute(route, url) {
+  if (vidOpen) closeVideo();
+  if (document.getElementById('stuckBackdrop').classList.contains('open')) closeStuckSheet();
+  dragging = false;
+  curStep = route.id - 1;
+  document.body.dataset.step = route.id;
+  const step = STEPS[curStep];
+  tabs.forEach((tab, i) => {
+    tab.classList.toggle('active', i === curStep);
+    if (i === curStep) tab.setAttribute('aria-current', 'step');
+    else tab.removeAttribute('aria-current');
+  });
+  document.getElementById('stepTitle').textContent = route.heading;
+  document.getElementById('sheetTitle').textContent = step.title;
+  document.getElementById('sheetBody').innerHTML = route.guide ?? routes.get(tabs[0].pathname).guide;
+  document.querySelector('.bot-inner').innerHTML = route.bottom;
+  document.querySelector('.overview')?.remove();
+  if (route.overview) document.querySelector('.app').insertAdjacentHTML('beforeend', route.overview);
+  updateMetadata(route);
+  selectCase(demoFromURL(url));
+  revealTab(tabs[curStep]);
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href]');
+  if (!link || link.target || link.hasAttribute('download')) return;
+  const url = new URL(link.href);
+  const route = routes.get(url.pathname);
+  if (!route || url.origin !== location.origin || url.hash) return;
+  if (url.href === location.href) {
+    event.preventDefault();
+    return;
+  }
+  // If a browser refuses a history update, let the native link handle it.
+  try { history.pushState(null, '', url); } catch { return; }
+  event.preventDefault();
+  showRoute(route, url);
+  if (event.detail === 0) document.getElementById('stepTitle').focus({preventScroll:true});
+});
+
+window.addEventListener('popstate', () => {
+  const route = routes.get(location.pathname);
+  if (route) showRoute(route, new URL(location.href));
+});
+
+const initialURL = new URL(location.href);
+const oldStep = Number(initialURL.searchParams.get('step'));
 curStep = Number(document.body.dataset.step) - 1;
 if (Number.isInteger(oldStep) && tabs[oldStep - 1]) {
-  params.delete('step');
+  initialURL.searchParams.delete('step');
   const target = new URL(tabs[oldStep - 1].href);
-  target.search = params;
-  location.replace(target);
+  target.search = initialURL.search;
+  const route = routes.get(target.pathname);
+  if (route) {
+    history.replaceState(null, '', target);
+    showRoute(route, target);
+  } else {
+    location.replace(target);
+  }
 } else {
-  const demo = Number(params.get('demo'));
-  selectCase(Number.isInteger(demo) && STEPS[curStep].cases[demo] ? demo : 0);
-  tabs[curStep].scrollIntoView({ inline: 'center', block: 'nearest' });
-  requestAnimationFrame(renderFrame);
+  selectCase(demoFromURL(initialURL));
+  revealTab(tabs[curStep]);
 }

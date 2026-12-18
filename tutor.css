@@ -126,13 +126,12 @@
     white-space: nowrap;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.15s;
+    touch-action: manipulation;
   }
   .stab:hover { color: var(--ink); background: rgba(15, 23, 42, 0.04); }
   .stab.active {
     background: var(--ink);
     color: #ffffff;
-    font-weight: 700;
   }
 
   /* ── Main Content Column ────────────────────────────── */
@@ -162,6 +161,7 @@
     font-size: 0.9rem;
     color: var(--ink-2);
     font-weight: 400;
+    min-height: 2lh;
   }
   .step-goal strong { color: var(--ink); font-weight: 600; }
 
@@ -184,13 +184,12 @@
     border-radius: 10px;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.18s ease;
+    touch-action: manipulation;
     line-height: 1.25;
   }
   .seg-btn.active {
     background: var(--surface);
     color: var(--ink);
-    font-weight: 700;
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
   }
 
@@ -367,7 +366,6 @@
     white-space: nowrap;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.15s;
   }
   .mchip.done {
     background: var(--accent-soft);
@@ -671,6 +669,10 @@
   .move-idx, .sheet-sec-lbl { color: #14713a; }
   .guide-visual, .all-slides-link, .fix-card { flex-shrink: 0; }
   .sheet-backdrop:not(.open) { visibility: hidden; }
+  @media (scripting: enabled) {
+    .sheet-backdrop:not(.open) .sheet-body { display: none; }
+  }
+  .bnav, .mchip { touch-action: manipulation; }
   @media (max-width: 400px) {
     .icon-pill { padding: 0 8px; }
     .app { padding: 12px 12px 86px; gap: 10px; }
@@ -679,7 +681,12 @@
   }
   @media (max-width: 365px) {
     .icon-pill svg { display: none; }
-    .seg-btn { font-size: 0.75rem; }
+    .seg-btn { font-size: 0.75rem; padding-inline: 2px; }
+    .step-goal { min-height: 3lh; }
+    .step-header h1 { font-size: 1.23rem; }
+    .stage-tools { gap: 4px; right: 8px; }
+    .tool-btn { padding: 0 7px; }
+    .hold-tag { padding-inline: 8px; left: 8px; }
   }
 
   .brand, .stab, .bnav { text-decoration: none; }

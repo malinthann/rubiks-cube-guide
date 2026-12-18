@@ -34,7 +34,7 @@ const STEPS = [
   },
   {
     id: 3, pill: "3. White corners", title: "Solve the white corners",
-    goal: "Put a white corner above its two matching centers at the <strong>front-right</strong>. Repeat Righty until white faces down.",
+    goal: "Line up a white corner with its centers at <strong>front-right</strong>. Repeat Righty until white faces down.",
     check: "Check the bottom row on every side. Repeat for any unfinished corner.",
     hold: "Yellow on top", ytStart: 281, ytEnd: 530,
     cases: [
@@ -112,12 +112,12 @@ const STEPS = [
     id: 6, pill: "6. Sune", title: "Match the side colors",
     goal: "Turn only the top. Count how many top edges match the side centers. <strong>Four matches?</strong> Go to Step 7.",
     check: "Each top edge should match its side center.",
-    hold: "Matches at back and right", ytStart: 860, ytEnd: 972,
+    hold: "Match back + right", ytStart: 860, ytEnd: 972,
     cases: [
       { label: "Neighbors", cues: {"0": "Start Sune with yellow on top."}, mask: "align_cross", moves: ["R","U","R'","U","R","U2","R'","U"] },
       {
         label: "Opposite", cues: {"8": "Turn the top until two neighbors match.", "9": "Put the matches at back and right.", "10": "Repeat Sune."}, mask: "align_cross",
-        overrideHold: "Matches at front and back",
+        overrideHold: "Match front + back",
         moves: [
           "R","U","R'","U","R","U2","R'","U",
           "U'", "y'",
