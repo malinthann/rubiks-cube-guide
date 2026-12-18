@@ -1040,7 +1040,16 @@ const STEPS = [
     cases: [
       {
         label: "1. Dot → L", mask: "yellow_cross",
-        extraUndo: ["F","R","U","R'","U'","F'","F","R","U","R'","U'","F'"],
+        setup(st) {
+          // Flip all 4 top edges so ONLY the yellow center dot shows on top!
+          for (const c of st) {
+            if (c.pos[1] === 1 && (Math.abs(c.pos[0]) + Math.abs(c.pos[2]) === 1) && c.faces.length === 2) {
+              const tmp = c.faces[0].c;
+              c.faces[0].c = c.faces[1].c;
+              c.faces[1].c = tmp;
+            }
+          }
+        },
         moves: ["F","R","U","R'","U'","F'"],
         overrideHold: "Dot: Hold ANY way",
         customTitle: { 0: "Open Front (clockwise)", 1: "Righty Move (1/4): Right up", 2: "Righty Move (2/4): Top left", 3: "Righty Move (3/4): Right down", 4: "Righty Move (4/4): Top right", 5: "Close Front (back up)" }
