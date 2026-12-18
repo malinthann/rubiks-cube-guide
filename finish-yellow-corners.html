@@ -19,10 +19,11 @@
 <meta property="og:image:alt" content="Solved 3×3 Rubik’s Cube">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://malinthann.github.io/rubiks-cube-guide/finish-yellow-corners.html","name":"How to Twist the Last Yellow Corners on a 3×3 Rubik’s Cube","description":"Finish the last layer with Righty. Learn when to turn only the bottom, why the top looks mixed between corners and how to align the final row.","inLanguage":"en","image":"https://malinthann.github.io/rubiks-cube-guide/assets/step8_cube_solved.jpg","isPartOf":{"@type":"WebSite","name":"Cube Guide","url":"https://malinthann.github.io/rubiks-cube-guide/"},"about":{"@type":"Thing","name":"3×3 Rubik’s Cube"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cube Guide","item":"https://malinthann.github.io/rubiks-cube-guide/"},{"@type":"ListItem","position":2,"name":"How to Twist the Last Yellow Corners on a 3×3 Rubik’s Cube","item":"https://malinthann.github.io/rubiks-cube-guide/finish-yellow-corners.html"}]}}</script>
-<link rel="stylesheet" href="tutor.css?v=2">
-<script defer src="steps.js?v=2"></script>
-<script defer src="routes.js"></script>
-<script defer src="tutor.js?v=2"></script>
+<link rel="stylesheet" href="tutor.css?v=3">
+<script defer src="steps.js?v=3"></script>
+<script defer src="routes.js?v=3"></script>
+<script defer src="finish.js"></script>
+<script defer src="tutor.js?v=3"></script>
 </head>
 <body data-step="8">
 <header class="topbar">
@@ -65,8 +66,8 @@
 
 <main class="app">
   <div class="step-header">
-    <h1 id="stepTitle" tabindex="-1">Finish the yellow corners</h1>
-    <p class="step-goal" id="stepGoal">Repeat Righty at the <strong>bottom front-right</strong> until yellow faces down. Turn <strong>only the bottom</strong> between corners.</p>
+    <h1 id="stepTitle" tabindex="-1">Finish one corner at a time</h1>
+    <p class="step-goal" id="stepGoal">Flip <strong>white to the top</strong>. Put a corner with yellow facing sideways at the <strong>bottom front-right</strong>.</p>
   </div>
 
   <!-- Optional inline video drawer (toggled from top bar) -->
@@ -77,7 +78,7 @@
 
   <!-- 3D Studio Stage -->
   <div class="stage">
-    <canvas id="cubeCanvas" aria-label="3D cube demonstration for Finish the yellow corners"></canvas>
+    <canvas id="cubeCanvas" aria-label="3D cube demonstration for Finish one corner at a time"></canvas>
     <div class="hold-tag" id="holdTag">
       <span class="hold-dot"></span>
       <span id="holdText">White on top</span>
@@ -95,7 +96,8 @@
   </div>
 
   <!-- Unified Move & Playback Card -->
-  <section class="deck">
+  <section class="deck" id="finishDeck" aria-label="Step 8 coach" hidden></section>
+  <section class="deck" id="moveDeck">
     <div class="move-now">
       <div class="move-glyph" id="moveGlyph"></div>
       <div class="move-copy">
@@ -133,7 +135,7 @@
     <div class="sheet-grab"></div>
     <div class="sheet-hdr">
       <div>
-        <h2 id="sheetTitle">Finish the yellow corners</h2>
+        <h2 id="sheetTitle">Finish one corner at a time</h2>
       </div>
       <button type="button" class="sheet-close" onclick="closeStuckSheet()" aria-label="Close">×</button>
     </div>
@@ -143,12 +145,19 @@
         <ul class="instructions">
           <li>Flip the cube so white is on top. Hold a twisted yellow corner at the bottom front-right.</li>
           <li><strong>Righty</strong> · Right&nbsp;↑ · Top&nbsp;← · Right&nbsp;↓ · Top&nbsp;→</li>
-          <li>Do 2 or 4 full rounds until that corner shows yellow underneath. Finish each round, including the last top turn.</li>
-          <li>Keep the same front face. Turn only the bottom to bring the next twisted corner to the front-right. Repeat until yellow faces down everywhere, then turn the bottom to match the sides.</li>
+          <li>In <strong>My cube</strong>, choose where yellow faces. Tap <strong>One move</strong> to go at your pace, or <strong>Play 4</strong> for one round.</li>
+          <li><strong>Yellow on the right</strong> · 2 rounds. <strong>Yellow facing you</strong> · 4 rounds. Finish all four moves each time, even when the corner moves to the top.</li>
+          <li>When that sticker faces down, keep the same front face. Turn <strong>only the bottom</strong> to bring the next twisted corner to the front-right.</li>
+          <li>When the whole bottom is yellow, turn just that layer until the sides match their centers.</li>
         </ul>
       </div>
       <a class="all-slides-link" href="slides.html#11">View slides →</a>
       <h3 class="sheet-sec-lbl">Troubleshooting</h3>
+      <details class="fix-card">
+        <summary class="fix-q">My corner moved to the top</summary>
+        <div class="fix-a">Keep the same grip. After the next four moves, the corner comes back down. Leave the bottom still until that sticker faces down.</div>
+        <button type="button" class="fix-demo-btn" onclick="launchFixDemo(4)">▶ Show in 3D</button>
+      </details>
       <details class="fix-card">
         <summary class="fix-q">The top looks scrambled halfway through</summary>
         <div class="fix-a">Keep the same front face. Finish each Righty before checking yellow. The top comes back after the last corner.</div>

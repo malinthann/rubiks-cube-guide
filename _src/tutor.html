@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 {{head}}
-<link rel="stylesheet" href="tutor.css?v=2">
-<script defer src="steps.js?v=2"></script>
-<script defer src="routes.js"></script>
-<script defer src="tutor.js?v=2"></script>
+<link rel="stylesheet" href="tutor.css?v=3">
+<script defer src="steps.js?v=3"></script>
+<script defer src="routes.js?v=3"></script>
+<script defer src="finish.js"></script>
+<script defer src="tutor.js?v=3"></script>
 </head>
 <body data-step="{{id}}">
 <header class="topbar">
@@ -73,7 +74,8 @@
   </div>
 
   <!-- Unified Move & Playback Card -->
-  <section class="deck">
+  <section class="deck" id="finishDeck" aria-label="Step 8 coach" hidden></section>
+  <section class="deck" id="moveDeck">
     <div class="move-now">
       <div class="move-glyph" id="moveGlyph"></div>
       <div class="move-copy">

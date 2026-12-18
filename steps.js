@@ -187,13 +187,14 @@ const STEPS = [
     ]
   },
   {
-    id: 8, pill: "8. Finish", title: "Finish the yellow corners",
-    goal: "Repeat Righty at the <strong>bottom front-right</strong> until yellow faces down. Turn <strong>only the bottom</strong> between corners.",
+    id: 8, pill: "8. Finish", title: "Finish one corner at a time",
+    defaultCase: 4, caseOrder: [4, 0, 1, 2],
+    goal: "Flip <strong>white to the top</strong>. Put a corner with yellow facing sideways at the <strong>bottom front-right</strong>.",
     check: "All six faces should be one color each.",
     hold: "White on top", holdWarn: true, ytStart: 1078, ytEnd: 1266,
     cases: [
       {
-        label: "2 corners", cues: {"0": "Finish all four turns before checking yellow.", "8": "Bring the next twisted corner to front-right.", "9": "Keep going even if the top looks mixed.", "25": "Line up the bottom row."}, mask: "full_white_top",
+        label: "2 corners", mask: "full_white_top",
         moves: [
           "R","U","R'","U'","R","U","R'","U'",
           "D",
@@ -202,7 +203,7 @@ const STEPS = [
         ]
       },
       {
-        label: "3 corners", cues: {"0": "Finish all four turns before checking yellow.", "8": "Bring the second corner to front-right.", "17": "Bring the third corner to front-right.", "26": "Line up the bottom row.", "27": "Match each side to its center."}, mask: "full_white_top",
+        label: "3 corners", mask: "full_white_top",
         moves: [
           "R","U","R'","U'","R","U","R'","U'",
           "D",
@@ -213,7 +214,7 @@ const STEPS = [
         ]
       },
       {
-        label: "Align base", cues: {"0": "Match each side to its center."}, mask: "full_white_top",
+        label: "Align base", mask: "full_white_top",
         overrideHold: "White on top",
         moves: ["D"]
       },
@@ -233,7 +234,8 @@ const STEPS = [
         moves: [],
         infoTitle: "Check the other pieces first.",
         infoSub: "If everything else is solved, a single twist needs an assembly check. Don’t force the corner."
-      }
+      },
+      { label: "My cube", guided: true, mask: "full_white_top", moves: [] }
     ]
   }
 ];

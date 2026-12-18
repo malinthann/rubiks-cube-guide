@@ -43,6 +43,7 @@ const STUCK_GUIDES = {
     { q: "The cross or white layer changed", a: "Finish all eight turns. The top moves right, left, right, left. If a layer is still broken, return to the first unfinished step.", demo: 1 }
   ],
   8: [
+    { q: "My corner moved to the top", a: "Keep the same grip. After the next four moves, the corner comes back down. Leave the bottom still until that sticker faces down.", demo: 4 },
     { q: "The top looks scrambled halfway through", a: "Keep the same front face. Finish each Righty before checking yellow. The top comes back after the last corner.", demo: 1 },
     { q: "Three or four corners need turning", a: "Work on one at a time. When yellow faces down, turn only the bottom to bring the next corner to the front-right.", demo: 1 },
     { q: "Yellow is down but the sides don’t match", a: "Turn just the bottom until each row matches its center.", demo: 2 },

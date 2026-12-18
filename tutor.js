@@ -146,7 +146,7 @@ document.addEventListener('keydown', e => {
 function launchFixDemo(caseIdx) {
   closeStuckSheet();
   selectCase(caseIdx);
-  if (getActiveCase().moves.length > 0) {
+  if (!finish?.guided && getActiveCase().moves.length > 0) {
     playTimer = setTimeout(togglePlay, 220);
   }
 }
@@ -204,10 +204,10 @@ let camYaw = -0.58, camPitch = 0.44, confetti = [];
 const SVG_VOL_ON  = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
 const SVG_VOL_OFF = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
 
-function speakText(text) {
+function speakText(text, queue = false) {
   if (!voiceOn || !('speechSynthesis' in window) || !text) return;
   try {
-    window.speechSynthesis.cancel();
+    if (!queue) window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
     u.rate = slowMode ? 0.9 : 1.08;
@@ -226,7 +226,8 @@ function toggleVoice() {
     // Unlock iOS/Safari audio immediately on tap
     const cObj = getActiveCase();
     const tok = cObj.moves[moveIndex];
-    speakText(tok ? MOVE_DEFS[tok].speak : 'Voice on');
+    if (finish?.part && moveIndex === finish.part.end) speakText(finishPrompt());
+    else speakText(tok ? MOVE_DEFS[tok].speak : 'Voice on');
   } else if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
@@ -239,7 +240,9 @@ const SVG_PLAY  = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points=
 const SVG_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>';
 const SVG_REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
 
-function getActiveCase() { return STEPS[curStep].cases[curCase]; }
+function getActiveCase() {
+  return finish?.example ?? STEPS[curStep].cases[curCase];
+}
 
 function resetCamera() {
   requestDraw();
@@ -249,6 +252,11 @@ function resetCamera() {
   if (id === 7 && cObj && cObj.infoGlyph === 'goodbad') {
     camYaw = 0.0;
     camPitch = 0.48;
+    return;
+  }
+  if (finish?.guided || finishCheckDown()) {
+    camYaw = -0.68;
+    camPitch = finishCheckDown() ? -0.52 : 0.34;
     return;
   }
   camYaw = -0.58;
@@ -294,6 +302,7 @@ function buildStartState(cObj) {
 }
 
 function updatePlayButton() {
+  if (finish) { renderFinish(); return; }
   const b = document.getElementById('btnPlay');
   const total = getActiveCase().moves.length;
   b.classList.toggle('playing', isPlaying);
@@ -306,10 +315,10 @@ function updatePlayButton() {
   }
 }
 
-function stopPlayback(updateButton = true) {
+function stopPlayback(updateButton = true, keepVoice = false) {
   isPlaying = false;
   clearTimeout(playTimer);
-  if (voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (!keepVoice && voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
   if (updateButton) updatePlayButton();
 }
 
@@ -320,11 +329,13 @@ function renderCases() {
   bar.style.display = 'flex';
   if (bar.dataset.step !== String(curStep)) {
     bar.dataset.step = curStep;
-    bar.innerHTML = cases.map((c, i) =>
-      `<button type="button" class="seg-btn" onclick="selectCase(${i})">${c.label}</button>`
+    const order = STEPS[curStep].caseOrder || cases.map((_, i) => i);
+    bar.innerHTML = order.map(i =>
+      `<button type="button" class="seg-btn" data-case="${i}" onclick="selectCase(${i})">${cases[i].label}</button>`
     ).join('');
   }
-  for (const [i, button] of Array.from(bar.children).entries()) {
+  for (const button of bar.children) {
+    const i = Number(button.dataset.case);
     button.classList.toggle('active', i === curCase);
     button.setAttribute('aria-pressed', i === curCase);
   }
@@ -353,6 +364,9 @@ function renderDeck() {
   }
   document.getElementById('voiceBtn').hidden = !!cObj.infoOnly;
   document.getElementById('slowBtn').hidden = !!cObj.infoOnly;
+  document.getElementById('moveDeck').hidden = !!finish;
+  document.getElementById('finishDeck').hidden = !finish;
+  if (finish) { renderFinish(); return; }
   const controlsEl = document.querySelector('.controls');
   const strip = document.getElementById('seqStrip');
 
@@ -413,9 +427,10 @@ function selectCase(idx) {
   anim = null;
   confetti = [];
   curCase = idx;
+  finish = curStep === 7 ? makeFinish(STEPS[curStep].cases[idx]) : null;
   if (location.protocol.startsWith('http')) {
     const url = new URL(location.href);
-    if (idx) url.searchParams.set('demo', idx);
+    if (idx !== (STEPS[curStep].defaultCase ?? 0)) url.searchParams.set('demo', idx);
     else url.searchParams.delete('demo');
     if (url.href !== location.href) {
       // Rapid taps can exceed the browser's history write limit. Keep the controls usable.
@@ -443,6 +458,7 @@ function selectCase(idx) {
 
   cubies = buildStartState(cObj);
   moveIndex = 0;
+  if (finish?.guided) restoreCorner();
   resetCamera();
   renderCases();
   renderDeck();
@@ -474,7 +490,7 @@ function startMoveAnim(tok, dir, onDone) {
 }
 
 function stepForward(auto = false) {
-  if (anim) return;
+  if (anim || (finish && (!finish.part || moveIndex >= finish.part.end))) return;
   const cObj = getActiveCase();
   if (moveIndex >= cObj.moves.length) { stopPlayback(); return; }
   const tok = cObj.moves[moveIndex];
@@ -482,6 +498,7 @@ function stepForward(auto = false) {
     applyMoveInstant(cubies, tok);
     moveIndex++;
     anim = null;
+    if (finish && finishAfterMove()) return;
     renderDeck();
 
     if (moveIndex >= cObj.moves.length) {
@@ -512,6 +529,7 @@ function togglePlay() {
   clearTimeout(playTimer);
   if (isPlaying) { stopPlayback(); return; }
   const cObj = getActiveCase();
+  if (finish && (!finish.part || moveIndex >= finish.part.end)) return;
   if (moveIndex >= cObj.moves.length) {
     cubies = buildStartState(cObj);
     moveIndex = 0;
@@ -686,7 +704,8 @@ function renderFrame(now) {
   for (const q of quads) drawRoundedQuad(q.pts, q.fill, q.stroke, q.lw);
 
   // Glowing 3D directional arrow painted right over the active slice!
-  draw3DMoveArrow(w, h);
+  if (finish) drawFinishTarget(w, h);
+  if (!finish || (finish.part && moveIndex < finish.part.end)) draw3DMoveArrow(w, h);
 
   // Floating 3D corner callout badges (e.g. ✓ GOOD vs ✕ BAD on Step 7!)
   draw3DCornerBadges(w, h);
@@ -918,8 +937,9 @@ function updateMetadata({data, width, height, alt}) {
 }
 
 function demoFromURL(url) {
-  const demo = Number(url.searchParams.get('demo'));
-  return Number.isInteger(demo) && STEPS[curStep].cases[demo] ? demo : 0;
+  const step = STEPS[curStep];
+  const demo = Number(url.searchParams.get('demo') ?? step.defaultCase);
+  return Number.isInteger(demo) && step.cases[demo] ? demo : (step.defaultCase ?? 0);
 }
 
 function showRoute(route, url) {
@@ -954,6 +974,7 @@ document.addEventListener('click', event => {
   const url = new URL(link.href);
   const route = routes.get(url.pathname);
   if (!route || url.origin !== location.origin || url.hash) return;
+  if (curStep === 7 && link.matches('.bnav.next')) clearCorner();
   if (url.href === location.href) {
     event.preventDefault();
     return;

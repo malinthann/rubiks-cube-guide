@@ -709,3 +709,30 @@
     .sheet-backdrop:not(.open) { visibility: visible; position: static; opacity: 1; background: none; pointer-events: auto; }
     .sheet { max-height: none; transform: none; padding-bottom: 85px; }
   }
+
+  .deck[hidden], .tool-btn[hidden] { display: none; }
+  .finish-actions, .round-strip { display: flex; gap: 7px; }
+  .round-strip span {
+    flex: 1; text-align: center; padding: 6px 0; white-space: nowrap;
+    font-size: .77rem; font-weight: 650; border-radius: 8px;
+    color: var(--ink-2); background: var(--bg);
+  }
+  .round-strip .now { background: var(--ink); color: white; }
+  .round-strip .done { background: var(--accent-soft); color: var(--accent-ink); }
+  .finish-btn, .finish-link {
+    font: inherit; font-size: .88rem; font-weight: 650;
+    cursor: pointer; color: var(--ink); touch-action: manipulation;
+  }
+  .finish-btn {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    flex: 1; border: 1px solid var(--hairline); background: var(--surface-2);
+    min-height: 46px; border-radius: 12px; padding: 4px;
+  }
+  .finish-btn.primary { flex: 1.5; color: white; background: #15803d; }
+  .finish-btn:disabled { opacity: .5; cursor: default; }
+  .finish-link { border: none; background: transparent; color: #166534; font-size: .82rem; min-height: 30px; }
+  @media (max-width: 365px) {
+    .round-strip span, .finish-btn { font-size: .74rem; }
+    #finishDeck .move-glyph { width: 58px; }
+    #finishDeck .move-now { gap: 9px; }
+  }
