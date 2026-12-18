@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rubik's Cube Easy Guide — Formulas + Step Videos</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --blue: #2563eb;
+    --blue-soft: #dbeafe;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding-bottom: 48px;
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 10px 14px;
+    border-bottom: 3px solid #22c55e;
+  }
+  .topbar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+  .brand span { color: #fde047; }
+  .pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #22c55e;
+    color: #052e16;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 7px 13px;
+    border-radius: 99px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pdf-btn:active { transform: scale(0.97); }
+
+  .jump-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .jump-bar::-webkit-scrollbar { display: none; }
+  .jump-bar a {
+    text-decoration: none;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.1);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .jump-bar a:hover, .jump-bar a:active {
+    background: #22c55e;
+    color: #052e16;
+  }
+
+  /* Main Container */
+  .wrap {
+    max-width: 860px;
+    margin: 16px auto 0 auto;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .intro {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 15px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .intro strong { color: var(--ink); }
+
+  /* Step Cards */
+  .step {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-margin-top: 102px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .num {
+    background: #0f172a;
+    color: #fde047;
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 7px;
+    text-transform: uppercase;
+  }
+  .num.win { background: #16a34a; color: #fff; }
+  .step-head h2 {
+    font-size: 1.15rem;
+    font-weight: 900;
+  }
+  .yt-link {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--blue-soft);
+    padding: 4px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  .step-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  @media (min-width: 720px) {
+    .step-grid {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .vcard { width: 280px; flex-shrink: 0; }
+  }
+
+  /* Video Card (Lazy YouTube Embed with Exact Start & End) */
+  .vcard {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    aspect-ratio: 16 / 10;
+    position: relative;
+  }
+  .vthumb {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: #0f172a;
+    cursor: pointer;
+    position: relative;
+    display: block;
+  }
+  .vthumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.92;
+  }
+  .vplay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.22);
+  }
+  .vplay span {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(22, 163, 74, 0.95);
+    color: #fff;
+    font-size: 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+  }
+  .vbadge {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 7px;
+  }
+  .vcard iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .step-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .desc {
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+  .desc strong { color: var(--ink); }
+
+  /* Visual Move Strip */
+  .alg-label {
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: #15803d;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
+  }
+  .mrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .mchip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8fafc;
+    border: 1.4px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 5px 7px 4px 7px;
+    min-width: 64px;
+  }
+  .mchip span {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .note {
+    font-size: 0.87rem;
+    color: #334155;
+    background: #f8fafc;
+    border-left: 3.5px solid #22c55e;
+    padding: 8px 11px;
+    border-radius: 6px;
+  }
+  .note.warn {
+    background: #fef2f2;
+    border-left-color: #dc2626;
+    color: #7f1d1d;
+  }
+
+  .flow-line {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .pill {
+    background: var(--green-soft);
+    color: #14532d;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+  .pill.blue { background: var(--blue-soft); color: #1e3a8a; }
+  .pill.gray { background: #e2e8f0; color: #334155; }
+
+  .yflow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .yshape {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .yshape span {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #334155;
+  }
+  .yarr {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 14px;
+  }
+
+  footer {
+    max-width: 860px;
+    margin: 20px auto 0 auto;
+    padding: 0 14px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #64748b;
+  }
+  footer a { color: var(--blue); text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="brand">Rubik's Cube <span>Easy Guide</span></div>
+      <a class="pdf-btn" href="Rubiks_Cube_Easy_Formulas_Guide.pdf" target="_blank">📄 Print / Save PDF</a>
+    </div>
+    <nav class="jump-bar">
+      <a href="#s1">1. Daisy</a>
+      <a href="#s2">2. White Cross</a>
+      <a href="#s3">3. White Layer</a>
+      <a href="#s4">4. 2nd Layer</a>
+      <a href="#s5">5. Yellow Cross</a>
+      <a href="#s6">6. Sune</a>
+      <a href="#s7">7. Niklas</a>
+      <a href="#s8">8. Solve!</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    Based on <strong>SoupTimmy's "How to solve a Rubik's Cube In 2026"</strong>. Follow the <strong>green bar</strong> (which layer turns) and the <strong>arrow</strong> (direction). Tap any video thumbnail to watch that exact step right here!
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="step" id="s1">
+    <div class="step-head">
+      <span class="num">Step 1</span>
+      <h2>Make the Daisy</h2>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=iAa7_mDgjTw&t=0s" target="_blank">YouTube 0:00 ↗</a>
+    </div>
+    <div class="step-grid">
+      <div class="vcard" data-start="0" data-end="191">
+      <button class="vthumb" type="button" onclick="playStep(this, 0, 191)" aria-label="Play ▶ Play Step 1 (0:00 – 3:11)">
+        <img src="assets/step1_daisy.jpg" alt="▶ Play Step 1 (0:00 – 3:11)" loading="lazy"/>
+        <div class="vplay"><span>▶</span></div>
+        <div class="vbadge">▶ Play Step 1 (0:00 – 3:11)</div>
+      </button>
+    </div>
+      <div class="step-body">
+        <div class="desc">
+          Hold the <strong>Yellow center on TOP</strong> and bring <strong>4 white edges</strong> around it (ignore corners).<br/>
+          • <strong>Side:</strong> push UP<br/>
+          • <strong>Front:</strong> turn front once to the side, then UP<br/>
+          • <strong>Bottom:</strong> bring UP 2×
+        </div>
+        <div class="note">
+          <strong>Rule:</strong> Always turn the <strong>TOP layer</strong> to make a free space first so you never kick out another white edge.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="s2">
+    <div class="step-head">
+      <span class="num">Step 2</span>
+      <h2>Make the White Cross</h2>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=iAa7_mDgjTw&t=191s" target="_blank">YouTube 3:11 ↗</a>
+    </div>
+    <div class="step-grid">
+      <div class="vcard" data-start="191" data-end="281">
+      <button class="vthumb" type="button" onclick="playStep(this, 191, 281)" aria-label="Play ▶ Play Step 2 (3:11 – 4:41)">
+        <img src="assets/step2_white_cross.jpg" alt="▶ Play Step 2 (3:11 – 4:41)" loading="lazy"/>
+        <div class="vplay"><span>▶</span></div>
+        <div class="vbadge">▶ Play Step 2 (3:11 – 4:41)</div>
+      </button>
+    </div>
+      <div class="step-body">
+        <div class="desc">
+          Keep <strong>Yellow on TOP</strong>. Turn the top until a white petal's side color matches the front center (make sure white is on top), then flip that front face down <strong>2×</strong>. Repeat for all 4 sides.
+        </div>
+        <div>
+          <div class="alg-label">Flip Matched Petal Down</div>
+          <div class="mrow"><div class="mchip"><svg width="65" height="32" viewBox="0 0 78 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M43 14 A8.5 8.5 0 1 1 44 25.5" fill="none" stroke="#16a34a" stroke-width="3.3" stroke-linecap="round"/><polygon points="43,29 40,21.5 47,23.5" fill="#16a34a"/><text x="68" y="24" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d" font-family="system-ui, sans-serif">2×</text></svg><span>Front 2×</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="s3">
+    <div class="step-head">
+      <span class="num">Step 3</span>
+      <h2>Solve the White Layer</h2>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=iAa7_mDgjTw&t=281s" target="_blank">YouTube 4:41 ↗</a>
+    </div>
+    <div class="step-grid">
+      <div class="vcard" data-start="281" data-end="530">
+      <button class="vthumb" type="button" onclick="playStep(this, 281, 530)" aria-label="Play ▶ Play Step 3 (4:41 – 8:50)">
+        <img src="assets/step3_white_layer.jpg" alt="▶ Play Step 3 (4:41 – 8:50)" loading="lazy"/>
+        <div class="vplay"><span>▶</span></div>
+        <div class="vbadge">▶ Play Step 3 (4:41 – 8:50)</div>
+      </button>
+    </div>
+      <div class="step-body">
+        <div class="desc">
+          Keep <strong>Yellow on TOP</strong>. Find a white corner on top, <strong>sandwich it</strong> between its 2 matching centers (front-right), and repeat the <strong>Righty Move</strong> until it drops in!
+        </div>
+        <div>
+          <div class="alg-label">Righty Move (Repeat 1–5× • Also pops out a stuck bottom corner!)</div>
+          <div class="mrow"><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 31 V10 M43 16 L49 9 L55 16" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↑</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 8 V29 M43 23 L49 30 L55 23" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↓</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M40 19.5 H57 M51 13.5 L58 19.5 L51 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top →</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="s4">
+    <div class="step-head">
+      <span class="num">Step 4</span>
+      <h2>Solve the 2nd Layer</h2>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=iAa7_mDgjTw&t=530s" target="_blank">YouTube 8:50 ↗</a>
+    </div>
+    <div class="step-grid">
+      <div class="vcard" data-start="530" data-end="761">
+      <button class="vthumb" type="button" onclick="playStep(this, 530, 761)" aria-label="Play ▶ Play Step 4 (8:50 – 12:41)">
+        <img src="assets/step4_second_layer.jpg" alt="▶ Play Step 4 (8:50 – 12:41)" loading="lazy"/>
+        <div class="vplay"><span>▶</span></div>
+        <div class="vbadge">▶ Play Step 4 (8:50 – 12:41)</div>
+      </button>
+    </div>
+      <div class="step-body">
+        <div class="desc">
+          Find a top edge with <strong>NO yellow</strong> and match its front color to the center. Check if its top color goes <strong>Right</strong> or <strong>Left</strong>:
+        </div>
+        <div class="flow-line">
+          <strong>Going Right:</strong>
+          <span class="pill">Top ←</span> → <span class="pill">Righty</span> → <span class="pill gray">Rotate Left</span> → <span class="pill blue">Lefty</span>
+        </div>
+        <div class="flow-line">
+          <strong>Going Left:</strong>
+          <span class="pill blue">Top →</span> → <span class="pill blue">Lefty</span> → <span class="pill gray">Rotate Right</span> → <span class="pill">Righty</span>
+        </div>
+        <div>
+          <div class="alg-label" style="color:#1d4ed8;">Lefty Move (Exact mirror of Righty)</div>
+          <div class="mrow"><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M49 31 V10 M43 16 L49 9 L55 16" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Left ↑</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M40 19.5 H57 M51 13.5 L58 19.5 L51 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top →</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M49 8 V29 M43 23 L49 30 L55 23" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Left ↓</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div></div>
+        </div>
+        <div class="note">
+          <strong>Stuck edge?</strong> Hold the unsolved middle edge on your <strong>right</strong> and run <strong>Going Right</strong> with any top piece to pop it out.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" id="s5">
+    <div class="step-head">
+      <span class="num">Step 5</span>
+      <h2>Make the Yellow Cross</h2>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=iAa7_mDgjTw&t=761s" target="_blank">YouTube 12:41 ↗</a>
+    </div>
+    <div class="step-grid">
+      <div class="vcard" data-start="761" data-end="860">
+      <button class="vthumb" type="button" onclick="playStep(this, 761, 860)" aria-label="Play ▶ Play Step 5 (12:41 – 14:20)">
+        <img src="assets/step5_yellow_cross.jpg" alt="▶ Play Step 5 (12:41 – 14:20)" loading="lazy"/>
+        <div class="vplay"><span>▶</span></div>
+        <div class="vbadge">▶ Play Step 5 (12:41 – 14:20)</div>
+      </button>
+    </div>
+      <div class="step-body">
+        <div class="yflow">
+          <div class="yshape"><svg width="40" height="40" viewBox="0 0 39 39" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="39" height="39" rx="4" fill="#1e293b"/><rect x="2" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="14" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="26" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="2" y="14" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="14" y="14" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="26" y="14" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="2" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="14" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="26" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/></svg><span>Dot (Any)</span></div>
+          <span class="yarr">→</span>
+          <div class="yshape"><svg width="40" height="40" viewBox="0 0 39 39" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="39" height="39" rx="4" fill="#1e293b"/><rect x="2" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="14" y="2" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="26" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="2" y="14" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="14" y="14" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="26" y="14" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="2" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="14" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="26" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/></svg><span>L (Top-Left)</span></div>
+          <span class="yarr">→</span>
+          <div class="yshape"><svg width="40" height="40" viewBox="0 0 39 39" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="39" height="39" rx="4" fill="#1e293b"/><rect x="2" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="14" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="26" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="2" y="14" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="14" y="14" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="26" y="14" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="2" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="14" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="26" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/></svg><span>Line (Flat)</span></div>
+          <span class="yarr">→</span>
+          <div class="yshape"><svg width="40" height="40" viewBox="0 0 39 39" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="39" height="39" rx="4" fill="#1e293b"/><rect x="2" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="14" y="2" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="26" y="2" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="2" y="14" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="14" y="14" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="26" y="14" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="2" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><rect x="14" y="26" width="10.5" height="10.5" rx="1.8" fill="#fde047" stroke="#334155" stroke-width="0.8"/><rect x="26" y="26" width="10.5" height="10.5" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/></svg><span>Cross!</span></div>
+        </div>
+        <div>
+          <div class="alg-label">Front ↻ + Righty Move + Front ↺ (Ignore corners!)</div>
+          <div class="mrow"><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M43 14 A8.5 8.5 0 1 1 44 25.5" fill="none" stroke="#16a34a" stroke-width="3.3" stroke-linecap="round"/><polygon points="43,29 40,21.5 47,23.5" fill="#16a34a"/></svg><span>Front ↻</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 31 V10 M43 16 L49 9 L55 16" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↑</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 8 V29 M43 23 L49 30 L55 23" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↓</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M40 19.5 H57 M51 13.5 L58 19.5 L51 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top →</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M55 14 A8.5 8.5 0 1 0 54 25.5" fill="none" stroke="#16a34a" stroke-width="3.3" stroke-linecap="round"/><polygon points="55,29 58,21.5 51,23.5" fill="#16a34a"/></svg><span>Front ↺</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" id="s6">
+    <div class="step-head">
+      <span class="num">Step 6</span>
+      <h2>Align Yellow Cross — Sune</h2>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=iAa7_mDgjTw&t=860s" target="_blank">YouTube 14:20 ↗</a>
+    </div>
+    <div class="step-grid">
+      <div class="vcard" data-start="860" data-end="972">
+      <button class="vthumb" type="button" onclick="playStep(this, 860, 972)" aria-label="Play ▶ Play Step 6 (14:20 – 16:12)">
+        <img src="assets/step6_sune_aligned.jpg" alt="▶ Play Step 6 (14:20 – 16:12)" loading="lazy"/>
+        <div class="vplay"><span>▶</span></div>
+        <div class="vbadge">▶ Play Step 6 (14:20 – 16:12)</div>
+      </button>
+    </div>
+      <div class="step-body">
+        <div class="desc">
+          Turn top to match 2 cross edges to their centers:<br/>
+          • <strong>Opposite:</strong> hold on <strong>Front &amp; Back</strong> → Sune → turn top to get 2 next to each other.<br/>
+          • <strong>Next to each other:</strong> hold on <strong>Back &amp; Right</strong> → Sune → all 4 match!
+        </div>
+        <div>
+          <div class="alg-label">Sune Algorithm ("Finish the cube SOON!")</div>
+          <div class="mrow"><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 31 V10 M43 16 L49 9 L55 16" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↑</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 8 V29 M43 23 L49 30 L55 23" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↓</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 31 V10 M43 16 L49 9 L55 16" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↑</span></div><div class="mchip"><svg width="65" height="32" viewBox="0 0 78 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="24" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d" font-family="system-ui, sans-serif">2×</text></svg><span>Top ← 2×</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 8 V29 M43 23 L49 30 L55 23" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↓</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" id="s7">
+    <div class="step-head">
+      <span class="num">Step 7</span>
+      <h2>Make All Good Corners — Niklas</h2>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=iAa7_mDgjTw&t=972s" target="_blank">YouTube 16:12 ↗</a>
+    </div>
+    <div class="step-grid">
+      <div class="vcard" data-start="972" data-end="1078">
+      <button class="vthumb" type="button" onclick="playStep(this, 972, 1078)" aria-label="Play ▶ Play Step 7 (16:12 – 17:58)">
+        <img src="assets/step7_good_corner.jpg" alt="▶ Play Step 7 (16:12 – 17:58)" loading="lazy"/>
+        <div class="vplay"><span>▶</span></div>
+        <div class="vbadge">▶ Play Step 7 (16:12 – 17:58)</div>
+      </button>
+    </div>
+      <div class="step-body">
+        <div class="desc">
+          A <strong>Good Corner</strong> sits between its 3 matching center colors (even if twisted).<br/>
+          • Put <strong>1 Good Corner on Front-Left</strong> → do <strong>Niklas</strong> (1–2×) until all 4 are good.<br/>
+          • <strong>0 Good Corners?</strong> Do Niklas once from anywhere → now you'll have 1!
+        </div>
+        <div>
+          <div class="alg-label">Niklas Algorithm</div>
+          <div class="mrow"><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 31 V10 M43 16 L49 9 L55 16" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↑</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M40 19.5 H57 M51 13.5 L58 19.5 L51 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top →</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M49 31 V10 M43 16 L49 9 L55 16" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Left ↑</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 8 V29 M43 23 L49 30 L55 23" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↓</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M40 19.5 H57 M51 13.5 L58 19.5 L51 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top →</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M49 8 V29 M43 23 L49 30 L55 23" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Left ↓</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" id="s8">
+    <div class="step-head">
+      <span class="num win">Step 8</span>
+      <h2>Solve the Cube! 🎉</h2>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=iAa7_mDgjTw&t=1078s" target="_blank">YouTube 17:58 ↗</a>
+    </div>
+    <div class="step-grid">
+      <div class="vcard" data-start="1078" data-end="1266">
+      <button class="vthumb" type="button" onclick="playStep(this, 1078, 1266)" aria-label="Play ▶ Play Step 8 (17:58 – End)">
+        <img src="assets/step8_cube_solved.jpg" alt="▶ Play Step 8 (17:58 – End)" loading="lazy"/>
+        <div class="vplay"><span>▶</span></div>
+        <div class="vbadge">▶ Play Step 8 (17:58 – End)</div>
+      </button>
+    </div>
+      <div class="step-body">
+        <div class="desc">
+          <strong>1. Flip cube upside down</strong> so <strong>WHITE is on TOP</strong>. Hold an unsolved yellow corner at <strong>Bottom-Right</strong>.<br/>
+          <strong>2. Repeat ALL 4 moves of Righty Move</strong> (2× or 4×) until yellow faces down.<br/>
+          <strong>3. Turn ONLY the Bottom layer</strong> to bring the next unsolved corner to Bottom-Right, and repeat!
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="mrow"><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 31 V10 M43 16 L49 9 L55 16" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↑</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M58 19.5 H41 M47 13.5 L40 19.5 L47 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top ←</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M49 8 V29 M43 23 L49 30 L55 23" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Right ↓</span></div><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><path d="M40 19.5 H57 M51 13.5 L58 19.5 L51 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top →</span></div></div>
+          <span style="font-size:1.25rem;font-weight:900;color:#16a34a;">→</span>
+          <div class="mrow"><div class="mchip"><svg width="53" height="32" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><rect x="3.0" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="3.0" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="14.1" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="25.2" y="14.1" width="9.5" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/><rect x="3.0" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="14.1" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><rect x="25.2" y="25.2" width="9.5" height="9.5" rx="1.8" fill="#22c55e" stroke="#15803d" stroke-width="1"/><path d="M40 19.5 H57 M51 13.5 L58 19.5 L51 25.5" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bottom</span></div></div>
+        </div>
+        <div class="note warn">
+          <strong>DO NOT rotate the whole cube</strong> between corners — only turn the bottom layer! (Always finish all 4 moves of Righty!)
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Tutorial by <a href="https://www.youtube.com/watch?v=iAa7_mDgjTw" target="_blank">SoupTimmy (YouTube)</a> •
+  <a href="Rubiks_Cube_Easy_Formulas_Guide.pdf" target="_blank">Download 2-Page Printable PDF</a>
+</footer>
+
+<script>
+function playStep(btn, start, end) {
+  const card = btn.closest('.vcard');
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://www.youtube-nocookie.com/embed/iAa7_mDgjTw?start=${start}&end=${end}&autoplay=1&playsinline=1&rel=0`;
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  iframe.allowFullscreen = true;
+  card.innerHTML = '';
+  card.appendChild(iframe);
+}
+</script>
+</body>
+</html>
