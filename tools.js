@@ -25,13 +25,15 @@ function setting(k, v) {
   if (k === 'click' && v) playClick();
 }
 function openTools() {
+  const stepCoach = curStep >= 3 && curStep <= 6 ? button('My cube · ' + STEPS[curStep].pill, 'coach()', true) : '';
   panelPage(
     'Tools',
-    row(
-      button('Rescue', 'rescueMenu()'),
-      button('Practice', 'practiceMenu()'),
-      button('Timer', 'timerMenu()'),
-    ) +
+    stepCoach +
+      row(
+        button('Rescue', 'rescueMenu()'),
+        button('Practice', 'practiceMenu()'),
+        button('Timer', 'timerMenu()'),
+      ) +
       '<h3>Seconds per move</h3>' +
       row(
         ...[0, 1, 2, 3].map((n) =>

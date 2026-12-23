@@ -205,8 +205,7 @@ function renderCases() {
   if (bar.dataset.step !== String(curStep)) {
     bar.dataset.step = curStep;
     const order = STEPS[curStep].caseOrder || cases.map((_, i) => i);
-    const mine=curStep>=3&&curStep<=6?'<button class="seg-btn mine" onclick="coach()">My cube</button>':'';
-    bar.innerHTML = mine + order.map(i =>
+    bar.innerHTML = order.map(i =>
       `<button type="button" class="seg-btn" data-case="${i}" onclick="selectCase(${i})">${cases[i].label}</button>`
     ).join('');
   }
@@ -322,7 +321,8 @@ function selectCase(idx) {
     4: [null, null, 'Do <strong>Going right</strong> once to bring the stuck middle edge up to the top.'],
     6: [null, 'Do Sune. Turn the top to find two neighbors. Put them at <strong>back and right</strong> and repeat Sune.',
         'Turn the top a quarter turn at a time until two or four sides match.'],
-    7: [null, 'Hold the good corner at the <strong>top front-left</strong>. Do Niklas once, then check all four corners.',
+    7: ['Ignore yellow. Do the corner’s <strong>other two colors</strong> match the two side centers below it, in either order?',
+        'Hold the good corner at the <strong>top front-left</strong>. Do Niklas once, then check all four corners.',
         'Start with one good corner at the <strong>top front-left</strong>. Repeat only if one still fits after round one.',
         'Do Niklas once with yellow on top. Bring the new good corner to the <strong>top front-left</strong> and repeat.'],
     8: [null, null, 'Once yellow faces down, turn <strong>only the bottom</strong> until the sides match.',

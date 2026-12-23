@@ -23,11 +23,18 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
   const path = req.url.slice(self.registration.scope.length).split('?')[0] || 'index.html';
   if (!files.includes(path)) return;
+  const isCode = /\.(html|js|css)$/.test(path);
   event.respondWith(
     (async () => {
-      const cached = await (await caches.open(cacheName)).match(path);
-      // HTML and its scripts come from one complete build, even during updates.
-      return cached || fetch(req);
+      const cache = await caches.open(cacheName);
+      if (isCode) {
+        try {
+          const fresh = await fetch(req);
+          if (fresh.ok) cache.put(path, fresh.clone());
+          return fresh;
+        } catch {}
+      }
+      return (await cache.match(path)) || fetch(req);
     })(),
   );
 });

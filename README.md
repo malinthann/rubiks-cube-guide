@@ -19,7 +19,7 @@ Edit the lessons and template in `_src/`, the animations in `steps.js` and `tuto
 
 ## Using the coach
 
-Choose **My cube** on Steps 4–7. Use **Tools → Rescue** to copy all six faces of a standard 3×3. For the side faces keep yellow above. For yellow keep blue above, and for white keep green above. Rescue checks the pieces, plans beginner moves locally, and pauses between groups. Resume a rescue in the same browser tab.
+Use **Tools → My cube** on Steps 4–7 for guided color pickers, or **Tools → Rescue** to copy all six faces of a standard 3×3. For the side faces keep yellow above. For yellow keep blue above, and for white keep green above. Rescue checks the pieces, plans beginner moves locally, and pauses between groups. Resume a rescue in the same browser tab.
 
 **Tools** also includes practice, timing, color letters, playback settings and offline installation. The microphone starts only on request and browser speech recognition may require internet. Timer records and preferences stay in this browser. Share cards are created locally.
 

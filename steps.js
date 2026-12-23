@@ -81,7 +81,7 @@ const STEPS = [
     hold: "Yellow on top", ytStart: 761, ytEnd: 860,
     cases: [
       {
-        label: "Dot", cues: {"1": "Start Righty.", "5": "Undo the first front turn."}, mask: "yellow_cross",
+        label: "Dot", cues: {"0": "Open the front.", "1": "Start Righty.", "5": "Close the front."}, mask: "yellow_cross",
         setup(st) {
           // Flip all 4 top edges so ONLY the yellow center dot shows on top!
           for (const c of st) {
@@ -96,13 +96,13 @@ const STEPS = [
         overrideHold: "Yellow on top"
       },
       {
-        label: "L shape", cues: {"1": "Start Righty.", "5": "Undo the first front turn."}, mask: "yellow_cross",
+        label: "L shape", cues: {"0": "Open the front.", "1": "Start Righty.", "5": "Close the front."}, mask: "yellow_cross",
         extraUndo: ["F","R","U","R'","U'","F'"],
         moves: ["F","R","U","R'","U'","F'"],
         overrideHold: "Back and left"
       },
       {
-        label: "Line", cues: {"1": "Start Righty.", "5": "Undo the first front turn."}, mask: "yellow_cross",
+        label: "Line", cues: {"0": "Open the front.", "1": "Start Righty.", "5": "Close the front."}, mask: "yellow_cross",
         moves: ["F","R","U","R'","U'","F'"],
         overrideHold: "Line across"
       }
@@ -134,12 +134,13 @@ const STEPS = [
   },
   {
     id: 7, pill: "7. Niklas", title: "Place the corners",
-    goal: "Ignore yellow. Do the corner’s <strong>other two colors</strong> match the two side centers below it, in either order?",
+    defaultCase: 1, caseOrder: [1, 2, 3, 0],
+    goal: "Hold a good corner at <strong>front-left</strong> (other two colors match the walls below). Repeat Niklas until all four fit.",
     check: "All four fit? Go to Step 8. If only one fits, keep it at front-left and repeat once.",
     hold: "Yellow on top", ytStart: 972, ytEnd: 1078,
     cases: [
       {
-        label: "Compare", mask: "full",
+        label: "Good vs bad", mask: "full",
         overrideHold: "Yellow on top",
         infoOnly: true,
         cornerBadges: [
@@ -163,7 +164,7 @@ const STEPS = [
         infoSub: "Red and green fit on the left. Blue doesn’t belong on the right. If all four fit, go to Step 8.",
       },
       {
-        label: "1 good", mask: "full",
+        label: "1 good", cues: {"0": "Good corner at front-left. Top alternates right, left, right, left."}, mask: "full",
         cornerBadges: [{ pos: [-1, 1, 1], text: "✓ GOOD", color: "#16a34a" }],
         moves: ["R","U'","L'","U","R'","U'","L","U"]
       },
@@ -189,7 +190,7 @@ const STEPS = [
   {
     id: 8, pill: "8. Finish", title: "Finish the yellow corners",
     caseOrder: [0, 1, 2],
-    goal: "Flip <strong>white to the top</strong>. Repeat Righty at the <strong>bottom front-right</strong> until yellow faces down, then turn <strong>only the bottom</strong> for the next corner.",
+    goal: "Flip <strong>white on top</strong>. Repeat Righty at <strong>front-right</strong>, then turn <strong>only the bottom</strong>.",
     check: "All six faces should be one color each.",
     hold: "White on top", holdWarn: true, ytStart: 1078, ytEnd: 1266,
     cases: [
