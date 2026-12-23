@@ -3,7 +3,7 @@
 const fs = require('node:fs'),
   vm = require('node:vm'),
   assert = require('node:assert/strict');
-const src = ['cube', 'steps', 'rescue', 'finish', 'coach']
+const src = ['cube', 'steps', 'rescue', 'coach']
   .map((f) => fs.readFileSync(f + '.js', 'utf8'))
   .join('\n');
 const context = vm.createContext({ document: { getElementById() {} }, structuredClone, assert, console });

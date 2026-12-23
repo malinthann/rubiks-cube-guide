@@ -187,14 +187,25 @@ const STEPS = [
     ]
   },
   {
-    id: 8, pill: "8. Finish", title: "Finish one corner at a time",
-    defaultCase: 4, caseOrder: [4, 0, 1, 2],
-    goal: "Flip <strong>white to the top</strong>. Put a corner with yellow facing sideways at the <strong>bottom front-right</strong>.",
+    id: 8, pill: "8. Finish", title: "Finish the yellow corners",
+    caseOrder: [0, 1, 2],
+    goal: "Flip <strong>white to the top</strong>. Repeat Righty at the <strong>bottom front-right</strong> until yellow faces down, then turn <strong>only the bottom</strong> for the next corner.",
     check: "All six faces should be one color each.",
     hold: "White on top", holdWarn: true, ytStart: 1078, ytEnd: 1266,
     cases: [
       {
-        label: "2 corners", mask: "full_white_top",
+        label: "2 corners",
+        cues: {
+          "0": "Corner 1 · Righty (1 of 2). Finish all four moves.",
+          "4": "Corner 1 · Righty (2 of 2) — yellow goes underneath.",
+          "8": "Yellow is down! Keep the same front face and turn only the bottom.",
+          "9": "Corner 2 · Righty (1 of 4). Ignore the scrambled top.",
+          "13": "Corner 2 · Righty (2 of 4). Keep the same grip.",
+          "17": "Corner 2 · Righty (3 of 4). Keep going.",
+          "21": "Corner 2 · Righty (4 of 4) — yellow goes underneath.",
+          "25": "Turn only the bottom to match the sides."
+        },
+        mask: "full_white_top",
         moves: [
           "R","U","R'","U'","R","U","R'","U'",
           "D",
@@ -203,7 +214,20 @@ const STEPS = [
         ]
       },
       {
-        label: "3 corners", mask: "full_white_top",
+        label: "3 corners",
+        cues: {
+          "0": "Corner 1 · Righty (1 of 2). Finish all four moves.",
+          "4": "Corner 1 · Righty (2 of 2) — yellow goes underneath.",
+          "8": "Keep the same front face. Turn only the bottom for corner 2.",
+          "9": "Corner 2 · Righty (1 of 2). Ignore the scrambled top.",
+          "13": "Corner 2 · Righty (2 of 2) — yellow goes underneath.",
+          "17": "Keep the same front face. Turn only the bottom for corner 3.",
+          "18": "Corner 3 · Righty (1 of 2).",
+          "22": "Corner 3 · Righty (2 of 2) — yellow goes underneath.",
+          "26": "Turn only the bottom to match the sides.",
+          "27": "One more bottom turn to finish."
+        },
+        mask: "full_white_top",
         moves: [
           "R","U","R'","U'","R","U","R'","U'",
           "D",
@@ -214,7 +238,9 @@ const STEPS = [
         ]
       },
       {
-        label: "Align base", mask: "full_white_top",
+        label: "Align base",
+        cues: {"0": "Turn only the bottom until each side matches its center."},
+        mask: "full_white_top",
         overrideHold: "White on top",
         moves: ["D"]
       },
@@ -234,8 +260,7 @@ const STEPS = [
         moves: [],
         infoTitle: "Check the other pieces first.",
         infoSub: "If everything else is solved, a single twist needs an assembly check. Don’t force the corner."
-      },
-      { label: "My cube", guided: true, mask: "full_white_top", moves: [] }
+      }
     ]
   }
 ];

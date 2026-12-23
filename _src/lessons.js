@@ -103,7 +103,6 @@ module.exports = [
     instructions: [
       'Flip the cube so white is on top. Hold a twisted yellow corner at the bottom front-right.',
       righty,
-      'In <strong>My cube</strong>, choose where yellow faces. Tap <strong>One move</strong> to go at your pace, or <strong>Play 4</strong> for one round.',
       '<strong>Yellow on the right</strong> · 2 rounds. <strong>Yellow facing you</strong> · 4 rounds. Finish all four moves each time, even when the corner moves to the top.',
       'When that sticker faces down, keep the same front face. Turn <strong>only the bottom</strong> to bring the next twisted corner to the front-right.',
       'When the whole bottom is yellow, turn just that layer until the sides match their centers.'

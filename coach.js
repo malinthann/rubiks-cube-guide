@@ -4,6 +4,9 @@ const panel = el('tools');
 const content = el('toolBody');
 let run = null,
   picks;
+function finishButton(label, action, primary = false, disabled = false) {
+  return `<button type="button" class="finish-btn${primary ? ' primary' : ''}" onclick="${action}"${disabled ? ' disabled' : ''}>${label}</button>`;
+}
 const button = (label, action, active = false, off = false) =>
   finishButton(label, action.replaceAll('"', '&quot;'), active, off);
 const row = (...buttons) => '<div class="finish-actions">' + buttons.join('') + '</div>';
@@ -367,7 +370,6 @@ function beginRun(mode, state, parts, end = '', level = '') {
   panel.close();
   closeVideo();
   stopPlayback(false);
-  finish = null;
   anim = null;
   confetti = [];
   if (mode === 'rescue') rescueStart = encodeFaces(state);

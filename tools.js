@@ -68,15 +68,8 @@ function setFront(c) {
   if (!run) {
     const idx = moveIndex;
     anim = null;
-    if (!finish) {
-      selectCase(curCase);
-      if (idx) jumpToMove(idx);
-    } else if (!finish.guided) jumpToMove(idx);
-    else {
-      cubies = buildStartState(finish.example);
-      turns(cubies, finish.example.moves.slice(0, moveIndex));
-      requestDraw();
-    }
+    selectCase(curCase);
+    if (idx) jumpToMove(idx);
   }
   openTools();
 }
@@ -193,21 +186,15 @@ function command(text) {
   }
   if (!['next', 'back', 'repeat'].includes(text)) return;
   stopPlayback();
-  const min = finish?.part?.start || 0;
   if (text === 'next') {
-    if (finish?.part && moveIndex === finish.part.end) {
-      nextPart();
-      return;
-    }
     if (run && moveIndex === run.part.moves.length) {
       advancePart();
       return;
     }
     stepForward();
-  } else if (moveIndex > min) {
+  } else if (moveIndex > 0) {
     if (text === 'back') {
       stepBackward();
-      if (finish) resetCamera();
     } else {
       jumpToMove(moveIndex - 1);
       resetCamera();

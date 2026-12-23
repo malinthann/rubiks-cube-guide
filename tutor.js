@@ -23,7 +23,7 @@ function launchFixDemo(caseIdx) {
   closeStuckSheet();
   if(run?.part.step && run.part.step!==curStep+1)tabs[run.part.step-1].click();
   selectCase(caseIdx);
-  if (!finish?.guided && getActiveCase().moves.length > 0) {
+  if (getActiveCase().moves.length > 0) {
     playTimer = setTimeout(togglePlay, 220);
   }
 }
@@ -104,8 +104,7 @@ function toggleVoice() {
     // Unlock iOS/Safari audio immediately on tap
     const cObj = getActiveCase();
     const tok = cObj.moves[moveIndex];
-    if (finish?.part && moveIndex === finish.part.end) speakText(finishPrompt());
-    else speakText(tok ? MOVE_DEFS[tok].speak : 'Voice on');
+    speakText(tok ? MOVE_DEFS[tok].speak : 'Voice on');
   } else if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
@@ -119,7 +118,7 @@ const SVG_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4
 const SVG_REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
 
 function getActiveCase() {
-  return run?.example ?? finish?.example ?? STEPS[curStep].cases[curCase];
+  return run?.example ?? STEPS[curStep].cases[curCase];
 }
 
 function resetCamera() {
@@ -131,11 +130,6 @@ function resetCamera() {
   if (id === 7 && cObj && cObj.infoGlyph === 'goodbad') {
     camYaw = 0.0;
     camPitch = 0.48;
-    return;
-  }
-  if (finish?.guided || finishCheckDown()) {
-    camYaw = -0.68;
-    camPitch = finishCheckDown() ? -0.52 : 0.34;
     return;
   }
   camYaw = -0.58;
@@ -184,7 +178,6 @@ function buildStartState(cObj) {
 
 function updatePlayButton() {
   if(run){renderRun();return}
-  if (finish) { renderFinish(); return; }
   const b = document.getElementById('btnPlay');
   const total = getActiveCase().moves.length;
   b.classList.toggle('playing', isPlaying);
@@ -248,9 +241,8 @@ function renderDeck() {
   }
   document.getElementById('voiceBtn').hidden = !!cObj.infoOnly;
   document.getElementById('slowBtn').hidden = !!cObj.infoOnly;
-  document.getElementById('moveDeck').hidden = !!finish;
-  document.getElementById('finishDeck').hidden = !finish;
-  if (finish) { renderFinish(); return; }
+  document.getElementById('moveDeck').hidden = false;
+  document.getElementById('finishDeck').hidden = true;
   const controlsEl = document.querySelector('.controls');
   const strip = document.getElementById('seqStrip');
 
@@ -313,7 +305,6 @@ function selectCase(idx) {
   anim = null;
   confetti = [];
   curCase = idx;
-  finish = curStep === 7 ? makeFinish(STEPS[curStep].cases[idx]) : null;
   if (location.protocol.startsWith('http')) {
     const url = new URL(location.href);
     if (idx !== (STEPS[curStep].defaultCase ?? 0)) url.searchParams.set('demo', idx);
@@ -344,7 +335,6 @@ function selectCase(idx) {
 
   cubies = buildStartState(cObj);
   moveIndex = 0;
-  if (finish?.guided) restoreCorner();
   if(prefs.front && curStep===1) {
     document.getElementById('stepGoal').textContent='Match the petal to its center. Turn that face halfway.';
   }
@@ -382,7 +372,7 @@ function startMoveAnim(tok, dir, onDone) {
 }
 
 function stepForward(auto = false) {
-  if (anim || (isPlaying&&!auto) || (finish && (!finish.part || moveIndex >= finish.part.end))) return;
+  if (anim || (isPlaying&&!auto)) return;
   const cObj = getActiveCase();
   if (moveIndex >= cObj.moves.length) { stopPlayback(); return; }
   const tok = cObj.moves[moveIndex];
@@ -391,7 +381,6 @@ function stepForward(auto = false) {
     applyMoveInstant(cubies, tok);
     moveIndex++;
     anim = null;
-    if (finish && finishAfterMove()) return;
     saveRescue();
     if (run && moveIndex===cObj.moves.length) {completedPart();return}
     renderDeck();
@@ -399,6 +388,7 @@ function stepForward(auto = false) {
     if (moveIndex >= cObj.moves.length) {
       stopPlayback(false,true);
       updatePlayButton();
+      if (curStep === 7) { spawnConfetti(); requestDraw(); }
       if (voiceOn) speakText(checkpoint(),true);
     } else if (auto && isPlaying) {
       const pause = prefs.pace ? Math.max(80,prefs.pace*1000-(performance.now()-turnStart)) : voiceOn ? (slowMode ? 900 : 620) : (slowMode ? 480 : 230);
@@ -417,7 +407,6 @@ function stepBackward() {
     moveIndex--;
     anim = null;
     saveRescue();
-    if(finish){saveCorner();resetCamera()}
     renderDeck();
   });
 }
@@ -427,7 +416,6 @@ function togglePlay() {
   clearTimeout(playTimer);
   if (isPlaying) { stopPlayback(); return; }
   const cObj = getActiveCase();
-  if (finish && (!finish.part || moveIndex >= finish.part.end)) return;
   if (moveIndex >= cObj.moves.length) {
     cubies = buildStartState(cObj);
     moveIndex = 0;
@@ -615,8 +603,7 @@ function renderFrame(now) {
   }
 
   // Glowing 3D directional arrow painted right over the active slice!
-  if (finish) drawFinishTarget(w, h);
-  if (run?.level!=="test" && (!finish || (finish.part && moveIndex < finish.part.end))) draw3DMoveArrow(w, h);
+  if (run?.level!=="test") draw3DMoveArrow(w, h);
 
   // Floating 3D corner callout badges (e.g. ✓ GOOD vs ✕ BAD on Step 7!)
   draw3DCornerBadges(w, h);
@@ -886,7 +873,6 @@ document.addEventListener('click', event => {
   const url = new URL(link.href);
   const route = routes.get(url.pathname);
   if (!route || url.origin !== location.origin || url.hash) return;
-  if (curStep === 7 && link.matches('.bnav.next')) clearCorner();
   if (url.href === location.href) {
     if(run)selectCase(curCase);
     event.preventDefault();
